@@ -1018,6 +1018,8 @@ var _globalExport;
   e.Player.prototype = Object.create(e.Entity.prototype);
   e.Player.prototype.reset = function () {
     this.setPos(Math.max(8, .16 * this.game.sceneSize.width), Math.max(0, .5 * this.game.sceneSize.height - 5));
+    this.prevScreenX = this.screenX;
+    this.prevScreenY = this.screenY;
     this.velocity.x.value = 0;
     this.shake = this.velocity.y.value = 0;
     this.hasPresent = !0;
@@ -1031,6 +1033,8 @@ var _globalExport;
       g = Math.max(0, this.game.sceneSize.width - 20);
     0 > this.screenY ? d = 1 : this.screenY > f && (d = -1);
     0 > this.screenX ? c = 1 : this.screenX > g && (c = -1);
+    this.prevScreenX = this.screenX;
+    this.prevScreenY = this.screenY;
     this.velocity.x.moveToTarget(c, a * b.PLAYER_ACCELERATION);
     this.velocity.y.moveToTarget(d, a * b.PLAYER_ACCELERATION);
     c = this.velocity.x.value * b.PLAYER_MAX_SPEED * a;
@@ -1057,14 +1061,30 @@ var _globalExport;
     }
   };
   e.Player.prototype.checkCollisions_ = function () {
-    if (!this.isHit) {
-      var a = this.screenX + 5,
-        c = this.screenY + 5;
-      this.game.forEachCollidable(function (d) {
-        d.yVariance = d.yVariance || 0;
+    var self = this,
+      // Pickup box matches the visible elf sprite (20x10) with a small margin,
+      // swept over the movement since last frame so fast passes cannot skip it.
+      px0 = Math.min(this.prevScreenX, this.screenX) + 2,
+      px1 = Math.max(this.prevScreenX, this.screenX) + 18,
+      py0 = Math.min(this.prevScreenY, this.screenY) + 1,
+      py1 = Math.max(this.prevScreenY, this.screenY) + 9,
+      // Obstacles/buildings keep the original tighter box.
+      a = this.screenX + 5,
+      c = this.screenY + 5;
+    this.game.forEachCollidable(function (d) {
+      d.yVariance = d.yVariance || 0;
+      if (d instanceof e.Item) {
+        // Candy/time pickups: enlarged by 2 units on every side, and never
+        // blocked by the post-crash invulnerability pulse.
+        if (!d.isHit &&
+            px0 < d.screenX + d.xgap + d.width + 2 && px1 > d.screenX + d.xgap - 2 &&
+            py0 < d.screenY + d.ygap + d.yVariance + d.height + 2 && py1 > d.screenY + d.ygap + d.yVariance - 2) {
+          d.hit();
+        }
+      } else if (!self.isHit) {
         a < d.screenX + d.xgap + d.width && a + b.PLAYER.width > d.screenX + d.xgap && c < d.screenY + d.ygap + d.yVariance + d.height && b.PLAYER.height + c > d.screenY + d.ygap + d.yVariance && d.hit();
-      });
-    }
+      }
+    });
   };
   e.Player.prototype.dropPresent = function () {
     if (this.hasPresent) {
@@ -1096,6 +1116,9 @@ var _globalExport;
     this.setPos(a, c);
     this.elem.css("transform", "translate3d(" + this.x + "em, " + this.y + "em, 0)");
     this.dead = !1;
+    this.scored = !1;
+    this.prevScreenY = c;
+    this.lastDelta = 0;
     this.velocity = b.PRESENT_INITIAL_VELOCITY;
   };
   e.Present.prototype.remove = function () {
@@ -1107,15 +1130,31 @@ var _globalExport;
     this.dead = !0;
   };
   e.Present.prototype.onFrame = function (a) {
+    this.prevScreenY = this.screenY;
+    this.lastDelta = a;
     this.screenY < this.game.sceneSize.height ? (this.velocity += b.PRESENT_GRAVITY * a, this.setY(this.y + this.velocity * a), this.elem.css("transform", "translate3d(" + this.x + "em, " + this.y + "em, 0)")) : this.remove();
     this.checkCollisions_();
   };
   e.Present.prototype.checkCollisions_ = function () {
+    if (this.scored || this.dead) return;
     var a = this.screenX,
-      c = this.screenY,
+      // Swept vertical span of the fall since last frame: a fast present can
+      // move ~7 units per frame at 30fps, far more than the 1-unit chimney
+      // zone, so a single-position test tunnels straight through the mouth.
+      top = Math.min(this.prevScreenY, this.screenY),
+      bottom = Math.max(this.prevScreenY, this.screenY) + b.PRESENT.height,
+      // The chimney itself slides left with its building during the frame.
+      slide = this.game.buildingSpeed * this.lastDelta,
       d = this;
     this.game.forEachActiveChimney(function (f) {
-      a < f.screenX + f.width && a + b.PRESENT.width > f.screenX && c < f.screenY + f.height && b.PRESENT.height + c > f.screenY && (d.elem.addClass("hidden"), d.remove(), f.hit());
+      if (d.scored || f.isHit) return;
+      if (a < f.screenX + f.width + slide + .75 && a + b.PRESENT.width > f.screenX - .75 &&
+          bottom > f.screenY - 1 && top < f.screenY + f.height + 3) {
+        d.scored = !0;
+        d.elem.addClass("hidden");
+        d.remove();
+        f.hit();
+      }
     });
   };
   e.shared.Gameover = class {
@@ -1275,7 +1314,7 @@ var _globalExport;
   e.Game.prototype.onFrame = function () {
     if (this.isPlaying) {
       var a = +new Date() / 1E3,
-        c = a - this.lastFrame;
+        c = Math.min(Math.max(a - this.lastFrame, 0), .05);
       this.lastFrame = a;
       this.controls.onFrame(c);
       this.player.onFrame(c);
