@@ -765,7 +765,7 @@ var _globalExport;
     $(window).on("keydown.glider keyup.glider", a).on("deviceorientation.glider", a).on("devicemotion.glider", a).on("touchend.glider", a);
   };
   e.Controls.prototype.handle = function (a) {
-    if (this.game.isPlaying) this["on" + a.type[0].toUpperCase() + a.type.slice(1)](a);
+    if (this.game.isPlaying) this["on" + a.type[0].toUpperCase() + a.type.slice(1)](a);else this.calibrated_ = !1;
   };
   e.Controls.prototype.arrowPressed_ = !1;
   e.Controls.prototype.spacePressed_ = !1;
@@ -795,6 +795,9 @@ var _globalExport;
         f = 180 * Math.atan2(90 === a || 270 === a ? -c * g : 180 === a ? d : -d, -f) / Math.PI - 45;
         a = 180 / Math.PI * Math.asin(Math.max(-1, Math.min(1, 90 === a || 270 === a ? -d * g : 180 === a ? -c : c)));
         this.tilt = Number(a.toFixed(1));
+        this.calibrated_ || (this.baseX_ = a, this.baseY_ = f, this.calibrated_ = !0);
+        a -= this.baseX_;
+        f -= this.baseY_;
         this.orientX_ = a;
         this.orientY_ = f;
         this.hasOrient_ = !0;
