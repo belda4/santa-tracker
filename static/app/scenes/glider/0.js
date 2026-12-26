@@ -811,7 +811,7 @@ var _globalExport;
   e.Controls.prototype.onFrame = function () {
     var a = 0,
       c = 0;
-    if (this.isDesktopish && !this.hasOrient_) this.keys.left && (a -= .6), this.keys.right && (a += .6), this.keys.up && (c -= .6), this.keys.down && (c += .6), this.keys.space && this.player.dropPresent();else if (this.hasOrient_) 5 < Math.abs(this.orientX_) && (a = Math.max(-.6, Math.min(.6, this.orientX_ / 25 * .6))), 7 < Math.abs(this.orientY_) && (c = Math.max(-.6, Math.min(.6, this.orientY_ / 25 * .6)));else {
+    if (this.isDesktopish && !this.hasOrient_) this.keys.left && (a -= .6), this.keys.right && (a += .6), this.keys.up && (c -= .6), this.keys.down && (c += .6), this.keys.space && this.player.dropPresent();else if (this.hasOrient_) 5 < Math.abs(this.orientX_) && (a = Math.max(-.6, Math.min(.6, this.orientX_ / 25 * .6))), 7 < Math.abs(this.orientY_) && (c = -Math.max(-.6, Math.min(.6, this.orientY_ / 25 * .6)));else {
       var d = 270 === (null != this.lastMotionAngle_ ? this.lastMotionAngle_ : this.getScreenAngle_()) ? -1 : 1,
         f = this.accelX * d;
       d *= this.accelY;
