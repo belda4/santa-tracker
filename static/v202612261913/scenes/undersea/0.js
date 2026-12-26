@@ -1,0 +1,7 @@
+import { s as sceneApi } from '../../_8bd78be3.js';
+import '../../_7108bf0d.js';
+sceneApi.preload.sounds('undersea_load_sounds');
+sceneApi.preload.images('img/boat.png', 'img/bottom-sand.png', 'img/crabby-small.png', 'img/fish.png', 'img/santa.png', 'img/bottom-objects.png', 'img/chest.png', 'img/crabby-steps-fade.png', 'img/mega-bubble.png', 'img/bottom-reefs.png', 'img/crabby-large.png', 'img/crabby-steps.png', 'img/mermaids.png', 'img/bottom-sand-away.png', 'img/crabby-leg.png', 'img/elf.png', 'img/presents.png');
+sceneApi.config({
+  sound: ['music_start_scene', 'undersea_start']
+});
