@@ -21505,13 +21505,6 @@ window.santaApp = {};
 const noticesElement = document.createElement('div');
 noticesElement.className = 'notices';
 document.body.append(noticesElement);
-if (!isAndroid()) {
-  const cookieNoticeElement = document.createElement('santa-notice');
-  cookieNoticeElement.key = 'cookie-ok';
-  cookieNoticeElement.href = 'https://policies.google.com/technologies/cookies';
-  cookieNoticeElement.textContent = "Google si serve dei cookie per analizzare il traffico verso questo sito e per ottimizzare la tua esperienza d'uso. Le informazioni relative al tuo utilizzo del nostro sito vengono condivise con Google a questo scopo.";
-  noticesElement.append(cookieNoticeElement);
-}
 const upgradeNoticeElement = document.createElement('santa-notice');
 upgradeNoticeElement.textContent = "Questa \xE8 una versione precedente del villaggio di Babbo Natale! Prova ad aprire di nuovo Segui Babbo Natale per visualizzare la versione pi\xF9 aggiornata.";
 upgradeNoticeElement.hidden = !siteExpired();
@@ -22228,22 +22221,14 @@ configureCustomKeys(loaderElement);
       if (Number.isFinite(testLocation) && testLocation <= 1) {
         window.santaApp.adjustSanta(testLocation);
       } else {
+        const cyc = 90 * 60 * 1000;
+        window.santaApp.adjustSanta(0.4925 + Date.now() % cyc / cyc * 0.0055);
         const nowDate = new Date();
         const year = nowDate.getUTCFullYear();
         const santaStart = Date.UTC(year, 11, 24, 10, 0, 0);
         const flightDuration = 25 * 60 * 60 * 1000;
         const nowMs = nowDate.getTime();
-        if (nowMs < santaStart || nowMs >= santaStart + flightDuration) {
-          const h = nowDate.getUTCHours();
-          const m = nowDate.getUTCMinutes();
-          const s = nowDate.getUTCSeconds();
-          const ms = nowDate.getUTCMilliseconds();
-          const targetDay = h >= 10 ? 24 : 25;
-          const targetMs = Date.UTC(year, 11, targetDay, h, m, s, ms);
-          g.setState({
-            trackerOffset: targetMs - nowMs
-          });
-        }
+        if (false) ;
       }
       const secondsToOpenTracker = Number.parseFloat(params.get('testOpenTracker'));
       if (secondsToOpenTracker > 0) {
