@@ -2,11 +2,11 @@ import { s as sceneApi } from '../../_8bd78be3.js';
 import '../../_7108bf0d.js';
 var _globalExport;
 (function () {
-  var k = {};
+  var l = {};
   (function (a) {
     function b() {}
-    a.inherit = function (a, m) {
-      b.prototype = m.prototype;
+    a.inherit = function (a, p) {
+      b.prototype = p.prototype;
       a.prototype = new b();
       a.prototype.constructor = a;
     };
@@ -17,7 +17,7 @@ var _globalExport;
     };
     a.NVector = function (a) {
       void 0 === a && (a = 0);
-      for (var b = Array(a || 0), p = 0; p < a; ++p) b[p] = 0;
+      for (var b = Array(a || 0), h = 0; h < a; ++h) b[h] = 0;
       return b;
     };
     a.is = function (a, b) {
@@ -26,18 +26,18 @@ var _globalExport;
     a.parseUInt = function (a) {
       return Math.abs(parseInt(a));
     };
-  })(k);
+  })(l);
   var D = Array,
-    N = k.NVector;
-  "undefined" === typeof k && (k = {});
-  "undefined" === typeof k.Collision && (k.Collision = {});
-  "undefined" === typeof k.Collision.Shapes && (k.Collision.Shapes = {});
-  "undefined" === typeof k.Common && (k.Common = {});
-  "undefined" === typeof k.Common.Math && (k.Common.Math = {});
-  "undefined" === typeof k.Dynamics && (k.Dynamics = {});
-  "undefined" === typeof k.Dynamics.Contacts && (k.Dynamics.Contacts = {});
-  "undefined" === typeof k.Dynamics.Controllers && (k.Dynamics.Controllers = {});
-  "undefined" === typeof k.Dynamics.Joints && (k.Dynamics.Joints = {});
+    M = l.NVector;
+  "undefined" === typeof l && (l = {});
+  "undefined" === typeof l.Collision && (l.Collision = {});
+  "undefined" === typeof l.Collision.Shapes && (l.Collision.Shapes = {});
+  "undefined" === typeof l.Common && (l.Common = {});
+  "undefined" === typeof l.Common.Math && (l.Common.Math = {});
+  "undefined" === typeof l.Dynamics && (l.Dynamics = {});
+  "undefined" === typeof l.Dynamics.Contacts && (l.Dynamics.Contacts = {});
+  "undefined" === typeof l.Dynamics.Controllers && (l.Dynamics.Controllers = {});
+  "undefined" === typeof l.Dynamics.Joints && (l.Dynamics.Joints = {});
   (function () {
     function a() {
       a.b2AABB.apply(this, arguments);
@@ -49,21 +49,21 @@ var _globalExport;
       n.b2BoundValues.apply(this, arguments);
       this.constructor === n && this.b2BoundValues.apply(this, arguments);
     }
-    function m() {
-      m.b2Collision.apply(this, arguments);
-    }
     function p() {
-      p.b2ContactID.apply(this, arguments);
-      this.constructor === p && this.b2ContactID.apply(this, arguments);
+      p.b2Collision.apply(this, arguments);
+    }
+    function h() {
+      h.b2ContactID.apply(this, arguments);
+      this.constructor === h && this.b2ContactID.apply(this, arguments);
     }
     function g() {
       g.b2ContactPoint.apply(this, arguments);
     }
-    function y() {
-      y.b2Distance.apply(this, arguments);
+    function u() {
+      u.b2Distance.apply(this, arguments);
     }
-    function h() {
-      h.b2DistanceInput.apply(this, arguments);
+    function m() {
+      m.b2DistanceInput.apply(this, arguments);
     }
     function w() {
       w.b2DistanceOutput.apply(this, arguments);
@@ -71,15 +71,15 @@ var _globalExport;
     function O() {
       O.b2DistanceProxy.apply(this, arguments);
     }
-    function L() {
-      L.b2DynamicTree.apply(this, arguments);
-      this.constructor === L && this.b2DynamicTree.apply(this, arguments);
+    function K() {
+      K.b2DynamicTree.apply(this, arguments);
+      this.constructor === K && this.b2DynamicTree.apply(this, arguments);
     }
-    function z() {
-      z.b2DynamicTreeBroadPhase.apply(this, arguments);
+    function G() {
+      G.b2DynamicTreeBroadPhase.apply(this, arguments);
     }
-    function B() {
-      B.b2DynamicTreeNode.apply(this, arguments);
+    function A() {
+      A.b2DynamicTreeNode.apply(this, arguments);
     }
     function x() {
       x.b2DynamicTreePair.apply(this, arguments);
@@ -99,21 +99,21 @@ var _globalExport;
       P.b2RayCastInput.apply(this, arguments);
       this.constructor === P && this.b2RayCastInput.apply(this, arguments);
     }
-    function G() {
-      G.b2RayCastOutput.apply(this, arguments);
+    function H() {
+      H.b2RayCastOutput.apply(this, arguments);
     }
     function J() {
       J.b2Segment.apply(this, arguments);
     }
-    function H() {
-      H.b2SeparationFunction.apply(this, arguments);
+    function C() {
+      C.b2SeparationFunction.apply(this, arguments);
     }
     function Q() {
       Q.b2Simplex.apply(this, arguments);
       this.constructor === Q && this.b2Simplex.apply(this, arguments);
     }
-    function C() {
-      C.b2SimplexCache.apply(this, arguments);
+    function B() {
+      B.b2SimplexCache.apply(this, arguments);
     }
     function V() {
       V.b2SimplexVertex.apply(this, arguments);
@@ -121,8 +121,8 @@ var _globalExport;
     function I() {
       I.b2TimeOfImpact.apply(this, arguments);
     }
-    function M() {
-      M.b2TOIInput.apply(this, arguments);
+    function L() {
+      L.b2TOIInput.apply(this, arguments);
     }
     function W() {
       W.b2WorldManifold.apply(this, arguments);
@@ -146,27 +146,27 @@ var _globalExport;
       f.b2EdgeShape.apply(this, arguments);
       this.constructor === f && this.b2EdgeShape.apply(this, arguments);
     }
-    function v() {
-      v.b2MassData.apply(this, arguments);
+    function y() {
+      y.b2MassData.apply(this, arguments);
     }
-    function A() {
-      A.b2PolygonShape.apply(this, arguments);
-      this.constructor === A && this.b2PolygonShape.apply(this, arguments);
+    function z() {
+      z.b2PolygonShape.apply(this, arguments);
+      this.constructor === z && this.b2PolygonShape.apply(this, arguments);
     }
-    function K() {
-      K.b2Shape.apply(this, arguments);
-      this.constructor === K && this.b2Shape.apply(this, arguments);
+    function N() {
+      N.b2Shape.apply(this, arguments);
+      this.constructor === N && this.b2Shape.apply(this, arguments);
     }
     function c() {
       c.b2Color.apply(this, arguments);
       this.constructor === c && this.b2Color.apply(this, arguments);
     }
-    function l() {
-      l.b2Settings.apply(this, arguments);
+    function k() {
+      k.b2Settings.apply(this, arguments);
     }
-    function u() {
-      u.b2Mat22.apply(this, arguments);
-      this.constructor === u && this.b2Mat22.apply(this, arguments);
+    function v() {
+      v.b2Mat22.apply(this, arguments);
+      this.constructor === v && this.b2Mat22.apply(this, arguments);
     }
     function q() {
       q.b2Mat33.apply(this, arguments);
@@ -398,210 +398,210 @@ var _globalExport;
       Oa.b2WeldJointDef.apply(this, arguments);
       this.constructor === Oa && this.b2WeldJointDef.apply(this, arguments);
     }
-    k.Collision.IBroadPhase = "Box2D.Collision.IBroadPhase";
-    k.Collision.b2AABB = a;
-    k.Collision.b2Bound = b;
-    k.Collision.b2BoundValues = n;
-    k.Collision.b2Collision = m;
-    k.Collision.b2ContactID = p;
-    k.Collision.b2ContactPoint = g;
-    k.Collision.b2Distance = y;
-    k.Collision.b2DistanceInput = h;
-    k.Collision.b2DistanceOutput = w;
-    k.Collision.b2DistanceProxy = O;
-    k.Collision.b2DynamicTree = L;
-    k.Collision.b2DynamicTreeBroadPhase = z;
-    k.Collision.b2DynamicTreeNode = B;
-    k.Collision.b2DynamicTreePair = x;
-    k.Collision.b2Manifold = S;
-    k.Collision.b2ManifoldPoint = T;
-    k.Collision.b2Point = d;
-    k.Collision.b2RayCastInput = P;
-    k.Collision.b2RayCastOutput = G;
-    k.Collision.b2Segment = J;
-    k.Collision.b2SeparationFunction = H;
-    k.Collision.b2Simplex = Q;
-    k.Collision.b2SimplexCache = C;
-    k.Collision.b2SimplexVertex = V;
-    k.Collision.b2TimeOfImpact = I;
-    k.Collision.b2TOIInput = M;
-    k.Collision.b2WorldManifold = W;
-    k.Collision.ClipVertex = R;
-    k.Collision.Features = e;
-    k.Collision.Shapes.b2CircleShape = r;
-    k.Collision.Shapes.b2EdgeChainDef = F;
-    k.Collision.Shapes.b2EdgeShape = f;
-    k.Collision.Shapes.b2MassData = v;
-    k.Collision.Shapes.b2PolygonShape = A;
-    k.Collision.Shapes.b2Shape = K;
-    k.Common.b2internal = "Box2D.Common.b2internal";
-    k.Common.b2Color = c;
-    k.Common.b2Settings = l;
-    k.Common.Math.b2Mat22 = u;
-    k.Common.Math.b2Mat33 = q;
-    k.Common.Math.b2Math = t;
-    k.Common.Math.b2Sweep = E;
-    k.Common.Math.b2Transform = da;
-    k.Common.Math.b2Vec2 = ea;
-    k.Common.Math.b2Vec3 = fa;
-    k.Dynamics.b2Body = ha;
-    k.Dynamics.b2BodyDef = ia;
-    k.Dynamics.b2ContactFilter = Qa;
-    k.Dynamics.b2ContactImpulse = Ra;
-    k.Dynamics.b2ContactListener = Sa;
-    k.Dynamics.b2ContactManager = ja;
-    k.Dynamics.b2DebugDraw = ka;
-    k.Dynamics.b2DestructionListener = Ta;
-    k.Dynamics.b2FilterData = Ua;
-    k.Dynamics.b2Fixture = la;
-    k.Dynamics.b2FixtureDef = ma;
-    k.Dynamics.b2Island = na;
-    k.Dynamics.b2TimeStep = Va;
-    k.Dynamics.b2World = oa;
-    k.Dynamics.Contacts.b2CircleContact = Wa;
-    k.Dynamics.Contacts.b2Contact = pa;
-    k.Dynamics.Contacts.b2ContactConstraint = qa;
-    k.Dynamics.Contacts.b2ContactConstraintPoint = Xa;
-    k.Dynamics.Contacts.b2ContactEdge = Ya;
-    k.Dynamics.Contacts.b2ContactFactory = ra;
-    k.Dynamics.Contacts.b2ContactRegister = Za;
-    k.Dynamics.Contacts.b2ContactResult = $a;
-    k.Dynamics.Contacts.b2ContactSolver = sa;
-    k.Dynamics.Contacts.b2EdgeAndCircleContact = ab;
-    k.Dynamics.Contacts.b2NullContact = ta;
-    k.Dynamics.Contacts.b2PolyAndCircleContact = bb;
-    k.Dynamics.Contacts.b2PolyAndEdgeContact = cb;
-    k.Dynamics.Contacts.b2PolygonContact = db;
-    k.Dynamics.Contacts.b2PositionSolverManifold = ua;
-    k.Dynamics.Controllers.b2BuoyancyController = eb;
-    k.Dynamics.Controllers.b2ConstantAccelController = fb;
-    k.Dynamics.Controllers.b2ConstantForceController = gb;
-    k.Dynamics.Controllers.b2Controller = hb;
-    k.Dynamics.Controllers.b2ControllerEdge = ib;
-    k.Dynamics.Controllers.b2GravityController = jb;
-    k.Dynamics.Controllers.b2TensorDampingController = kb;
-    k.Dynamics.Joints.b2DistanceJoint = va;
-    k.Dynamics.Joints.b2DistanceJointDef = wa;
-    k.Dynamics.Joints.b2FrictionJoint = xa;
-    k.Dynamics.Joints.b2FrictionJointDef = ya;
-    k.Dynamics.Joints.b2GearJoint = za;
-    k.Dynamics.Joints.b2GearJointDef = Aa;
-    k.Dynamics.Joints.b2Jacobian = lb;
-    k.Dynamics.Joints.b2Joint = Ba;
-    k.Dynamics.Joints.b2JointDef = Ca;
-    k.Dynamics.Joints.b2JointEdge = mb;
-    k.Dynamics.Joints.b2LineJoint = Da;
-    k.Dynamics.Joints.b2LineJointDef = Ea;
-    k.Dynamics.Joints.b2MouseJoint = Fa;
-    k.Dynamics.Joints.b2MouseJointDef = Ga;
-    k.Dynamics.Joints.b2PrismaticJoint = Ha;
-    k.Dynamics.Joints.b2PrismaticJointDef = Ia;
-    k.Dynamics.Joints.b2PulleyJoint = Ja;
-    k.Dynamics.Joints.b2PulleyJointDef = Ka;
-    k.Dynamics.Joints.b2RevoluteJoint = La;
-    k.Dynamics.Joints.b2RevoluteJointDef = Ma;
-    k.Dynamics.Joints.b2WeldJoint = Na;
-    k.Dynamics.Joints.b2WeldJointDef = Oa;
+    l.Collision.IBroadPhase = "Box2D.Collision.IBroadPhase";
+    l.Collision.b2AABB = a;
+    l.Collision.b2Bound = b;
+    l.Collision.b2BoundValues = n;
+    l.Collision.b2Collision = p;
+    l.Collision.b2ContactID = h;
+    l.Collision.b2ContactPoint = g;
+    l.Collision.b2Distance = u;
+    l.Collision.b2DistanceInput = m;
+    l.Collision.b2DistanceOutput = w;
+    l.Collision.b2DistanceProxy = O;
+    l.Collision.b2DynamicTree = K;
+    l.Collision.b2DynamicTreeBroadPhase = G;
+    l.Collision.b2DynamicTreeNode = A;
+    l.Collision.b2DynamicTreePair = x;
+    l.Collision.b2Manifold = S;
+    l.Collision.b2ManifoldPoint = T;
+    l.Collision.b2Point = d;
+    l.Collision.b2RayCastInput = P;
+    l.Collision.b2RayCastOutput = H;
+    l.Collision.b2Segment = J;
+    l.Collision.b2SeparationFunction = C;
+    l.Collision.b2Simplex = Q;
+    l.Collision.b2SimplexCache = B;
+    l.Collision.b2SimplexVertex = V;
+    l.Collision.b2TimeOfImpact = I;
+    l.Collision.b2TOIInput = L;
+    l.Collision.b2WorldManifold = W;
+    l.Collision.ClipVertex = R;
+    l.Collision.Features = e;
+    l.Collision.Shapes.b2CircleShape = r;
+    l.Collision.Shapes.b2EdgeChainDef = F;
+    l.Collision.Shapes.b2EdgeShape = f;
+    l.Collision.Shapes.b2MassData = y;
+    l.Collision.Shapes.b2PolygonShape = z;
+    l.Collision.Shapes.b2Shape = N;
+    l.Common.b2internal = "Box2D.Common.b2internal";
+    l.Common.b2Color = c;
+    l.Common.b2Settings = k;
+    l.Common.Math.b2Mat22 = v;
+    l.Common.Math.b2Mat33 = q;
+    l.Common.Math.b2Math = t;
+    l.Common.Math.b2Sweep = E;
+    l.Common.Math.b2Transform = da;
+    l.Common.Math.b2Vec2 = ea;
+    l.Common.Math.b2Vec3 = fa;
+    l.Dynamics.b2Body = ha;
+    l.Dynamics.b2BodyDef = ia;
+    l.Dynamics.b2ContactFilter = Qa;
+    l.Dynamics.b2ContactImpulse = Ra;
+    l.Dynamics.b2ContactListener = Sa;
+    l.Dynamics.b2ContactManager = ja;
+    l.Dynamics.b2DebugDraw = ka;
+    l.Dynamics.b2DestructionListener = Ta;
+    l.Dynamics.b2FilterData = Ua;
+    l.Dynamics.b2Fixture = la;
+    l.Dynamics.b2FixtureDef = ma;
+    l.Dynamics.b2Island = na;
+    l.Dynamics.b2TimeStep = Va;
+    l.Dynamics.b2World = oa;
+    l.Dynamics.Contacts.b2CircleContact = Wa;
+    l.Dynamics.Contacts.b2Contact = pa;
+    l.Dynamics.Contacts.b2ContactConstraint = qa;
+    l.Dynamics.Contacts.b2ContactConstraintPoint = Xa;
+    l.Dynamics.Contacts.b2ContactEdge = Ya;
+    l.Dynamics.Contacts.b2ContactFactory = ra;
+    l.Dynamics.Contacts.b2ContactRegister = Za;
+    l.Dynamics.Contacts.b2ContactResult = $a;
+    l.Dynamics.Contacts.b2ContactSolver = sa;
+    l.Dynamics.Contacts.b2EdgeAndCircleContact = ab;
+    l.Dynamics.Contacts.b2NullContact = ta;
+    l.Dynamics.Contacts.b2PolyAndCircleContact = bb;
+    l.Dynamics.Contacts.b2PolyAndEdgeContact = cb;
+    l.Dynamics.Contacts.b2PolygonContact = db;
+    l.Dynamics.Contacts.b2PositionSolverManifold = ua;
+    l.Dynamics.Controllers.b2BuoyancyController = eb;
+    l.Dynamics.Controllers.b2ConstantAccelController = fb;
+    l.Dynamics.Controllers.b2ConstantForceController = gb;
+    l.Dynamics.Controllers.b2Controller = hb;
+    l.Dynamics.Controllers.b2ControllerEdge = ib;
+    l.Dynamics.Controllers.b2GravityController = jb;
+    l.Dynamics.Controllers.b2TensorDampingController = kb;
+    l.Dynamics.Joints.b2DistanceJoint = va;
+    l.Dynamics.Joints.b2DistanceJointDef = wa;
+    l.Dynamics.Joints.b2FrictionJoint = xa;
+    l.Dynamics.Joints.b2FrictionJointDef = ya;
+    l.Dynamics.Joints.b2GearJoint = za;
+    l.Dynamics.Joints.b2GearJointDef = Aa;
+    l.Dynamics.Joints.b2Jacobian = lb;
+    l.Dynamics.Joints.b2Joint = Ba;
+    l.Dynamics.Joints.b2JointDef = Ca;
+    l.Dynamics.Joints.b2JointEdge = mb;
+    l.Dynamics.Joints.b2LineJoint = Da;
+    l.Dynamics.Joints.b2LineJointDef = Ea;
+    l.Dynamics.Joints.b2MouseJoint = Fa;
+    l.Dynamics.Joints.b2MouseJointDef = Ga;
+    l.Dynamics.Joints.b2PrismaticJoint = Ha;
+    l.Dynamics.Joints.b2PrismaticJointDef = Ia;
+    l.Dynamics.Joints.b2PulleyJoint = Ja;
+    l.Dynamics.Joints.b2PulleyJointDef = Ka;
+    l.Dynamics.Joints.b2RevoluteJoint = La;
+    l.Dynamics.Joints.b2RevoluteJointDef = Ma;
+    l.Dynamics.Joints.b2WeldJoint = Na;
+    l.Dynamics.Joints.b2WeldJointDef = Oa;
   })();
-  k.postDefs = [];
+  l.postDefs = [];
   (function () {
-    var a = k.Collision.Shapes.b2CircleShape,
-      b = k.Collision.Shapes.b2PolygonShape,
-      n = k.Collision.Shapes.b2Shape,
-      m = k.Common.b2Settings,
-      p = k.Common.Math.b2Math,
-      g = k.Common.Math.b2Sweep,
-      y = k.Common.Math.b2Transform,
-      h = k.Common.Math.b2Vec2,
-      w = k.Collision.b2AABB,
-      O = k.Collision.b2Bound,
-      L = k.Collision.b2BoundValues,
-      z = k.Collision.b2Collision,
-      B = k.Collision.b2ContactID,
-      x = k.Collision.b2ContactPoint,
-      S = k.Collision.b2Distance,
-      T = k.Collision.b2DistanceInput,
-      d = k.Collision.b2DistanceOutput,
-      P = k.Collision.b2DistanceProxy,
-      G = k.Collision.b2DynamicTree,
-      J = k.Collision.b2DynamicTreeBroadPhase,
-      H = k.Collision.b2DynamicTreeNode,
-      Q = k.Collision.b2DynamicTreePair,
-      C = k.Collision.b2Manifold,
-      V = k.Collision.b2ManifoldPoint,
-      I = k.Collision.b2Point,
-      M = k.Collision.b2RayCastInput,
-      W = k.Collision.b2RayCastOutput,
-      R = k.Collision.b2Segment,
-      e = k.Collision.b2SeparationFunction,
-      r = k.Collision.b2Simplex,
-      F = k.Collision.b2SimplexCache,
-      f = k.Collision.b2SimplexVertex,
-      v = k.Collision.b2TimeOfImpact,
-      A = k.Collision.b2TOIInput,
-      K = k.Collision.b2WorldManifold,
-      c = k.Collision.ClipVertex,
-      l = k.Collision.Features,
-      u = k.Collision.IBroadPhase;
+    var a = l.Collision.Shapes.b2CircleShape,
+      b = l.Collision.Shapes.b2PolygonShape,
+      n = l.Collision.Shapes.b2Shape,
+      p = l.Common.b2Settings,
+      h = l.Common.Math.b2Math,
+      g = l.Common.Math.b2Sweep,
+      u = l.Common.Math.b2Transform,
+      m = l.Common.Math.b2Vec2,
+      w = l.Collision.b2AABB,
+      O = l.Collision.b2Bound,
+      K = l.Collision.b2BoundValues,
+      G = l.Collision.b2Collision,
+      A = l.Collision.b2ContactID,
+      x = l.Collision.b2ContactPoint,
+      S = l.Collision.b2Distance,
+      T = l.Collision.b2DistanceInput,
+      d = l.Collision.b2DistanceOutput,
+      P = l.Collision.b2DistanceProxy,
+      H = l.Collision.b2DynamicTree,
+      J = l.Collision.b2DynamicTreeBroadPhase,
+      C = l.Collision.b2DynamicTreeNode,
+      Q = l.Collision.b2DynamicTreePair,
+      B = l.Collision.b2Manifold,
+      V = l.Collision.b2ManifoldPoint,
+      I = l.Collision.b2Point,
+      L = l.Collision.b2RayCastInput,
+      W = l.Collision.b2RayCastOutput,
+      R = l.Collision.b2Segment,
+      e = l.Collision.b2SeparationFunction,
+      r = l.Collision.b2Simplex,
+      F = l.Collision.b2SimplexCache,
+      f = l.Collision.b2SimplexVertex,
+      y = l.Collision.b2TimeOfImpact,
+      z = l.Collision.b2TOIInput,
+      N = l.Collision.b2WorldManifold,
+      c = l.Collision.ClipVertex,
+      k = l.Collision.Features,
+      v = l.Collision.IBroadPhase;
     w.b2AABB = function () {
-      this.lowerBound = new h();
-      this.upperBound = new h();
+      this.lowerBound = new m();
+      this.upperBound = new m();
     };
     w.prototype.IsValid = function () {
       var c = this.upperBound.y - this.lowerBound.y;
       return 0 <= this.upperBound.x - this.lowerBound.x && 0 <= c && this.lowerBound.IsValid() && this.upperBound.IsValid();
     };
     w.prototype.GetCenter = function () {
-      return new h((this.lowerBound.x + this.upperBound.x) / 2, (this.lowerBound.y + this.upperBound.y) / 2);
+      return new m((this.lowerBound.x + this.upperBound.x) / 2, (this.lowerBound.y + this.upperBound.y) / 2);
     };
     w.prototype.GetExtents = function () {
-      return new h((this.upperBound.x - this.lowerBound.x) / 2, (this.upperBound.y - this.lowerBound.y) / 2);
+      return new m((this.upperBound.x - this.lowerBound.x) / 2, (this.upperBound.y - this.lowerBound.y) / 2);
     };
     w.prototype.Contains = function (c) {
       return this.lowerBound.x <= c.lowerBound.x && this.lowerBound.y <= c.lowerBound.y && c.upperBound.x <= this.upperBound.x && c.upperBound.y <= this.upperBound.y;
     };
-    w.prototype.RayCast = function (c, l) {
+    w.prototype.RayCast = function (c, k) {
       var q = -Number.MAX_VALUE,
         e = Number.MAX_VALUE,
-        t = l.p1.x,
-        r = l.p1.y,
-        u = l.p2.x - l.p1.x;
-      l = l.p2.y - l.p1.y;
-      var f = Math.abs(l),
-        d = c.normal;
-      if (Math.abs(u) < Number.MIN_VALUE) {
+        t = k.p1.x,
+        r = k.p1.y,
+        v = k.p2.x - k.p1.x;
+      k = k.p2.y - k.p1.y;
+      var f = Math.abs(k),
+        a = c.normal;
+      if (Math.abs(v) < Number.MIN_VALUE) {
         if (t < this.lowerBound.x || this.upperBound.x < t) return !1;
       } else {
-        var v = 1 / u;
-        u = (this.lowerBound.x - t) * v;
-        t = (this.upperBound.x - t) * v;
-        v = -1;
-        u > t && (v = u, u = t, t = v, v = 1);
-        u > q && (d.x = v, d.y = 0, q = u);
+        var d = 1 / v;
+        v = (this.lowerBound.x - t) * d;
+        t = (this.upperBound.x - t) * d;
+        d = -1;
+        v > t && (d = v, v = t, t = d, d = 1);
+        v > q && (a.x = d, a.y = 0, q = v);
         e = Math.min(e, t);
         if (q > e) return !1;
       }
       if (f < Number.MIN_VALUE) {
         if (r < this.lowerBound.y || this.upperBound.y < r) return !1;
-      } else if (v = 1 / l, u = (this.lowerBound.y - r) * v, t = (this.upperBound.y - r) * v, v = -1, u > t && (v = u, u = t, t = v, v = 1), u > q && (d.y = v, d.x = 0, q = u), e = Math.min(e, t), q > e) return !1;
+      } else if (d = 1 / k, v = (this.lowerBound.y - r) * d, t = (this.upperBound.y - r) * d, d = -1, v > t && (d = v, v = t, t = d, d = 1), v > q && (a.y = d, a.x = 0, q = v), e = Math.min(e, t), q > e) return !1;
       c.fraction = q;
       return !0;
     };
     w.prototype.TestOverlap = function (c) {
       var q = c.lowerBound.y - this.upperBound.y,
-        l = this.lowerBound.y - c.upperBound.y;
-      return 0 < c.lowerBound.x - this.upperBound.x || 0 < q || 0 < this.lowerBound.x - c.upperBound.x || 0 < l ? !1 : !0;
+        k = this.lowerBound.y - c.upperBound.y;
+      return 0 < c.lowerBound.x - this.upperBound.x || 0 < q || 0 < this.lowerBound.x - c.upperBound.x || 0 < k ? !1 : !0;
     };
-    w.Combine = function (c, l) {
+    w.Combine = function (c, k) {
       var q = new w();
-      q.Combine(c, l);
+      q.Combine(c, k);
       return q;
     };
-    w.prototype.Combine = function (c, l) {
-      this.lowerBound.x = Math.min(c.lowerBound.x, l.lowerBound.x);
-      this.lowerBound.y = Math.min(c.lowerBound.y, l.lowerBound.y);
-      this.upperBound.x = Math.max(c.upperBound.x, l.upperBound.x);
-      this.upperBound.y = Math.max(c.upperBound.y, l.upperBound.y);
+    w.prototype.Combine = function (c, k) {
+      this.lowerBound.x = Math.min(c.lowerBound.x, k.lowerBound.x);
+      this.lowerBound.y = Math.min(c.lowerBound.y, k.lowerBound.y);
+      this.upperBound.x = Math.max(c.upperBound.x, k.upperBound.x);
+      this.upperBound.y = Math.max(c.upperBound.y, k.upperBound.y);
     };
     O.b2Bound = function () {};
     O.prototype.IsLower = function () {
@@ -612,307 +612,307 @@ var _globalExport;
     };
     O.prototype.Swap = function (c) {
       var q = this.value,
-        l = this.proxy,
+        k = this.proxy,
         e = this.stabbingCount;
       this.value = c.value;
       this.proxy = c.proxy;
       this.stabbingCount = c.stabbingCount;
       c.value = q;
-      c.proxy = l;
+      c.proxy = k;
       c.stabbingCount = e;
     };
-    L.b2BoundValues = function () {};
-    L.prototype.b2BoundValues = function () {
-      this.lowerValues = new N();
+    K.b2BoundValues = function () {};
+    K.prototype.b2BoundValues = function () {
+      this.lowerValues = new M();
       this.lowerValues[0] = 0;
       this.lowerValues[1] = 0;
-      this.upperValues = new N();
+      this.upperValues = new M();
       this.upperValues[0] = 0;
       this.upperValues[1] = 0;
     };
-    z.b2Collision = function () {};
-    z.ClipSegmentToLine = function (c, l, e, u) {
-      void 0 === u && (u = 0);
+    G.b2Collision = function () {};
+    G.ClipSegmentToLine = function (c, k, e, v) {
+      void 0 === v && (v = 0);
       var q = 0;
-      var t = l[0];
+      var t = k[0];
       var r = t.v;
-      t = l[1];
+      t = k[1];
       var E = t.v,
-        f = e.x * r.x + e.y * r.y - u;
-      t = e.x * E.x + e.y * E.y - u;
-      0 >= f && c[q++].Set(l[0]);
-      0 >= t && c[q++].Set(l[1]);
-      0 > f * t && (e = f / (f - t), t = c[q], t = t.v, t.x = r.x + e * (E.x - r.x), t.y = r.y + e * (E.y - r.y), t = c[q], t.id = (0 < f ? l[0] : l[1]).id, ++q);
+        f = e.x * r.x + e.y * r.y - v;
+      t = e.x * E.x + e.y * E.y - v;
+      0 >= f && c[q++].Set(k[0]);
+      0 >= t && c[q++].Set(k[1]);
+      0 > f * t && (e = f / (f - t), t = c[q], t = t.v, t.x = r.x + e * (E.x - r.x), t.y = r.y + e * (E.y - r.y), t = c[q], t.id = (0 < f ? k[0] : k[1]).id, ++q);
       return q;
     };
-    z.EdgeSeparation = function (c, l, e, r, u) {
+    G.EdgeSeparation = function (c, k, e, r, v) {
       void 0 === e && (e = 0);
       parseInt(c.m_vertexCount);
       var q = c.m_vertices,
         t = c.m_normals;
       c = parseInt(r.m_vertexCount);
       r = r.m_vertices;
-      var E = l.R;
+      var E = k.R;
       var f = t[e];
       t = E.col1.x * f.x + E.col2.x * f.y;
-      var v = E.col1.y * f.x + E.col2.y * f.y;
-      E = u.R;
-      var d = E.col1.x * t + E.col1.y * v;
-      E = E.col2.x * t + E.col2.y * v;
-      for (var a = 0, A = Number.MAX_VALUE, h = 0; h < c; ++h) f = r[h], f = f.x * d + f.y * E, f < A && (A = f, a = h);
+      var a = E.col1.y * f.x + E.col2.y * f.y;
+      E = v.R;
+      var d = E.col1.x * t + E.col1.y * a;
+      E = E.col2.x * t + E.col2.y * a;
+      for (var y = 0, z = Number.MAX_VALUE, m = 0; m < c; ++m) f = r[m], f = f.x * d + f.y * E, f < z && (z = f, y = m);
       f = q[e];
-      E = l.R;
-      e = l.position.x + (E.col1.x * f.x + E.col2.x * f.y);
-      l = l.position.y + (E.col1.y * f.x + E.col2.y * f.y);
-      f = r[a];
-      E = u.R;
-      return (u.position.x + (E.col1.x * f.x + E.col2.x * f.y) - e) * t + (u.position.y + (E.col1.y * f.x + E.col2.y * f.y) - l) * v;
+      E = k.R;
+      e = k.position.x + (E.col1.x * f.x + E.col2.x * f.y);
+      k = k.position.y + (E.col1.y * f.x + E.col2.y * f.y);
+      f = r[y];
+      E = v.R;
+      return (v.position.x + (E.col1.x * f.x + E.col2.x * f.y) - e) * t + (v.position.y + (E.col1.y * f.x + E.col2.y * f.y) - k) * a;
     };
-    z.FindMaxSeparation = function (c, l, e, r, u) {
-      var q = parseInt(l.m_vertexCount),
-        t = l.m_normals;
-      var E = u.R;
+    G.FindMaxSeparation = function (c, k, e, r, v) {
+      var q = parseInt(k.m_vertexCount),
+        t = k.m_normals;
+      var E = v.R;
       var f = r.m_centroid;
-      var v = u.position.x + (E.col1.x * f.x + E.col2.x * f.y),
-        d = u.position.y + (E.col1.y * f.x + E.col2.y * f.y);
+      var a = v.position.x + (E.col1.x * f.x + E.col2.x * f.y),
+        d = v.position.y + (E.col1.y * f.x + E.col2.y * f.y);
       E = e.R;
-      f = l.m_centroid;
-      v -= e.position.x + (E.col1.x * f.x + E.col2.x * f.y);
+      f = k.m_centroid;
+      a -= e.position.x + (E.col1.x * f.x + E.col2.x * f.y);
       d -= e.position.y + (E.col1.y * f.x + E.col2.y * f.y);
-      E = v * e.R.col1.x + d * e.R.col1.y;
-      d = v * e.R.col2.x + d * e.R.col2.y;
-      v = 0;
-      for (var a = -Number.MAX_VALUE, A = 0; A < q; ++A) f = t[A], f = f.x * E + f.y * d, f > a && (a = f, v = A);
-      t = z.EdgeSeparation(l, e, v, r, u);
-      a = parseInt(0 <= v - 1 ? v - 1 : q - 1);
-      E = z.EdgeSeparation(l, e, a, r, u);
-      A = parseInt(v + 1 < q ? v + 1 : 0);
-      d = z.EdgeSeparation(l, e, A, r, u);
-      if (E > t && E > d) f = -1;else if (d > t) f = 1, a = A, E = d;else return c[0] = v, t;
-      for (;;) if (v = -1 == f ? 0 <= a - 1 ? a - 1 : q - 1 : a + 1 < q ? a + 1 : 0, t = z.EdgeSeparation(l, e, v, r, u), t > E) a = v, E = t;else break;
-      c[0] = a;
+      E = a * e.R.col1.x + d * e.R.col1.y;
+      d = a * e.R.col2.x + d * e.R.col2.y;
+      a = 0;
+      for (var y = -Number.MAX_VALUE, z = 0; z < q; ++z) f = t[z], f = f.x * E + f.y * d, f > y && (y = f, a = z);
+      t = G.EdgeSeparation(k, e, a, r, v);
+      y = parseInt(0 <= a - 1 ? a - 1 : q - 1);
+      E = G.EdgeSeparation(k, e, y, r, v);
+      z = parseInt(a + 1 < q ? a + 1 : 0);
+      d = G.EdgeSeparation(k, e, z, r, v);
+      if (E > t && E > d) f = -1;else if (d > t) f = 1, y = z, E = d;else return c[0] = a, t;
+      for (;;) if (a = -1 == f ? 0 <= y - 1 ? y - 1 : q - 1 : y + 1 < q ? y + 1 : 0, t = G.EdgeSeparation(k, e, a, r, v), t > E) y = a, E = t;else break;
+      c[0] = y;
       return E;
     };
-    z.FindIncidentEdge = function (c, l, e, u, r, f) {
-      void 0 === u && (u = 0);
-      parseInt(l.m_vertexCount);
-      var q = l.m_normals,
+    G.FindIncidentEdge = function (c, k, e, v, r, f) {
+      void 0 === v && (v = 0);
+      parseInt(k.m_vertexCount);
+      var q = k.m_normals,
         t = parseInt(r.m_vertexCount);
-      l = r.m_vertices;
+      k = r.m_vertices;
       r = r.m_normals;
       var E = e.R;
-      e = q[u];
+      e = q[v];
       q = E.col1.x * e.x + E.col2.x * e.y;
-      var v = E.col1.y * e.x + E.col2.y * e.y;
+      var a = E.col1.y * e.x + E.col2.y * e.y;
       E = f.R;
-      e = E.col1.x * q + E.col1.y * v;
-      v = E.col2.x * q + E.col2.y * v;
+      e = E.col1.x * q + E.col1.y * a;
+      a = E.col2.x * q + E.col2.y * a;
       q = e;
       E = 0;
-      for (var d = Number.MAX_VALUE, a = 0; a < t; ++a) e = r[a], e = q * e.x + v * e.y, e < d && (d = e, E = a);
+      for (var d = Number.MAX_VALUE, y = 0; y < t; ++y) e = r[y], e = q * e.x + a * e.y, e < d && (d = e, E = y);
       r = parseInt(E);
       q = parseInt(r + 1 < t ? r + 1 : 0);
       t = c[0];
-      e = l[r];
+      e = k[r];
       E = f.R;
       t.v.x = f.position.x + (E.col1.x * e.x + E.col2.x * e.y);
       t.v.y = f.position.y + (E.col1.y * e.x + E.col2.y * e.y);
-      t.id.features.referenceEdge = u;
+      t.id.features.referenceEdge = v;
       t.id.features.incidentEdge = r;
       t.id.features.incidentVertex = 0;
       t = c[1];
-      e = l[q];
+      e = k[q];
       E = f.R;
       t.v.x = f.position.x + (E.col1.x * e.x + E.col2.x * e.y);
       t.v.y = f.position.y + (E.col1.y * e.x + E.col2.y * e.y);
-      t.id.features.referenceEdge = u;
+      t.id.features.referenceEdge = v;
       t.id.features.incidentEdge = q;
       t.id.features.incidentVertex = 1;
     };
-    z.MakeClipPointVector = function () {
+    G.MakeClipPointVector = function () {
       var q = new D(2);
       q[0] = new c();
       q[1] = new c();
       return q;
     };
-    z.CollidePolygons = function (c, e, l, r, u) {
+    G.CollidePolygons = function (c, e, k, r, v) {
       c.m_pointCount = 0;
       var q = e.m_radius + r.m_radius;
-      z.s_edgeAO[0] = 0;
-      var t = z.FindMaxSeparation(z.s_edgeAO, e, l, r, u);
-      var f = z.s_edgeAO[0];
+      G.s_edgeAO[0] = 0;
+      var t = G.FindMaxSeparation(G.s_edgeAO, e, k, r, v);
+      var f = G.s_edgeAO[0];
       if (!(t > q)) {
-        z.s_edgeBO[0] = 0;
-        var E = z.FindMaxSeparation(z.s_edgeBO, r, u, e, l);
-        var v = z.s_edgeBO[0];
+        G.s_edgeBO[0] = 0;
+        var E = G.FindMaxSeparation(G.s_edgeBO, r, v, e, k);
+        var a = G.s_edgeBO[0];
         if (!(E > q)) {
-          E > .98 * t + .001 ? (t = r, r = e, e = u, u = v, c.m_type = C.e_faceB, f = 1) : (t = e, e = l, l = u, u = f, c.m_type = C.e_faceA, f = 0);
-          v = z.s_incidentEdge;
-          z.FindIncidentEdge(v, t, e, u, r, l);
+          E > .98 * t + .001 ? (t = r, r = e, e = v, v = a, c.m_type = B.e_faceB, f = 1) : (t = e, e = k, k = v, v = f, c.m_type = B.e_faceA, f = 0);
+          a = G.s_incidentEdge;
+          G.FindIncidentEdge(a, t, e, v, r, k);
           E = parseInt(t.m_vertexCount);
           t = t.m_vertices;
-          r = t[u];
-          var d = u + 1 < E ? t[parseInt(u + 1)] : t[0];
-          t = z.s_localTangent;
+          r = t[v];
+          var d = v + 1 < E ? t[parseInt(v + 1)] : t[0];
+          t = G.s_localTangent;
           t.Set(d.x - r.x, d.y - r.y);
           t.Normalize();
-          E = z.s_localNormal;
+          E = G.s_localNormal;
           E.x = t.y;
           E.y = -t.x;
-          var a = z.s_planePoint;
-          a.Set(.5 * (r.x + d.x), .5 * (r.y + d.y));
-          var A = z.s_tangent;
-          u = e.R;
-          A.x = u.col1.x * t.x + u.col2.x * t.y;
-          A.y = u.col1.y * t.x + u.col2.y * t.y;
-          var h = z.s_tangent2;
-          h.x = -A.x;
-          h.y = -A.y;
-          t = z.s_normal;
-          t.x = A.y;
-          t.y = -A.x;
-          var F = z.s_v11,
-            K = z.s_v12;
-          F.x = e.position.x + (u.col1.x * r.x + u.col2.x * r.y);
-          F.y = e.position.y + (u.col1.y * r.x + u.col2.y * r.y);
-          K.x = e.position.x + (u.col1.x * d.x + u.col2.x * d.y);
-          K.y = e.position.y + (u.col1.y * d.x + u.col2.y * d.y);
+          var y = G.s_planePoint;
+          y.Set(.5 * (r.x + d.x), .5 * (r.y + d.y));
+          var z = G.s_tangent;
+          v = e.R;
+          z.x = v.col1.x * t.x + v.col2.x * t.y;
+          z.y = v.col1.y * t.x + v.col2.y * t.y;
+          var m = G.s_tangent2;
+          m.x = -z.x;
+          m.y = -z.y;
+          t = G.s_normal;
+          t.x = z.y;
+          t.y = -z.x;
+          var F = G.s_v11,
+            b = G.s_v12;
+          F.x = e.position.x + (v.col1.x * r.x + v.col2.x * r.y);
+          F.y = e.position.y + (v.col1.y * r.x + v.col2.y * r.y);
+          b.x = e.position.x + (v.col1.x * d.x + v.col2.x * d.y);
+          b.y = e.position.y + (v.col1.y * d.x + v.col2.y * d.y);
           e = t.x * F.x + t.y * F.y;
-          u = A.x * K.x + A.y * K.y + q;
-          d = z.s_clipPoints1;
-          r = z.s_clipPoints2;
-          v = z.ClipSegmentToLine(d, v, h, -A.x * F.x - A.y * F.y + q);
-          if (!(2 > v || (v = z.ClipSegmentToLine(r, d, A, u), 2 > v))) {
+          v = z.x * b.x + z.y * b.y + q;
+          d = G.s_clipPoints1;
+          r = G.s_clipPoints2;
+          a = G.ClipSegmentToLine(d, a, m, -z.x * F.x - z.y * F.y + q);
+          if (!(2 > a || (a = G.ClipSegmentToLine(r, d, z, v), 2 > a))) {
             c.m_localPlaneNormal.SetV(E);
-            c.m_localPoint.SetV(a);
-            for (a = E = 0; a < m.b2_maxManifoldPoints; ++a) v = r[a], t.x * v.v.x + t.y * v.v.y - e <= q && (A = c.m_points[E], u = l.R, h = v.v.x - l.position.x, F = v.v.y - l.position.y, A.m_localPoint.x = h * u.col1.x + F * u.col1.y, A.m_localPoint.y = h * u.col2.x + F * u.col2.y, A.m_id.Set(v.id), A.m_id.features.flip = f, ++E);
+            c.m_localPoint.SetV(y);
+            for (y = E = 0; y < p.b2_maxManifoldPoints; ++y) a = r[y], t.x * a.v.x + t.y * a.v.y - e <= q && (z = c.m_points[E], v = k.R, m = a.v.x - k.position.x, F = a.v.y - k.position.y, z.m_localPoint.x = m * v.col1.x + F * v.col1.y, z.m_localPoint.y = m * v.col2.x + F * v.col2.y, z.m_id.Set(a.id), z.m_id.features.flip = f, ++E);
             c.m_pointCount = E;
           }
         }
       }
     };
-    z.CollideCircles = function (c, e, l, u, r) {
+    G.CollideCircles = function (c, e, k, v, r) {
       c.m_pointCount = 0;
-      var q = l.R;
+      var q = k.R;
       var t = e.m_p;
-      var f = l.position.x + (q.col1.x * t.x + q.col2.x * t.y);
-      l = l.position.y + (q.col1.y * t.x + q.col2.y * t.y);
+      var f = k.position.x + (q.col1.x * t.x + q.col2.x * t.y);
+      k = k.position.y + (q.col1.y * t.x + q.col2.y * t.y);
       q = r.R;
-      t = u.m_p;
+      t = v.m_p;
       f = r.position.x + (q.col1.x * t.x + q.col2.x * t.y) - f;
-      r = r.position.y + (q.col1.y * t.x + q.col2.y * t.y) - l;
-      q = e.m_radius + u.m_radius;
-      f * f + r * r > q * q || (c.m_type = C.e_circles, c.m_localPoint.SetV(e.m_p), c.m_localPlaneNormal.SetZero(), c.m_pointCount = 1, c.m_points[0].m_localPoint.SetV(u.m_p), c.m_points[0].m_id.key = 0);
+      r = r.position.y + (q.col1.y * t.x + q.col2.y * t.y) - k;
+      q = e.m_radius + v.m_radius;
+      f * f + r * r > q * q || (c.m_type = B.e_circles, c.m_localPoint.SetV(e.m_p), c.m_localPlaneNormal.SetZero(), c.m_pointCount = 1, c.m_points[0].m_localPoint.SetV(v.m_p), c.m_points[0].m_id.key = 0);
     };
-    z.CollidePolygonAndCircle = function (c, e, l, u, r) {
+    G.CollidePolygonAndCircle = function (c, e, k, v, r) {
       c.m_pointCount = 0;
       var q = r.R;
-      var t = u.m_p;
+      var t = v.m_p;
       var f = r.position.y + (q.col1.y * t.x + q.col2.y * t.y);
-      var E = r.position.x + (q.col1.x * t.x + q.col2.x * t.y) - l.position.x;
-      var v = f - l.position.y;
-      q = l.R;
-      l = E * q.col1.x + v * q.col1.y;
-      q = E * q.col2.x + v * q.col2.y;
+      var E = r.position.x + (q.col1.x * t.x + q.col2.x * t.y) - k.position.x;
+      var a = f - k.position.y;
+      q = k.R;
+      k = E * q.col1.x + a * q.col1.y;
+      q = E * q.col2.x + a * q.col2.y;
       var d = 0;
       r = -Number.MAX_VALUE;
-      f = e.m_radius + u.m_radius;
-      var a = parseInt(e.m_vertexCount),
-        A = e.m_vertices;
+      f = e.m_radius + v.m_radius;
+      var y = parseInt(e.m_vertexCount),
+        z = e.m_vertices;
       e = e.m_normals;
-      for (var h = 0; h < a; ++h) {
-        t = A[h];
-        E = l - t.x;
-        v = q - t.y;
-        t = e[h];
-        t = t.x * E + t.y * v;
+      for (var m = 0; m < y; ++m) {
+        t = z[m];
+        E = k - t.x;
+        a = q - t.y;
+        t = e[m];
+        t = t.x * E + t.y * a;
         if (t > f) return;
-        t > r && (r = t, d = h);
+        t > r && (r = t, d = m);
       }
       t = parseInt(d);
-      v = parseInt(t + 1 < a ? t + 1 : 0);
-      E = A[t];
-      A = A[v];
-      if (r < Number.MIN_VALUE) c.m_pointCount = 1, c.m_type = C.e_faceA, c.m_localPlaneNormal.SetV(e[d]), c.m_localPoint.x = .5 * (E.x + A.x), c.m_localPoint.y = .5 * (E.y + A.y);else if (r = (l - A.x) * (E.x - A.x) + (q - A.y) * (E.y - A.y), 0 >= (l - E.x) * (A.x - E.x) + (q - E.y) * (A.y - E.y)) {
-        if ((l - E.x) * (l - E.x) + (q - E.y) * (q - E.y) > f * f) return;
+      a = parseInt(t + 1 < y ? t + 1 : 0);
+      E = z[t];
+      z = z[a];
+      if (r < Number.MIN_VALUE) c.m_pointCount = 1, c.m_type = B.e_faceA, c.m_localPlaneNormal.SetV(e[d]), c.m_localPoint.x = .5 * (E.x + z.x), c.m_localPoint.y = .5 * (E.y + z.y);else if (r = (k - z.x) * (E.x - z.x) + (q - z.y) * (E.y - z.y), 0 >= (k - E.x) * (z.x - E.x) + (q - E.y) * (z.y - E.y)) {
+        if ((k - E.x) * (k - E.x) + (q - E.y) * (q - E.y) > f * f) return;
         c.m_pointCount = 1;
-        c.m_type = C.e_faceA;
-        c.m_localPlaneNormal.x = l - E.x;
+        c.m_type = B.e_faceA;
+        c.m_localPlaneNormal.x = k - E.x;
         c.m_localPlaneNormal.y = q - E.y;
         c.m_localPlaneNormal.Normalize();
         c.m_localPoint.SetV(E);
       } else if (0 >= r) {
-        if ((l - A.x) * (l - A.x) + (q - A.y) * (q - A.y) > f * f) return;
+        if ((k - z.x) * (k - z.x) + (q - z.y) * (q - z.y) > f * f) return;
         c.m_pointCount = 1;
-        c.m_type = C.e_faceA;
-        c.m_localPlaneNormal.x = l - A.x;
-        c.m_localPlaneNormal.y = q - A.y;
+        c.m_type = B.e_faceA;
+        c.m_localPlaneNormal.x = k - z.x;
+        c.m_localPlaneNormal.y = q - z.y;
         c.m_localPlaneNormal.Normalize();
-        c.m_localPoint.SetV(A);
+        c.m_localPoint.SetV(z);
       } else {
-        d = .5 * (E.x + A.x);
-        A = .5 * (E.y + A.y);
-        r = (l - d) * e[t].x + (q - A) * e[t].y;
+        d = .5 * (E.x + z.x);
+        z = .5 * (E.y + z.y);
+        r = (k - d) * e[t].x + (q - z) * e[t].y;
         if (r > f) return;
         c.m_pointCount = 1;
-        c.m_type = C.e_faceA;
+        c.m_type = B.e_faceA;
         c.m_localPlaneNormal.x = e[t].x;
         c.m_localPlaneNormal.y = e[t].y;
         c.m_localPlaneNormal.Normalize();
-        c.m_localPoint.Set(d, A);
+        c.m_localPoint.Set(d, z);
       }
-      c.m_points[0].m_localPoint.SetV(u.m_p);
+      c.m_points[0].m_localPoint.SetV(v.m_p);
       c.m_points[0].m_id.key = 0;
     };
-    z.TestOverlap = function (c, e) {
+    G.TestOverlap = function (c, e) {
       var q = e.lowerBound,
-        l = c.upperBound,
-        t = q.x - l.x,
-        r = q.y - l.y;
+        k = c.upperBound,
+        t = q.x - k.x,
+        r = q.y - k.y;
       q = c.lowerBound;
-      l = e.upperBound;
-      c = q.y - l.y;
-      return 0 < t || 0 < r || 0 < q.x - l.x || 0 < c ? !1 : !0;
+      k = e.upperBound;
+      c = q.y - k.y;
+      return 0 < t || 0 < r || 0 < q.x - k.x || 0 < c ? !1 : !0;
     };
-    k.postDefs.push(function () {
-      k.Collision.b2Collision.s_incidentEdge = z.MakeClipPointVector();
-      k.Collision.b2Collision.s_clipPoints1 = z.MakeClipPointVector();
-      k.Collision.b2Collision.s_clipPoints2 = z.MakeClipPointVector();
-      k.Collision.b2Collision.s_edgeAO = new N(1);
-      k.Collision.b2Collision.s_edgeBO = new N(1);
-      k.Collision.b2Collision.s_localTangent = new h();
-      k.Collision.b2Collision.s_localNormal = new h();
-      k.Collision.b2Collision.s_planePoint = new h();
-      k.Collision.b2Collision.s_normal = new h();
-      k.Collision.b2Collision.s_tangent = new h();
-      k.Collision.b2Collision.s_tangent2 = new h();
-      k.Collision.b2Collision.s_v11 = new h();
-      k.Collision.b2Collision.s_v12 = new h();
-      k.Collision.b2Collision.b2CollidePolyTempVec = new h();
-      k.Collision.b2Collision.b2_nullFeature = 255;
+    l.postDefs.push(function () {
+      l.Collision.b2Collision.s_incidentEdge = G.MakeClipPointVector();
+      l.Collision.b2Collision.s_clipPoints1 = G.MakeClipPointVector();
+      l.Collision.b2Collision.s_clipPoints2 = G.MakeClipPointVector();
+      l.Collision.b2Collision.s_edgeAO = new M(1);
+      l.Collision.b2Collision.s_edgeBO = new M(1);
+      l.Collision.b2Collision.s_localTangent = new m();
+      l.Collision.b2Collision.s_localNormal = new m();
+      l.Collision.b2Collision.s_planePoint = new m();
+      l.Collision.b2Collision.s_normal = new m();
+      l.Collision.b2Collision.s_tangent = new m();
+      l.Collision.b2Collision.s_tangent2 = new m();
+      l.Collision.b2Collision.s_v11 = new m();
+      l.Collision.b2Collision.s_v12 = new m();
+      l.Collision.b2Collision.b2CollidePolyTempVec = new m();
+      l.Collision.b2Collision.b2_nullFeature = 255;
     });
-    B.b2ContactID = function () {
-      this.features = new l();
+    A.b2ContactID = function () {
+      this.features = new k();
     };
-    B.prototype.b2ContactID = function () {
+    A.prototype.b2ContactID = function () {
       this.features._m_id = this;
     };
-    B.prototype.Set = function (c) {
+    A.prototype.Set = function (c) {
       this.key = c._key;
     };
-    B.prototype.Copy = function () {
-      var c = new B();
+    A.prototype.Copy = function () {
+      var c = new A();
       c.key = this.key;
       return c;
     };
-    Object.defineProperty(B.prototype, "key", {
+    Object.defineProperty(A.prototype, "key", {
       enumerable: !1,
       configurable: !0,
       get: function () {
         return this._key;
       }
     });
-    Object.defineProperty(B.prototype, "key", {
+    Object.defineProperty(A.prototype, "key", {
       enumerable: !1,
       configurable: !0,
       set: function (c) {
@@ -925,27 +925,27 @@ var _globalExport;
       }
     });
     x.b2ContactPoint = function () {
-      this.position = new h();
-      this.velocity = new h();
-      this.normal = new h();
-      this.id = new B();
+      this.position = new m();
+      this.velocity = new m();
+      this.normal = new m();
+      this.id = new A();
     };
     S.b2Distance = function () {};
-    S.Distance = function (c, e, l) {
+    S.Distance = function (c, e, k) {
       ++S.b2_gjkCalls;
-      var q = l.proxyA,
-        t = l.proxyB,
-        r = l.transformA,
-        u = l.transformB,
+      var q = k.proxyA,
+        t = k.proxyB,
+        r = k.transformA,
+        v = k.transformB,
         f = S.s_simplex;
-      f.ReadCache(e, q, r, t, u);
+      f.ReadCache(e, q, r, t, v);
       var E = f.m_vertices,
-        v = S.s_saveA,
+        a = S.s_saveA,
         d = S.s_saveB;
       f.GetClosestPoint().LengthSquared();
-      for (var a, A, F = 0; 20 > F;) {
-        var K = f.m_count;
-        for (a = 0; a < K; a++) v[a] = E[a].indexA, d[a] = E[a].indexB;
+      for (var y, z, F = 0; 20 > F;) {
+        var b = f.m_count;
+        for (y = 0; y < b; y++) a[y] = E[y].indexA, d[y] = E[y].indexB;
         switch (f.m_count) {
           case 1:
             break;
@@ -956,45 +956,45 @@ var _globalExport;
             f.Solve3();
             break;
           default:
-            m.b2Assert(!1);
+            p.b2Assert(!1);
         }
         if (3 == f.m_count) break;
-        A = f.GetClosestPoint();
-        A.LengthSquared();
-        a = f.GetSearchDirection();
-        if (a.LengthSquared() < Number.MIN_VALUE * Number.MIN_VALUE) break;
-        A = E[f.m_count];
-        A.indexA = q.GetSupport(p.MulTMV(r.R, a.GetNegative()));
-        A.wA = p.MulX(r, q.GetVertex(A.indexA));
-        A.indexB = t.GetSupport(p.MulTMV(u.R, a));
-        A.wB = p.MulX(u, t.GetVertex(A.indexB));
-        A.w = p.SubtractVV(A.wB, A.wA);
+        z = f.GetClosestPoint();
+        z.LengthSquared();
+        y = f.GetSearchDirection();
+        if (y.LengthSquared() < Number.MIN_VALUE * Number.MIN_VALUE) break;
+        z = E[f.m_count];
+        z.indexA = q.GetSupport(h.MulTMV(r.R, y.GetNegative()));
+        z.wA = h.MulX(r, q.GetVertex(z.indexA));
+        z.indexB = t.GetSupport(h.MulTMV(v.R, y));
+        z.wB = h.MulX(v, t.GetVertex(z.indexB));
+        z.w = h.SubtractVV(z.wB, z.wA);
         ++F;
         ++S.b2_gjkIters;
-        var b = !1;
-        for (a = 0; a < K; a++) if (A.indexA == v[a] && A.indexB == d[a]) {
-          b = !0;
+        var N = !1;
+        for (y = 0; y < b; y++) if (z.indexA == a[y] && z.indexB == d[y]) {
+          N = !0;
           break;
         }
-        if (b) break;
+        if (N) break;
         ++f.m_count;
       }
-      S.b2_gjkMaxIters = p.Max(S.b2_gjkMaxIters, F);
+      S.b2_gjkMaxIters = h.Max(S.b2_gjkMaxIters, F);
       f.GetWitnessPoints(c.pointA, c.pointB);
-      c.distance = p.SubtractVV(c.pointA, c.pointB).Length();
+      c.distance = h.SubtractVV(c.pointA, c.pointB).Length();
       c.iterations = F;
       f.WriteCache(e);
-      l.useRadii && (e = q.m_radius, t = t.m_radius, c.distance > e + t && c.distance > Number.MIN_VALUE ? (c.distance -= e + t, l = p.SubtractVV(c.pointB, c.pointA), l.Normalize(), c.pointA.x += e * l.x, c.pointA.y += e * l.y, c.pointB.x -= t * l.x, c.pointB.y -= t * l.y) : (A = new h(), A.x = .5 * (c.pointA.x + c.pointB.x), A.y = .5 * (c.pointA.y + c.pointB.y), c.pointA.x = c.pointB.x = A.x, c.pointA.y = c.pointB.y = A.y, c.distance = 0));
+      k.useRadii && (e = q.m_radius, t = t.m_radius, c.distance > e + t && c.distance > Number.MIN_VALUE ? (c.distance -= e + t, k = h.SubtractVV(c.pointB, c.pointA), k.Normalize(), c.pointA.x += e * k.x, c.pointA.y += e * k.y, c.pointB.x -= t * k.x, c.pointB.y -= t * k.y) : (z = new m(), z.x = .5 * (c.pointA.x + c.pointB.x), z.y = .5 * (c.pointA.y + c.pointB.y), c.pointA.x = c.pointB.x = z.x, c.pointA.y = c.pointB.y = z.y, c.distance = 0));
     };
-    k.postDefs.push(function () {
-      k.Collision.b2Distance.s_simplex = new r();
-      k.Collision.b2Distance.s_saveA = new N(3);
-      k.Collision.b2Distance.s_saveB = new N(3);
+    l.postDefs.push(function () {
+      l.Collision.b2Distance.s_simplex = new r();
+      l.Collision.b2Distance.s_saveA = new M(3);
+      l.Collision.b2Distance.s_saveB = new M(3);
     });
     T.b2DistanceInput = function () {};
     d.b2DistanceOutput = function () {
-      this.pointA = new h();
-      this.pointB = new h();
+      this.pointA = new m();
+      this.pointB = new m();
     };
     P.b2DistanceProxy = function () {};
     P.prototype.Set = function (c) {
@@ -1013,126 +1013,126 @@ var _globalExport;
           this.m_radius = c.m_radius;
           break;
         default:
-          m.b2Assert(!1);
+          p.b2Assert(!1);
       }
     };
     P.prototype.GetSupport = function (c) {
-      for (var l = 0, e = this.m_vertices[0].x * c.x + this.m_vertices[0].y * c.y, q = 1; q < this.m_count; ++q) {
+      for (var k = 0, e = this.m_vertices[0].x * c.x + this.m_vertices[0].y * c.y, q = 1; q < this.m_count; ++q) {
         var r = this.m_vertices[q].x * c.x + this.m_vertices[q].y * c.y;
-        r > e && (l = q, e = r);
+        r > e && (k = q, e = r);
       }
-      return l;
+      return k;
     };
     P.prototype.GetSupportVertex = function (c) {
-      for (var l = 0, e = this.m_vertices[0].x * c.x + this.m_vertices[0].y * c.y, q = 1; q < this.m_count; ++q) {
+      for (var k = 0, e = this.m_vertices[0].x * c.x + this.m_vertices[0].y * c.y, q = 1; q < this.m_count; ++q) {
         var r = this.m_vertices[q].x * c.x + this.m_vertices[q].y * c.y;
-        r > e && (l = q, e = r);
+        r > e && (k = q, e = r);
       }
-      return this.m_vertices[l];
+      return this.m_vertices[k];
     };
     P.prototype.GetVertexCount = function () {
       return this.m_count;
     };
     P.prototype.GetVertex = function (c) {
       void 0 === c && (c = 0);
-      m.b2Assert(0 <= c && c < this.m_count);
+      p.b2Assert(0 <= c && c < this.m_count);
       return this.m_vertices[c];
     };
-    G.b2DynamicTree = function () {};
-    G.prototype.b2DynamicTree = function () {
+    H.b2DynamicTree = function () {};
+    H.prototype.b2DynamicTree = function () {
       this.m_freeList = this.m_root = null;
       this.m_insertionCount = this.m_path = 0;
     };
-    G.prototype.CreateProxy = function (c, l) {
+    H.prototype.CreateProxy = function (c, k) {
       var e = this.AllocateNode(),
-        q = m.b2_aabbExtension,
-        t = m.b2_aabbExtension;
+        q = p.b2_aabbExtension,
+        t = p.b2_aabbExtension;
       e.aabb.lowerBound.x = c.lowerBound.x - q;
       e.aabb.lowerBound.y = c.lowerBound.y - t;
       e.aabb.upperBound.x = c.upperBound.x + q;
       e.aabb.upperBound.y = c.upperBound.y + t;
-      e.userData = l;
+      e.userData = k;
       this.InsertLeaf(e);
       return e;
     };
-    G.prototype.DestroyProxy = function (c) {
+    H.prototype.DestroyProxy = function (c) {
       this.RemoveLeaf(c);
       this.FreeNode(c);
     };
-    G.prototype.MoveProxy = function (c, e, l) {
-      m.b2Assert(c.IsLeaf());
+    H.prototype.MoveProxy = function (c, e, k) {
+      p.b2Assert(c.IsLeaf());
       if (c.aabb.Contains(e)) return !1;
       this.RemoveLeaf(c);
-      var q = m.b2_aabbExtension + m.b2_aabbMultiplier * (0 < l.x ? l.x : -l.x);
-      l = m.b2_aabbExtension + m.b2_aabbMultiplier * (0 < l.y ? l.y : -l.y);
+      var q = p.b2_aabbExtension + p.b2_aabbMultiplier * (0 < k.x ? k.x : -k.x);
+      k = p.b2_aabbExtension + p.b2_aabbMultiplier * (0 < k.y ? k.y : -k.y);
       c.aabb.lowerBound.x = e.lowerBound.x - q;
-      c.aabb.lowerBound.y = e.lowerBound.y - l;
+      c.aabb.lowerBound.y = e.lowerBound.y - k;
       c.aabb.upperBound.x = e.upperBound.x + q;
-      c.aabb.upperBound.y = e.upperBound.y + l;
+      c.aabb.upperBound.y = e.upperBound.y + k;
       this.InsertLeaf(c);
       return !0;
     };
-    G.prototype.Rebalance = function (c) {
+    H.prototype.Rebalance = function (c) {
       void 0 === c && (c = 0);
-      if (null != this.m_root) for (var l = 0; l < c; l++) {
+      if (null != this.m_root) for (var k = 0; k < c; k++) {
         for (var e = this.m_root, q = 0; 0 == e.IsLeaf();) e = this.m_path >> q & 1 ? e.child2 : e.child1, q = q + 1 & 31;
         ++this.m_path;
         this.RemoveLeaf(e);
         this.InsertLeaf(e);
       }
     };
-    G.prototype.GetFatAABB = function (c) {
+    H.prototype.GetFatAABB = function (c) {
       return c.aabb;
     };
-    G.prototype.GetUserData = function (c) {
+    H.prototype.GetUserData = function (c) {
       return c.userData;
     };
-    G.prototype.Query = function (c, e) {
+    H.prototype.Query = function (c, e) {
       if (null != this.m_root) {
-        var l = new D(),
+        var k = new D(),
           q = 0;
-        for (l[q++] = this.m_root; 0 < q;) {
-          var t = l[--q];
+        for (k[q++] = this.m_root; 0 < q;) {
+          var t = k[--q];
           if (t.aabb.TestOverlap(e)) if (t.IsLeaf()) {
             if (!c(t)) break;
-          } else l[q++] = t.child1, l[q++] = t.child2;
+          } else k[q++] = t.child1, k[q++] = t.child2;
         }
       }
     };
-    G.prototype.RayCast = function (c, l) {
+    H.prototype.RayCast = function (c, k) {
       if (null != this.m_root) {
-        var e = l.p1,
-          q = l.p2,
-          t = p.SubtractVV(e, q);
+        var e = k.p1,
+          q = k.p2,
+          t = h.SubtractVV(e, q);
         t.Normalize();
-        t = p.CrossFV(1, t);
-        var r = p.AbsV(t),
-          u = l.maxFraction,
+        t = h.CrossFV(1, t);
+        var r = h.AbsV(t),
+          v = k.maxFraction,
           f = new w();
-        var v = e.x + u * (q.x - e.x);
-        u = e.y + u * (q.y - e.y);
-        f.lowerBound.x = Math.min(e.x, v);
-        f.lowerBound.y = Math.min(e.y, u);
-        f.upperBound.x = Math.max(e.x, v);
-        f.upperBound.y = Math.max(e.y, u);
+        var a = e.x + v * (q.x - e.x);
+        v = e.y + v * (q.y - e.y);
+        f.lowerBound.x = Math.min(e.x, a);
+        f.lowerBound.y = Math.min(e.y, v);
+        f.upperBound.x = Math.max(e.x, a);
+        f.upperBound.y = Math.max(e.y, v);
         var d = new D(),
-          a = 0;
-        for (d[a++] = this.m_root; 0 < a;) if (v = d[--a], 0 != v.aabb.TestOverlap(f)) {
-          u = v.aabb.GetCenter();
-          var A = v.aabb.GetExtents();
-          if (!(0 < Math.abs(t.x * (e.x - u.x) + t.y * (e.y - u.y)) - r.x * A.x - r.y * A.y)) if (v.IsLeaf()) {
-            u = new M();
-            u.p1 = l.p1;
-            u.p2 = l.p2;
-            u.maxFraction = l.maxFraction;
-            u = c(u, v);
-            if (0 == u) break;
-            0 < u && (v = e.x + u * (q.x - e.x), u = e.y + u * (q.y - e.y), f.lowerBound.x = Math.min(e.x, v), f.lowerBound.y = Math.min(e.y, u), f.upperBound.x = Math.max(e.x, v), f.upperBound.y = Math.max(e.y, u));
-          } else d[a++] = v.child1, d[a++] = v.child2;
+          y = 0;
+        for (d[y++] = this.m_root; 0 < y;) if (a = d[--y], 0 != a.aabb.TestOverlap(f)) {
+          v = a.aabb.GetCenter();
+          var z = a.aabb.GetExtents();
+          if (!(0 < Math.abs(t.x * (e.x - v.x) + t.y * (e.y - v.y)) - r.x * z.x - r.y * z.y)) if (a.IsLeaf()) {
+            v = new L();
+            v.p1 = k.p1;
+            v.p2 = k.p2;
+            v.maxFraction = k.maxFraction;
+            v = c(v, a);
+            if (0 == v) break;
+            0 < v && (a = e.x + v * (q.x - e.x), v = e.y + v * (q.y - e.y), f.lowerBound.x = Math.min(e.x, a), f.lowerBound.y = Math.min(e.y, v), f.upperBound.x = Math.max(e.x, a), f.upperBound.y = Math.max(e.y, v));
+          } else d[y++] = a.child1, d[y++] = a.child2;
         }
       }
     };
-    G.prototype.AllocateNode = function () {
+    H.prototype.AllocateNode = function () {
       if (this.m_freeList) {
         var c = this.m_freeList;
         this.m_freeList = c.parent;
@@ -1141,34 +1141,34 @@ var _globalExport;
         c.child2 = null;
         return c;
       }
-      return new H();
+      return new C();
     };
-    G.prototype.FreeNode = function (c) {
+    H.prototype.FreeNode = function (c) {
       c.parent = this.m_freeList;
       this.m_freeList = c;
     };
-    G.prototype.InsertLeaf = function (c) {
+    H.prototype.InsertLeaf = function (c) {
       ++this.m_insertionCount;
       if (null == this.m_root) this.m_root = c, this.m_root.parent = null;else {
         var e = c.aabb.GetCenter(),
-          l = this.m_root;
-        if (0 == l.IsLeaf()) {
+          k = this.m_root;
+        if (0 == k.IsLeaf()) {
           do {
-            var q = l.child1;
-            l = l.child2;
-            l = Math.abs((q.aabb.lowerBound.x + q.aabb.upperBound.x) / 2 - e.x) + Math.abs((q.aabb.lowerBound.y + q.aabb.upperBound.y) / 2 - e.y) < Math.abs((l.aabb.lowerBound.x + l.aabb.upperBound.x) / 2 - e.x) + Math.abs((l.aabb.lowerBound.y + l.aabb.upperBound.y) / 2 - e.y) ? q : l;
-          } while (0 == l.IsLeaf());
+            var q = k.child1;
+            k = k.child2;
+            k = Math.abs((q.aabb.lowerBound.x + q.aabb.upperBound.x) / 2 - e.x) + Math.abs((q.aabb.lowerBound.y + q.aabb.upperBound.y) / 2 - e.y) < Math.abs((k.aabb.lowerBound.x + k.aabb.upperBound.x) / 2 - e.x) + Math.abs((k.aabb.lowerBound.y + k.aabb.upperBound.y) / 2 - e.y) ? q : k;
+          } while (0 == k.IsLeaf());
         }
-        e = l.parent;
+        e = k.parent;
         q = this.AllocateNode();
         q.parent = e;
         q.userData = null;
-        q.aabb.Combine(c.aabb, l.aabb);
+        q.aabb.Combine(c.aabb, k.aabb);
         if (e) {
-          l.parent.child1 == l ? e.child1 = q : e.child2 = q;
-          q.child1 = l;
+          k.parent.child1 == k ? e.child1 = q : e.child2 = q;
+          q.child1 = k;
           q.child2 = c;
-          l.parent = q;
+          k.parent = q;
           c.parent = q;
           do {
             if (e.aabb.Contains(q.aabb)) break;
@@ -1176,24 +1176,24 @@ var _globalExport;
             q = e;
             e = e.parent;
           } while (e);
-        } else q.child1 = l, q.child2 = c, l.parent = q, this.m_root = c.parent = q;
+        } else q.child1 = k, q.child2 = c, k.parent = q, this.m_root = c.parent = q;
       }
     };
-    G.prototype.RemoveLeaf = function (c) {
+    H.prototype.RemoveLeaf = function (c) {
       if (c == this.m_root) this.m_root = null;else {
         var e = c.parent,
-          l = e.parent;
+          k = e.parent;
         c = e.child1 == c ? e.child2 : e.child1;
-        if (l) for (l.child1 == e ? l.child1 = c : l.child2 = c, c.parent = l, this.FreeNode(e); l;) {
-          e = l.aabb;
-          l.aabb = w.Combine(l.child1.aabb, l.child2.aabb);
-          if (e.Contains(l.aabb)) break;
-          l = l.parent;
+        if (k) for (k.child1 == e ? k.child1 = c : k.child2 = c, c.parent = k, this.FreeNode(e); k;) {
+          e = k.aabb;
+          k.aabb = w.Combine(k.child1.aabb, k.child2.aabb);
+          if (e.Contains(k.aabb)) break;
+          k = k.parent;
         } else this.m_root = c, c.parent = null, this.FreeNode(e);
       }
     };
     J.b2DynamicTreeBroadPhase = function () {
-      this.m_tree = new G();
+      this.m_tree = new H();
       this.m_moveBuffer = new D();
       this.m_pairBuffer = new D();
       this.m_pairCount = 0;
@@ -1209,8 +1209,8 @@ var _globalExport;
       --this.m_proxyCount;
       this.m_tree.DestroyProxy(c);
     };
-    J.prototype.MoveProxy = function (c, e, l) {
-      this.m_tree.MoveProxy(c, e, l) && this.BufferMove(c);
+    J.prototype.MoveProxy = function (c, e, k) {
+      this.m_tree.MoveProxy(c, e, k) && this.BufferMove(c);
     };
     J.prototype.TestOverlap = function (c, e) {
       c = this.m_tree.GetFatAABB(c);
@@ -1228,38 +1228,38 @@ var _globalExport;
     };
     J.prototype.UpdatePairs = function (c) {
       function e(c) {
-        if (c == u) return !0;
-        l.m_pairCount == l.m_pairBuffer.length && (l.m_pairBuffer[l.m_pairCount] = new Q());
-        var e = l.m_pairBuffer[l.m_pairCount];
-        e.proxyA = c < u ? c : u;
-        e.proxyB = c >= u ? c : u;
-        ++l.m_pairCount;
+        if (c == v) return !0;
+        k.m_pairCount == k.m_pairBuffer.length && (k.m_pairBuffer[k.m_pairCount] = new Q());
+        var e = k.m_pairBuffer[k.m_pairCount];
+        e.proxyA = c < v ? c : v;
+        e.proxyB = c >= v ? c : v;
+        ++k.m_pairCount;
         return !0;
       }
-      var l = this,
-        q = l.m_pairCount = 0;
-      for (q = 0; q < l.m_moveBuffer.length; ++q) {
-        var u = l.m_moveBuffer[q];
-        var r = l.m_tree.GetFatAABB(u);
-        l.m_tree.Query(e, r);
+      var k = this,
+        q = k.m_pairCount = 0;
+      for (q = 0; q < k.m_moveBuffer.length; ++q) {
+        var v = k.m_moveBuffer[q];
+        var r = k.m_tree.GetFatAABB(v);
+        k.m_tree.Query(e, r);
       }
-      for (q = l.m_moveBuffer.length = 0; q < l.m_pairCount;) {
-        r = l.m_pairBuffer[q];
-        var f = l.m_tree.GetUserData(r.proxyA),
-          v = l.m_tree.GetUserData(r.proxyB);
-        c(f, v);
-        for (++q; q < l.m_pairCount;) {
-          f = l.m_pairBuffer[q];
+      for (q = k.m_moveBuffer.length = 0; q < k.m_pairCount;) {
+        r = k.m_pairBuffer[q];
+        var f = k.m_tree.GetUserData(r.proxyA),
+          a = k.m_tree.GetUserData(r.proxyB);
+        c(f, a);
+        for (++q; q < k.m_pairCount;) {
+          f = k.m_pairBuffer[q];
           if (f.proxyA != r.proxyA || f.proxyB != r.proxyB) break;
           ++q;
         }
       }
     };
-    J.prototype.Query = function (c, l) {
-      this.m_tree.Query(c, l);
+    J.prototype.Query = function (c, k) {
+      this.m_tree.Query(c, k);
     };
-    J.prototype.RayCast = function (c, l) {
-      this.m_tree.RayCast(c, l);
+    J.prototype.RayCast = function (c, k) {
+      this.m_tree.RayCast(c, k);
     };
     J.prototype.Validate = function () {};
     J.prototype.Rebalance = function (c) {
@@ -1277,49 +1277,49 @@ var _globalExport;
       return 0;
     };
     J.__implements = {};
-    J.__implements[u] = !0;
-    H.b2DynamicTreeNode = function () {
+    J.__implements[v] = !0;
+    C.b2DynamicTreeNode = function () {
       this.aabb = new w();
     };
-    H.prototype.IsLeaf = function () {
+    C.prototype.IsLeaf = function () {
       return null == this.child1;
     };
     Q.b2DynamicTreePair = function () {};
-    C.b2Manifold = function () {
+    B.b2Manifold = function () {
       this.m_pointCount = 0;
     };
-    C.prototype.b2Manifold = function () {
-      this.m_points = new D(m.b2_maxManifoldPoints);
-      for (var c = 0; c < m.b2_maxManifoldPoints; c++) this.m_points[c] = new V();
-      this.m_localPlaneNormal = new h();
-      this.m_localPoint = new h();
+    B.prototype.b2Manifold = function () {
+      this.m_points = new D(p.b2_maxManifoldPoints);
+      for (var c = 0; c < p.b2_maxManifoldPoints; c++) this.m_points[c] = new V();
+      this.m_localPlaneNormal = new m();
+      this.m_localPoint = new m();
     };
-    C.prototype.Reset = function () {
-      for (var c = 0; c < m.b2_maxManifoldPoints; c++) (this.m_points[c] instanceof V ? this.m_points[c] : null).Reset();
+    B.prototype.Reset = function () {
+      for (var c = 0; c < p.b2_maxManifoldPoints; c++) (this.m_points[c] instanceof V ? this.m_points[c] : null).Reset();
       this.m_localPlaneNormal.SetZero();
       this.m_localPoint.SetZero();
       this.m_pointCount = this.m_type = 0;
     };
-    C.prototype.Set = function (c) {
+    B.prototype.Set = function (c) {
       this.m_pointCount = c.m_pointCount;
-      for (var l = 0; l < m.b2_maxManifoldPoints; l++) (this.m_points[l] instanceof V ? this.m_points[l] : null).Set(c.m_points[l]);
+      for (var k = 0; k < p.b2_maxManifoldPoints; k++) (this.m_points[k] instanceof V ? this.m_points[k] : null).Set(c.m_points[k]);
       this.m_localPlaneNormal.SetV(c.m_localPlaneNormal);
       this.m_localPoint.SetV(c.m_localPoint);
       this.m_type = c.m_type;
     };
-    C.prototype.Copy = function () {
-      var c = new C();
+    B.prototype.Copy = function () {
+      var c = new B();
       c.Set(this);
       return c;
     };
-    k.postDefs.push(function () {
-      k.Collision.b2Manifold.e_circles = 1;
-      k.Collision.b2Manifold.e_faceA = 2;
-      k.Collision.b2Manifold.e_faceB = 4;
+    l.postDefs.push(function () {
+      l.Collision.b2Manifold.e_circles = 1;
+      l.Collision.b2Manifold.e_faceA = 2;
+      l.Collision.b2Manifold.e_faceB = 4;
     });
     V.b2ManifoldPoint = function () {
-      this.m_localPoint = new h();
-      this.m_id = new B();
+      this.m_localPoint = new m();
+      this.m_id = new A();
     };
     V.prototype.b2ManifoldPoint = function () {
       this.Reset();
@@ -1336,7 +1336,7 @@ var _globalExport;
       this.m_id.Set(c.m_id);
     };
     I.b2Point = function () {
-      this.p = new h();
+      this.p = new m();
     };
     I.prototype.Support = function () {
       return this.p;
@@ -1344,39 +1344,39 @@ var _globalExport;
     I.prototype.GetFirstVertex = function () {
       return this.p;
     };
-    M.b2RayCastInput = function () {
-      this.p1 = new h();
-      this.p2 = new h();
+    L.b2RayCastInput = function () {
+      this.p1 = new m();
+      this.p2 = new m();
     };
-    M.prototype.b2RayCastInput = function (c, l, e) {
+    L.prototype.b2RayCastInput = function (c, k, e) {
       void 0 === c && (c = null);
-      void 0 === l && (l = null);
+      void 0 === k && (k = null);
       void 0 === e && (e = 1);
       c && this.p1.SetV(c);
-      l && this.p2.SetV(l);
+      k && this.p2.SetV(k);
       this.maxFraction = e;
     };
     W.b2RayCastOutput = function () {
-      this.normal = new h();
+      this.normal = new m();
     };
     R.b2Segment = function () {
-      this.p1 = new h();
-      this.p2 = new h();
+      this.p1 = new m();
+      this.p2 = new m();
     };
-    R.prototype.TestSegment = function (c, l, e, u) {
-      void 0 === u && (u = 0);
+    R.prototype.TestSegment = function (c, k, e, v) {
+      void 0 === v && (v = 0);
       var q = e.p1,
         r = e.p2.x - q.x,
         t = e.p2.y - q.y;
       e = this.p2.y - this.p1.y;
       var f = -(this.p2.x - this.p1.x),
-        v = 100 * Number.MIN_VALUE,
+        a = 100 * Number.MIN_VALUE,
         d = -(r * e + t * f);
-      if (d > v) {
-        var a = q.x - this.p1.x,
-          A = q.y - this.p1.y;
-        q = a * e + A * f;
-        if (0 <= q && q <= u * d && (u = -r * A + t * a, -v * d <= u && u <= d * (1 + v))) return u = Math.sqrt(e * e + f * f), c[0] = q / d, l.Set(e / u, f / u), !0;
+      if (d > a) {
+        var y = q.x - this.p1.x,
+          z = q.y - this.p1.y;
+        q = y * e + z * f;
+        if (0 <= q && q <= v * d && (v = -r * z + t * y, -a * d <= v && v <= d * (1 + a))) return v = Math.sqrt(e * e + f * f), c[0] = q / d, k.Set(e / v, f / v), !0;
       }
       return !1;
     };
@@ -1385,95 +1385,95 @@ var _globalExport;
       this.ExtendBackward(c);
     };
     R.prototype.ExtendForward = function (c) {
-      var l = this.p2.x - this.p1.x,
+      var k = this.p2.x - this.p1.x,
         e = this.p2.y - this.p1.y;
-      c = Math.min(0 < l ? (c.upperBound.x - this.p1.x) / l : 0 > l ? (c.lowerBound.x - this.p1.x) / l : Number.POSITIVE_INFINITY, 0 < e ? (c.upperBound.y - this.p1.y) / e : 0 > e ? (c.lowerBound.y - this.p1.y) / e : Number.POSITIVE_INFINITY);
-      this.p2.x = this.p1.x + l * c;
+      c = Math.min(0 < k ? (c.upperBound.x - this.p1.x) / k : 0 > k ? (c.lowerBound.x - this.p1.x) / k : Number.POSITIVE_INFINITY, 0 < e ? (c.upperBound.y - this.p1.y) / e : 0 > e ? (c.lowerBound.y - this.p1.y) / e : Number.POSITIVE_INFINITY);
+      this.p2.x = this.p1.x + k * c;
       this.p2.y = this.p1.y + e * c;
     };
     R.prototype.ExtendBackward = function (c) {
-      var l = -this.p2.x + this.p1.x,
+      var k = -this.p2.x + this.p1.x,
         e = -this.p2.y + this.p1.y;
-      c = Math.min(0 < l ? (c.upperBound.x - this.p2.x) / l : 0 > l ? (c.lowerBound.x - this.p2.x) / l : Number.POSITIVE_INFINITY, 0 < e ? (c.upperBound.y - this.p2.y) / e : 0 > e ? (c.lowerBound.y - this.p2.y) / e : Number.POSITIVE_INFINITY);
-      this.p1.x = this.p2.x + l * c;
+      c = Math.min(0 < k ? (c.upperBound.x - this.p2.x) / k : 0 > k ? (c.lowerBound.x - this.p2.x) / k : Number.POSITIVE_INFINITY, 0 < e ? (c.upperBound.y - this.p2.y) / e : 0 > e ? (c.lowerBound.y - this.p2.y) / e : Number.POSITIVE_INFINITY);
+      this.p1.x = this.p2.x + k * c;
       this.p1.y = this.p2.y + e * c;
     };
     e.b2SeparationFunction = function () {
-      this.m_localPoint = new h();
-      this.m_axis = new h();
+      this.m_localPoint = new m();
+      this.m_axis = new m();
     };
-    e.prototype.Initialize = function (c, l, u, r, f) {
-      this.m_proxyA = l;
+    e.prototype.Initialize = function (c, k, v, r, f) {
+      this.m_proxyA = k;
       this.m_proxyB = r;
-      l = parseInt(c.count);
-      m.b2Assert(0 < l && 3 > l);
-      if (1 == l) {
+      k = parseInt(c.count);
+      p.b2Assert(0 < k && 3 > k);
+      if (1 == k) {
         this.m_type = e.e_points;
         var q = this.m_proxyA.GetVertex(c.indexA[0]);
         var t = this.m_proxyB.GetVertex(c.indexB[0]);
-        var v = q;
-        var d = u.R;
-        q = u.position.x + (d.col1.x * v.x + d.col2.x * v.y);
-        u = u.position.y + (d.col1.y * v.x + d.col2.y * v.y);
-        v = t;
+        var a = q;
+        var d = v.R;
+        q = v.position.x + (d.col1.x * a.x + d.col2.x * a.y);
+        v = v.position.y + (d.col1.y * a.x + d.col2.y * a.y);
+        a = t;
         d = f.R;
-        t = f.position.x + (d.col1.x * v.x + d.col2.x * v.y);
-        f = f.position.y + (d.col1.y * v.x + d.col2.y * v.y);
+        t = f.position.x + (d.col1.x * a.x + d.col2.x * a.y);
+        f = f.position.y + (d.col1.y * a.x + d.col2.y * a.y);
         this.m_axis.x = t - q;
-        this.m_axis.y = f - u;
+        this.m_axis.y = f - v;
         this.m_axis.Normalize();
-      } else if (c.indexB[0] == c.indexB[1]) this.m_type = e.e_faceA, l = this.m_proxyA.GetVertex(c.indexA[0]), r = this.m_proxyA.GetVertex(c.indexA[1]), t = this.m_proxyB.GetVertex(c.indexB[0]), this.m_localPoint.x = .5 * (l.x + r.x), this.m_localPoint.y = .5 * (l.y + r.y), this.m_axis = p.CrossVF(p.SubtractVV(r, l), 1), this.m_axis.Normalize(), v = this.m_axis, d = u.R, l = d.col1.x * v.x + d.col2.x * v.y, r = d.col1.y * v.x + d.col2.y * v.y, v = this.m_localPoint, d = u.R, q = u.position.x + (d.col1.x * v.x + d.col2.x * v.y), u = u.position.y + (d.col1.y * v.x + d.col2.y * v.y), v = t, d = f.R, t = f.position.x + (d.col1.x * v.x + d.col2.x * v.y), f = f.position.y + (d.col1.y * v.x + d.col2.y * v.y), 0 > (t - q) * l + (f - u) * r && this.m_axis.NegativeSelf();else if (c.indexA[0] == c.indexA[0]) this.m_type = e.e_faceB, d = this.m_proxyB.GetVertex(c.indexB[0]), v = this.m_proxyB.GetVertex(c.indexB[1]), q = this.m_proxyA.GetVertex(c.indexA[0]), this.m_localPoint.x = .5 * (d.x + v.x), this.m_localPoint.y = .5 * (d.y + v.y), this.m_axis = p.CrossVF(p.SubtractVV(v, d), 1), this.m_axis.Normalize(), v = this.m_axis, d = f.R, l = d.col1.x * v.x + d.col2.x * v.y, r = d.col1.y * v.x + d.col2.y * v.y, v = this.m_localPoint, d = f.R, t = f.position.x + (d.col1.x * v.x + d.col2.x * v.y), f = f.position.y + (d.col1.y * v.x + d.col2.y * v.y), v = q, d = u.R, q = u.position.x + (d.col1.x * v.x + d.col2.x * v.y), u = u.position.y + (d.col1.y * v.x + d.col2.y * v.y), 0 > (q - t) * l + (u - f) * r && this.m_axis.NegativeSelf();else {
-        l = this.m_proxyA.GetVertex(c.indexA[0]);
+      } else if (c.indexB[0] == c.indexB[1]) this.m_type = e.e_faceA, k = this.m_proxyA.GetVertex(c.indexA[0]), r = this.m_proxyA.GetVertex(c.indexA[1]), t = this.m_proxyB.GetVertex(c.indexB[0]), this.m_localPoint.x = .5 * (k.x + r.x), this.m_localPoint.y = .5 * (k.y + r.y), this.m_axis = h.CrossVF(h.SubtractVV(r, k), 1), this.m_axis.Normalize(), a = this.m_axis, d = v.R, k = d.col1.x * a.x + d.col2.x * a.y, r = d.col1.y * a.x + d.col2.y * a.y, a = this.m_localPoint, d = v.R, q = v.position.x + (d.col1.x * a.x + d.col2.x * a.y), v = v.position.y + (d.col1.y * a.x + d.col2.y * a.y), a = t, d = f.R, t = f.position.x + (d.col1.x * a.x + d.col2.x * a.y), f = f.position.y + (d.col1.y * a.x + d.col2.y * a.y), 0 > (t - q) * k + (f - v) * r && this.m_axis.NegativeSelf();else if (c.indexA[0] == c.indexA[0]) this.m_type = e.e_faceB, d = this.m_proxyB.GetVertex(c.indexB[0]), a = this.m_proxyB.GetVertex(c.indexB[1]), q = this.m_proxyA.GetVertex(c.indexA[0]), this.m_localPoint.x = .5 * (d.x + a.x), this.m_localPoint.y = .5 * (d.y + a.y), this.m_axis = h.CrossVF(h.SubtractVV(a, d), 1), this.m_axis.Normalize(), a = this.m_axis, d = f.R, k = d.col1.x * a.x + d.col2.x * a.y, r = d.col1.y * a.x + d.col2.y * a.y, a = this.m_localPoint, d = f.R, t = f.position.x + (d.col1.x * a.x + d.col2.x * a.y), f = f.position.y + (d.col1.y * a.x + d.col2.y * a.y), a = q, d = v.R, q = v.position.x + (d.col1.x * a.x + d.col2.x * a.y), v = v.position.y + (d.col1.y * a.x + d.col2.y * a.y), 0 > (q - t) * k + (v - f) * r && this.m_axis.NegativeSelf();else {
+        k = this.m_proxyA.GetVertex(c.indexA[0]);
         r = this.m_proxyA.GetVertex(c.indexA[1]);
         d = this.m_proxyB.GetVertex(c.indexB[0]);
-        v = this.m_proxyB.GetVertex(c.indexB[1]);
-        p.MulX(u, q);
-        q = p.MulMV(u.R, p.SubtractVV(r, l));
-        p.MulX(f, t);
-        c = p.MulMV(f.R, p.SubtractVV(v, d));
+        a = this.m_proxyB.GetVertex(c.indexB[1]);
+        h.MulX(v, q);
+        q = h.MulMV(v.R, h.SubtractVV(r, k));
+        h.MulX(f, t);
+        c = h.MulMV(f.R, h.SubtractVV(a, d));
         f = q.x * q.x + q.y * q.y;
         t = c.x * c.x + c.y * c.y;
-        var a = p.SubtractVV(c, q);
-        u = q.x * a.x + q.y * a.y;
-        a = c.x * a.x + c.y * a.y;
+        var y = h.SubtractVV(c, q);
+        v = q.x * y.x + q.y * y.y;
+        y = c.x * y.x + c.y * y.y;
         q = q.x * c.x + q.y * c.y;
-        var A = f * t - q * q;
+        var z = f * t - q * q;
         c = 0;
-        0 != A && (c = p.Clamp((q * a - u * t) / A, 0, 1));
-        0 > (q * c + a) / t && (c = p.Clamp((q - u) / f, 0, 1));
-        q = new h();
-        q.x = l.x + c * (r.x - l.x);
-        q.y = l.y + c * (r.y - l.y);
-        t = new h();
-        t.x = d.x + c * (v.x - d.x);
-        t.y = d.y + c * (v.y - d.y);
-        0 == c || 1 == c ? (this.m_type = e.e_faceB, this.m_axis = p.CrossVF(p.SubtractVV(v, d), 1), this.m_axis.Normalize(), this.m_localPoint = t) : (this.m_type = e.e_faceA, this.m_axis = p.CrossVF(p.SubtractVV(r, l), 1), this.m_localPoint = q);
+        0 != z && (c = h.Clamp((q * y - v * t) / z, 0, 1));
+        0 > (q * c + y) / t && (c = h.Clamp((q - v) / f, 0, 1));
+        q = new m();
+        q.x = k.x + c * (r.x - k.x);
+        q.y = k.y + c * (r.y - k.y);
+        t = new m();
+        t.x = d.x + c * (a.x - d.x);
+        t.y = d.y + c * (a.y - d.y);
+        0 == c || 1 == c ? (this.m_type = e.e_faceB, this.m_axis = h.CrossVF(h.SubtractVV(a, d), 1), this.m_axis.Normalize(), this.m_localPoint = t) : (this.m_type = e.e_faceA, this.m_axis = h.CrossVF(h.SubtractVV(r, k), 1), this.m_localPoint = q);
         0 > c && this.m_axis.NegativeSelf();
       }
     };
-    e.prototype.Evaluate = function (c, l) {
+    e.prototype.Evaluate = function (c, k) {
       var q;
       switch (this.m_type) {
         case e.e_points:
-          var u = p.MulTMV(c.R, this.m_axis);
-          var r = p.MulTMV(l.R, this.m_axis.GetNegative());
-          u = this.m_proxyA.GetSupportVertex(u);
+          var v = h.MulTMV(c.R, this.m_axis);
+          var r = h.MulTMV(k.R, this.m_axis.GetNegative());
+          v = this.m_proxyA.GetSupportVertex(v);
           r = this.m_proxyB.GetSupportVertex(r);
-          c = p.MulX(c, u);
-          l = p.MulX(l, r);
-          return q = (l.x - c.x) * this.m_axis.x + (l.y - c.y) * this.m_axis.y;
+          c = h.MulX(c, v);
+          k = h.MulX(k, r);
+          return q = (k.x - c.x) * this.m_axis.x + (k.y - c.y) * this.m_axis.y;
         case e.e_faceA:
-          return q = p.MulMV(c.R, this.m_axis), c = p.MulX(c, this.m_localPoint), r = p.MulTMV(l.R, q.GetNegative()), r = this.m_proxyB.GetSupportVertex(r), l = p.MulX(l, r), q = (l.x - c.x) * q.x + (l.y - c.y) * q.y;
+          return q = h.MulMV(c.R, this.m_axis), c = h.MulX(c, this.m_localPoint), r = h.MulTMV(k.R, q.GetNegative()), r = this.m_proxyB.GetSupportVertex(r), k = h.MulX(k, r), q = (k.x - c.x) * q.x + (k.y - c.y) * q.y;
         case e.e_faceB:
-          return q = p.MulMV(l.R, this.m_axis), l = p.MulX(l, this.m_localPoint), u = p.MulTMV(c.R, q.GetNegative()), u = this.m_proxyA.GetSupportVertex(u), c = p.MulX(c, u), q = (c.x - l.x) * q.x + (c.y - l.y) * q.y;
+          return q = h.MulMV(k.R, this.m_axis), k = h.MulX(k, this.m_localPoint), v = h.MulTMV(c.R, q.GetNegative()), v = this.m_proxyA.GetSupportVertex(v), c = h.MulX(c, v), q = (c.x - k.x) * q.x + (c.y - k.y) * q.y;
         default:
-          return m.b2Assert(!1), 0;
+          return p.b2Assert(!1), 0;
       }
     };
-    k.postDefs.push(function () {
-      k.Collision.b2SeparationFunction.e_points = 1;
-      k.Collision.b2SeparationFunction.e_faceA = 2;
-      k.Collision.b2SeparationFunction.e_faceB = 4;
+    l.postDefs.push(function () {
+      l.Collision.b2SeparationFunction.e_points = 1;
+      l.Collision.b2SeparationFunction.e_faceA = 2;
+      l.Collision.b2SeparationFunction.e_faceB = 4;
     });
     r.b2Simplex = function () {
       this.m_v1 = new f();
@@ -1486,120 +1486,120 @@ var _globalExport;
       this.m_vertices[1] = this.m_v2;
       this.m_vertices[2] = this.m_v3;
     };
-    r.prototype.ReadCache = function (c, l, e, u, r) {
-      m.b2Assert(0 <= c.count && 3 >= c.count);
+    r.prototype.ReadCache = function (c, k, e, v, r) {
+      p.b2Assert(0 <= c.count && 3 >= c.count);
       this.m_count = c.count;
       for (var q = this.m_vertices, f = 0; f < this.m_count; f++) {
         var t = q[f];
         t.indexA = c.indexA[f];
         t.indexB = c.indexB[f];
-        var v = l.GetVertex(t.indexA);
-        var d = u.GetVertex(t.indexB);
-        t.wA = p.MulX(e, v);
-        t.wB = p.MulX(r, d);
-        t.w = p.SubtractVV(t.wB, t.wA);
+        var a = k.GetVertex(t.indexA);
+        var d = v.GetVertex(t.indexB);
+        t.wA = h.MulX(e, a);
+        t.wB = h.MulX(r, d);
+        t.w = h.SubtractVV(t.wB, t.wA);
         t.a = 0;
       }
-      1 < this.m_count && (c = c.metric, v = this.GetMetric(), v < .5 * c || 2 * c < v || v < Number.MIN_VALUE) && (this.m_count = 0);
-      0 == this.m_count && (t = q[0], t.indexA = 0, t.indexB = 0, v = l.GetVertex(0), d = u.GetVertex(0), t.wA = p.MulX(e, v), t.wB = p.MulX(r, d), t.w = p.SubtractVV(t.wB, t.wA), this.m_count = 1);
+      1 < this.m_count && (c = c.metric, a = this.GetMetric(), a < .5 * c || 2 * c < a || a < Number.MIN_VALUE) && (this.m_count = 0);
+      0 == this.m_count && (t = q[0], t.indexA = 0, t.indexB = 0, a = k.GetVertex(0), d = v.GetVertex(0), t.wA = h.MulX(e, a), t.wB = h.MulX(r, d), t.w = h.SubtractVV(t.wB, t.wA), this.m_count = 1);
     };
     r.prototype.WriteCache = function (c) {
       c.metric = this.GetMetric();
-      c.count = k.parseUInt(this.m_count);
-      for (var l = this.m_vertices, e = 0; e < this.m_count; e++) c.indexA[e] = k.parseUInt(l[e].indexA), c.indexB[e] = k.parseUInt(l[e].indexB);
+      c.count = l.parseUInt(this.m_count);
+      for (var k = this.m_vertices, e = 0; e < this.m_count; e++) c.indexA[e] = l.parseUInt(k[e].indexA), c.indexB[e] = l.parseUInt(k[e].indexB);
     };
     r.prototype.GetSearchDirection = function () {
       switch (this.m_count) {
         case 1:
           return this.m_v1.w.GetNegative();
         case 2:
-          var c = p.SubtractVV(this.m_v2.w, this.m_v1.w);
-          return 0 < p.CrossVV(c, this.m_v1.w.GetNegative()) ? p.CrossFV(1, c) : p.CrossVF(c, 1);
+          var c = h.SubtractVV(this.m_v2.w, this.m_v1.w);
+          return 0 < h.CrossVV(c, this.m_v1.w.GetNegative()) ? h.CrossFV(1, c) : h.CrossVF(c, 1);
         default:
-          return m.b2Assert(!1), new h();
+          return p.b2Assert(!1), new m();
       }
     };
     r.prototype.GetClosestPoint = function () {
       switch (this.m_count) {
         case 0:
-          return m.b2Assert(!1), new h();
+          return p.b2Assert(!1), new m();
         case 1:
           return this.m_v1.w;
         case 2:
-          return new h(this.m_v1.a * this.m_v1.w.x + this.m_v2.a * this.m_v2.w.x, this.m_v1.a * this.m_v1.w.y + this.m_v2.a * this.m_v2.w.y);
+          return new m(this.m_v1.a * this.m_v1.w.x + this.m_v2.a * this.m_v2.w.x, this.m_v1.a * this.m_v1.w.y + this.m_v2.a * this.m_v2.w.y);
         default:
-          return m.b2Assert(!1), new h();
+          return p.b2Assert(!1), new m();
       }
     };
-    r.prototype.GetWitnessPoints = function (c, l) {
+    r.prototype.GetWitnessPoints = function (c, k) {
       switch (this.m_count) {
         case 0:
-          m.b2Assert(!1);
+          p.b2Assert(!1);
           break;
         case 1:
           c.SetV(this.m_v1.wA);
-          l.SetV(this.m_v1.wB);
+          k.SetV(this.m_v1.wB);
           break;
         case 2:
           c.x = this.m_v1.a * this.m_v1.wA.x + this.m_v2.a * this.m_v2.wA.x;
           c.y = this.m_v1.a * this.m_v1.wA.y + this.m_v2.a * this.m_v2.wA.y;
-          l.x = this.m_v1.a * this.m_v1.wB.x + this.m_v2.a * this.m_v2.wB.x;
-          l.y = this.m_v1.a * this.m_v1.wB.y + this.m_v2.a * this.m_v2.wB.y;
+          k.x = this.m_v1.a * this.m_v1.wB.x + this.m_v2.a * this.m_v2.wB.x;
+          k.y = this.m_v1.a * this.m_v1.wB.y + this.m_v2.a * this.m_v2.wB.y;
           break;
         case 3:
-          l.x = c.x = this.m_v1.a * this.m_v1.wA.x + this.m_v2.a * this.m_v2.wA.x + this.m_v3.a * this.m_v3.wA.x;
-          l.y = c.y = this.m_v1.a * this.m_v1.wA.y + this.m_v2.a * this.m_v2.wA.y + this.m_v3.a * this.m_v3.wA.y;
+          k.x = c.x = this.m_v1.a * this.m_v1.wA.x + this.m_v2.a * this.m_v2.wA.x + this.m_v3.a * this.m_v3.wA.x;
+          k.y = c.y = this.m_v1.a * this.m_v1.wA.y + this.m_v2.a * this.m_v2.wA.y + this.m_v3.a * this.m_v3.wA.y;
           break;
         default:
-          m.b2Assert(!1);
+          p.b2Assert(!1);
       }
     };
     r.prototype.GetMetric = function () {
       switch (this.m_count) {
         case 0:
-          return m.b2Assert(!1), 0;
+          return p.b2Assert(!1), 0;
         case 1:
           return 0;
         case 2:
-          return p.SubtractVV(this.m_v1.w, this.m_v2.w).Length();
+          return h.SubtractVV(this.m_v1.w, this.m_v2.w).Length();
         case 3:
-          return p.CrossVV(p.SubtractVV(this.m_v2.w, this.m_v1.w), p.SubtractVV(this.m_v3.w, this.m_v1.w));
+          return h.CrossVV(h.SubtractVV(this.m_v2.w, this.m_v1.w), h.SubtractVV(this.m_v3.w, this.m_v1.w));
         default:
-          return m.b2Assert(!1), 0;
+          return p.b2Assert(!1), 0;
       }
     };
     r.prototype.Solve2 = function () {
       var c = this.m_v1.w,
-        l = this.m_v2.w,
-        e = p.SubtractVV(l, c);
+        k = this.m_v2.w,
+        e = h.SubtractVV(k, c);
       c = -(c.x * e.x + c.y * e.y);
-      0 >= c ? this.m_count = this.m_v1.a = 1 : (l = l.x * e.x + l.y * e.y, 0 >= l ? (this.m_count = this.m_v2.a = 1, this.m_v1.Set(this.m_v2)) : (e = 1 / (l + c), this.m_v1.a = l * e, this.m_v2.a = c * e, this.m_count = 2));
+      0 >= c ? this.m_count = this.m_v1.a = 1 : (k = k.x * e.x + k.y * e.y, 0 >= k ? (this.m_count = this.m_v2.a = 1, this.m_v1.Set(this.m_v2)) : (e = 1 / (k + c), this.m_v1.a = k * e, this.m_v2.a = c * e, this.m_count = 2));
     };
     r.prototype.Solve3 = function () {
       var c = this.m_v1.w,
-        l = this.m_v2.w,
+        k = this.m_v2.w,
         e = this.m_v3.w,
-        u = p.SubtractVV(l, c),
-        r = p.Dot(c, u),
-        f = p.Dot(l, u);
+        v = h.SubtractVV(k, c),
+        r = h.Dot(c, v),
+        f = h.Dot(k, v);
       r = -r;
-      var v = p.SubtractVV(e, c),
-        d = p.Dot(c, v),
-        a = p.Dot(e, v);
+      var a = h.SubtractVV(e, c),
+        d = h.Dot(c, a),
+        y = h.Dot(e, a);
       d = -d;
-      var A = p.SubtractVV(e, l),
-        h = p.Dot(l, A);
-      A = p.Dot(e, A);
-      h = -h;
-      v = p.CrossVV(u, v);
-      u = v * p.CrossVV(l, e);
-      e = v * p.CrossVV(e, c);
-      c = v * p.CrossVV(c, l);
-      0 >= r && 0 >= d ? this.m_count = this.m_v1.a = 1 : 0 < f && 0 < r && 0 >= c ? (a = 1 / (f + r), this.m_v1.a = f * a, this.m_v2.a = r * a, this.m_count = 2) : 0 < a && 0 < d && 0 >= e ? (f = 1 / (a + d), this.m_v1.a = a * f, this.m_v3.a = d * f, this.m_count = 2, this.m_v2.Set(this.m_v3)) : 0 >= f && 0 >= h ? (this.m_count = this.m_v2.a = 1, this.m_v1.Set(this.m_v2)) : 0 >= a && 0 >= A ? (this.m_count = this.m_v3.a = 1, this.m_v1.Set(this.m_v3)) : 0 < A && 0 < h && 0 >= u ? (f = 1 / (A + h), this.m_v2.a = A * f, this.m_v3.a = h * f, this.m_count = 2, this.m_v1.Set(this.m_v3)) : (f = 1 / (u + e + c), this.m_v1.a = u * f, this.m_v2.a = e * f, this.m_v3.a = c * f, this.m_count = 3);
+      var z = h.SubtractVV(e, k),
+        m = h.Dot(k, z);
+      z = h.Dot(e, z);
+      m = -m;
+      a = h.CrossVV(v, a);
+      v = a * h.CrossVV(k, e);
+      e = a * h.CrossVV(e, c);
+      c = a * h.CrossVV(c, k);
+      0 >= r && 0 >= d ? this.m_count = this.m_v1.a = 1 : 0 < f && 0 < r && 0 >= c ? (y = 1 / (f + r), this.m_v1.a = f * y, this.m_v2.a = r * y, this.m_count = 2) : 0 < y && 0 < d && 0 >= e ? (f = 1 / (y + d), this.m_v1.a = y * f, this.m_v3.a = d * f, this.m_count = 2, this.m_v2.Set(this.m_v3)) : 0 >= f && 0 >= m ? (this.m_count = this.m_v2.a = 1, this.m_v1.Set(this.m_v2)) : 0 >= y && 0 >= z ? (this.m_count = this.m_v3.a = 1, this.m_v1.Set(this.m_v3)) : 0 < z && 0 < m && 0 >= v ? (f = 1 / (z + m), this.m_v2.a = z * f, this.m_v3.a = m * f, this.m_count = 2, this.m_v1.Set(this.m_v3)) : (f = 1 / (v + e + c), this.m_v1.a = v * f, this.m_v2.a = e * f, this.m_v3.a = c * f, this.m_count = 3);
     };
     F.b2SimplexCache = function () {
-      this.indexA = new N(3);
-      this.indexB = new N(3);
+      this.indexA = new M(3);
+      this.indexB = new M(3);
     };
     f.b2SimplexVertex = function () {};
     f.prototype.Set = function (c) {
@@ -1610,170 +1610,170 @@ var _globalExport;
       this.indexA = c.indexA;
       this.indexB = c.indexB;
     };
-    v.b2TimeOfImpact = function () {};
-    v.TimeOfImpact = function (c) {
-      ++v.b2_toiCalls;
-      var l = c.proxyA,
+    y.b2TimeOfImpact = function () {};
+    y.TimeOfImpact = function (c) {
+      ++y.b2_toiCalls;
+      var k = c.proxyA,
         e = c.proxyB,
-        u = c.sweepA,
+        v = c.sweepA,
         r = c.sweepB;
-      m.b2Assert(u.t0 == r.t0);
-      m.b2Assert(1 - u.t0 > Number.MIN_VALUE);
-      var f = l.m_radius + e.m_radius;
+      p.b2Assert(v.t0 == r.t0);
+      p.b2Assert(1 - v.t0 > Number.MIN_VALUE);
+      var f = k.m_radius + e.m_radius;
       c = c.tolerance;
       var q = 0,
-        d = 0,
-        a = 0;
-      v.s_cache.count = 0;
-      for (v.s_distanceInput.useRadii = !1;;) {
-        u.GetTransform(v.s_xfA, q);
-        r.GetTransform(v.s_xfB, q);
-        v.s_distanceInput.proxyA = l;
-        v.s_distanceInput.proxyB = e;
-        v.s_distanceInput.transformA = v.s_xfA;
-        v.s_distanceInput.transformB = v.s_xfB;
-        S.Distance(v.s_distanceOutput, v.s_cache, v.s_distanceInput);
-        if (0 >= v.s_distanceOutput.distance) {
+        a = 0,
+        d = 0;
+      y.s_cache.count = 0;
+      for (y.s_distanceInput.useRadii = !1;;) {
+        v.GetTransform(y.s_xfA, q);
+        r.GetTransform(y.s_xfB, q);
+        y.s_distanceInput.proxyA = k;
+        y.s_distanceInput.proxyB = e;
+        y.s_distanceInput.transformA = y.s_xfA;
+        y.s_distanceInput.transformB = y.s_xfB;
+        S.Distance(y.s_distanceOutput, y.s_cache, y.s_distanceInput);
+        if (0 >= y.s_distanceOutput.distance) {
           q = 1;
           break;
         }
-        v.s_fcn.Initialize(v.s_cache, l, v.s_xfA, e, v.s_xfB);
-        var A = v.s_fcn.Evaluate(v.s_xfA, v.s_xfB);
-        if (0 >= A) {
+        y.s_fcn.Initialize(y.s_cache, k, y.s_xfA, e, y.s_xfB);
+        var z = y.s_fcn.Evaluate(y.s_xfA, y.s_xfB);
+        if (0 >= z) {
           q = 1;
           break;
         }
-        0 == d && (a = A > f ? p.Max(f - c, .75 * f) : p.Max(A - c, .02 * f));
-        if (A - a < .5 * c) {
-          if (0 == d) {
+        0 == a && (d = z > f ? h.Max(f - c, .75 * f) : h.Max(z - c, .02 * f));
+        if (z - d < .5 * c) {
+          if (0 == a) {
             q = 1;
             break;
           }
           break;
         }
-        var h = q,
+        var m = q,
           F = q,
-          K = 1;
-        u.GetTransform(v.s_xfA, K);
-        r.GetTransform(v.s_xfB, K);
-        var b = v.s_fcn.Evaluate(v.s_xfA, v.s_xfB);
-        if (b >= a) {
+          b = 1;
+        v.GetTransform(y.s_xfA, b);
+        r.GetTransform(y.s_xfB, b);
+        var N = y.s_fcn.Evaluate(y.s_xfA, y.s_xfB);
+        if (N >= d) {
           q = 1;
           break;
         }
         for (var g = 0;;) {
-          var n = g & 1 ? F + (a - A) * (K - F) / (b - A) : .5 * (F + K);
-          u.GetTransform(v.s_xfA, n);
-          r.GetTransform(v.s_xfB, n);
-          var w = v.s_fcn.Evaluate(v.s_xfA, v.s_xfB);
-          if (p.Abs(w - a) < .025 * c) {
-            h = n;
+          var n = g & 1 ? F + (d - z) * (b - F) / (N - z) : .5 * (F + b);
+          v.GetTransform(y.s_xfA, n);
+          r.GetTransform(y.s_xfB, n);
+          var w = y.s_fcn.Evaluate(y.s_xfA, y.s_xfB);
+          if (h.Abs(w - d) < .025 * c) {
+            m = n;
             break;
           }
-          w > a ? (F = n, A = w) : (K = n, b = w);
+          w > d ? (F = n, z = w) : (b = n, N = w);
           ++g;
-          ++v.b2_toiRootIters;
+          ++y.b2_toiRootIters;
           if (50 == g) break;
         }
-        v.b2_toiMaxRootIters = p.Max(v.b2_toiMaxRootIters, g);
-        if (h < (1 + 100 * Number.MIN_VALUE) * q) break;
-        q = h;
-        d++;
-        ++v.b2_toiIters;
-        if (1E3 == d) break;
+        y.b2_toiMaxRootIters = h.Max(y.b2_toiMaxRootIters, g);
+        if (m < (1 + 100 * Number.MIN_VALUE) * q) break;
+        q = m;
+        a++;
+        ++y.b2_toiIters;
+        if (1E3 == a) break;
       }
-      v.b2_toiMaxIters = p.Max(v.b2_toiMaxIters, d);
+      y.b2_toiMaxIters = h.Max(y.b2_toiMaxIters, a);
       return q;
     };
-    k.postDefs.push(function () {
-      k.Collision.b2TimeOfImpact.b2_toiCalls = 0;
-      k.Collision.b2TimeOfImpact.b2_toiIters = 0;
-      k.Collision.b2TimeOfImpact.b2_toiMaxIters = 0;
-      k.Collision.b2TimeOfImpact.b2_toiRootIters = 0;
-      k.Collision.b2TimeOfImpact.b2_toiMaxRootIters = 0;
-      k.Collision.b2TimeOfImpact.s_cache = new F();
-      k.Collision.b2TimeOfImpact.s_distanceInput = new T();
-      k.Collision.b2TimeOfImpact.s_xfA = new y();
-      k.Collision.b2TimeOfImpact.s_xfB = new y();
-      k.Collision.b2TimeOfImpact.s_fcn = new e();
-      k.Collision.b2TimeOfImpact.s_distanceOutput = new d();
+    l.postDefs.push(function () {
+      l.Collision.b2TimeOfImpact.b2_toiCalls = 0;
+      l.Collision.b2TimeOfImpact.b2_toiIters = 0;
+      l.Collision.b2TimeOfImpact.b2_toiMaxIters = 0;
+      l.Collision.b2TimeOfImpact.b2_toiRootIters = 0;
+      l.Collision.b2TimeOfImpact.b2_toiMaxRootIters = 0;
+      l.Collision.b2TimeOfImpact.s_cache = new F();
+      l.Collision.b2TimeOfImpact.s_distanceInput = new T();
+      l.Collision.b2TimeOfImpact.s_xfA = new u();
+      l.Collision.b2TimeOfImpact.s_xfB = new u();
+      l.Collision.b2TimeOfImpact.s_fcn = new e();
+      l.Collision.b2TimeOfImpact.s_distanceOutput = new d();
     });
-    A.b2TOIInput = function () {
+    z.b2TOIInput = function () {
       this.proxyA = new P();
       this.proxyB = new P();
       this.sweepA = new g();
       this.sweepB = new g();
     };
-    K.b2WorldManifold = function () {
-      this.m_normal = new h();
+    N.b2WorldManifold = function () {
+      this.m_normal = new m();
     };
-    K.prototype.b2WorldManifold = function () {
-      this.m_points = new D(m.b2_maxManifoldPoints);
-      for (var c = 0; c < m.b2_maxManifoldPoints; c++) this.m_points[c] = new h();
+    N.prototype.b2WorldManifold = function () {
+      this.m_points = new D(p.b2_maxManifoldPoints);
+      for (var c = 0; c < p.b2_maxManifoldPoints; c++) this.m_points[c] = new m();
     };
-    K.prototype.Initialize = function (c, l, e, u, r) {
+    N.prototype.Initialize = function (c, k, e, v, r) {
       void 0 === e && (e = 0);
       void 0 === r && (r = 0);
       if (0 != c.m_pointCount) switch (c.m_type) {
-        case C.e_circles:
-          var f = l.R;
+        case B.e_circles:
+          var f = k.R;
           var q = c.m_localPoint;
-          var v = l.position.x + f.col1.x * q.x + f.col2.x * q.y;
-          l = l.position.y + f.col1.y * q.x + f.col2.y * q.y;
-          f = u.R;
+          var a = k.position.x + f.col1.x * q.x + f.col2.x * q.y;
+          k = k.position.y + f.col1.y * q.x + f.col2.y * q.y;
+          f = v.R;
           q = c.m_points[0].m_localPoint;
-          c = u.position.x + f.col1.x * q.x + f.col2.x * q.y;
-          u = u.position.y + f.col1.y * q.x + f.col2.y * q.y;
-          q = c - v;
-          f = u - l;
+          c = v.position.x + f.col1.x * q.x + f.col2.x * q.y;
+          v = v.position.y + f.col1.y * q.x + f.col2.y * q.y;
+          q = c - a;
+          f = v - k;
           var d = q * q + f * f;
           d > Number.MIN_VALUE * Number.MIN_VALUE ? (d = Math.sqrt(d), this.m_normal.x = q / d, this.m_normal.y = f / d) : (this.m_normal.x = 1, this.m_normal.y = 0);
-          q = l + e * this.m_normal.y;
-          u -= r * this.m_normal.y;
-          this.m_points[0].x = .5 * (v + e * this.m_normal.x + (c - r * this.m_normal.x));
-          this.m_points[0].y = .5 * (q + u);
+          q = k + e * this.m_normal.y;
+          v -= r * this.m_normal.y;
+          this.m_points[0].x = .5 * (a + e * this.m_normal.x + (c - r * this.m_normal.x));
+          this.m_points[0].y = .5 * (q + v);
           break;
-        case C.e_faceA:
-          f = l.R;
+        case B.e_faceA:
+          f = k.R;
           q = c.m_localPlaneNormal;
           d = f.col1.x * q.x + f.col2.x * q.y;
           var t = f.col1.y * q.x + f.col2.y * q.y;
-          f = l.R;
+          f = k.R;
           q = c.m_localPoint;
-          var a = l.position.x + f.col1.x * q.x + f.col2.x * q.y;
-          var A = l.position.y + f.col1.y * q.x + f.col2.y * q.y;
+          var y = k.position.x + f.col1.x * q.x + f.col2.x * q.y;
+          var z = k.position.y + f.col1.y * q.x + f.col2.y * q.y;
           this.m_normal.x = d;
           this.m_normal.y = t;
-          for (v = 0; v < c.m_pointCount; v++) {
-            f = u.R;
-            q = c.m_points[v].m_localPoint;
-            var h = u.position.x + f.col1.x * q.x + f.col2.x * q.y;
-            q = u.position.y + f.col1.y * q.x + f.col2.y * q.y;
-            this.m_points[v].x = h + .5 * (e - (h - a) * d - (q - A) * t - r) * d;
-            this.m_points[v].y = q + .5 * (e - (h - a) * d - (q - A) * t - r) * t;
+          for (a = 0; a < c.m_pointCount; a++) {
+            f = v.R;
+            q = c.m_points[a].m_localPoint;
+            var m = v.position.x + f.col1.x * q.x + f.col2.x * q.y;
+            q = v.position.y + f.col1.y * q.x + f.col2.y * q.y;
+            this.m_points[a].x = m + .5 * (e - (m - y) * d - (q - z) * t - r) * d;
+            this.m_points[a].y = q + .5 * (e - (m - y) * d - (q - z) * t - r) * t;
           }
           break;
-        case C.e_faceB:
-          for (f = u.R, q = c.m_localPlaneNormal, d = f.col1.x * q.x + f.col2.x * q.y, t = f.col1.y * q.x + f.col2.y * q.y, f = u.R, q = c.m_localPoint, a = u.position.x + f.col1.x * q.x + f.col2.x * q.y, A = u.position.y + f.col1.y * q.x + f.col2.y * q.y, this.m_normal.x = -d, this.m_normal.y = -t, v = 0; v < c.m_pointCount; v++) f = l.R, q = c.m_points[v].m_localPoint, h = l.position.x + f.col1.x * q.x + f.col2.x * q.y, q = l.position.y + f.col1.y * q.x + f.col2.y * q.y, this.m_points[v].x = h + .5 * (r - (h - a) * d - (q - A) * t - e) * d, this.m_points[v].y = q + .5 * (r - (h - a) * d - (q - A) * t - e) * t;
+        case B.e_faceB:
+          for (f = v.R, q = c.m_localPlaneNormal, d = f.col1.x * q.x + f.col2.x * q.y, t = f.col1.y * q.x + f.col2.y * q.y, f = v.R, q = c.m_localPoint, y = v.position.x + f.col1.x * q.x + f.col2.x * q.y, z = v.position.y + f.col1.y * q.x + f.col2.y * q.y, this.m_normal.x = -d, this.m_normal.y = -t, a = 0; a < c.m_pointCount; a++) f = k.R, q = c.m_points[a].m_localPoint, m = k.position.x + f.col1.x * q.x + f.col2.x * q.y, q = k.position.y + f.col1.y * q.x + f.col2.y * q.y, this.m_points[a].x = m + .5 * (r - (m - y) * d - (q - z) * t - e) * d, this.m_points[a].y = q + .5 * (r - (m - y) * d - (q - z) * t - e) * t;
       }
     };
     c.ClipVertex = function () {
-      this.v = new h();
-      this.id = new B();
+      this.v = new m();
+      this.id = new A();
     };
     c.prototype.Set = function (c) {
       this.v.SetV(c.v);
       this.id.Set(c.id);
     };
-    l.Features = function () {};
-    Object.defineProperty(l.prototype, "referenceEdge", {
+    k.Features = function () {};
+    Object.defineProperty(k.prototype, "referenceEdge", {
       enumerable: !1,
       configurable: !0,
       get: function () {
         return this._referenceEdge;
       }
     });
-    Object.defineProperty(l.prototype, "referenceEdge", {
+    Object.defineProperty(k.prototype, "referenceEdge", {
       enumerable: !1,
       configurable: !0,
       set: function (c) {
@@ -1782,14 +1782,14 @@ var _globalExport;
         this._m_id._key = this._m_id._key & 4294967040 | this._referenceEdge & 255;
       }
     });
-    Object.defineProperty(l.prototype, "incidentEdge", {
+    Object.defineProperty(k.prototype, "incidentEdge", {
       enumerable: !1,
       configurable: !0,
       get: function () {
         return this._incidentEdge;
       }
     });
-    Object.defineProperty(l.prototype, "incidentEdge", {
+    Object.defineProperty(k.prototype, "incidentEdge", {
       enumerable: !1,
       configurable: !0,
       set: function (c) {
@@ -1798,14 +1798,14 @@ var _globalExport;
         this._m_id._key = this._m_id._key & 4294902015 | this._incidentEdge << 8 & 65280;
       }
     });
-    Object.defineProperty(l.prototype, "incidentVertex", {
+    Object.defineProperty(k.prototype, "incidentVertex", {
       enumerable: !1,
       configurable: !0,
       get: function () {
         return this._incidentVertex;
       }
     });
-    Object.defineProperty(l.prototype, "incidentVertex", {
+    Object.defineProperty(k.prototype, "incidentVertex", {
       enumerable: !1,
       configurable: !0,
       set: function (c) {
@@ -1814,14 +1814,14 @@ var _globalExport;
         this._m_id._key = this._m_id._key & 4278255615 | this._incidentVertex << 16 & 16711680;
       }
     });
-    Object.defineProperty(l.prototype, "flip", {
+    Object.defineProperty(k.prototype, "flip", {
       enumerable: !1,
       configurable: !0,
       get: function () {
         return this._flip;
       }
     });
-    Object.defineProperty(l.prototype, "flip", {
+    Object.defineProperty(k.prototype, "flip", {
       enumerable: !1,
       configurable: !0,
       set: function (c) {
@@ -1832,103 +1832,103 @@ var _globalExport;
     });
   })();
   (function () {
-    var a = k.Common.b2Settings,
-      b = k.Collision.Shapes.b2CircleShape,
-      n = k.Collision.Shapes.b2EdgeChainDef,
-      m = k.Collision.Shapes.b2EdgeShape,
-      p = k.Collision.Shapes.b2MassData,
-      g = k.Collision.Shapes.b2PolygonShape,
-      y = k.Collision.Shapes.b2Shape,
-      h = k.Common.Math.b2Mat22,
-      w = k.Common.Math.b2Math,
-      O = k.Common.Math.b2Transform,
-      L = k.Common.Math.b2Vec2,
-      z = k.Collision.b2Distance,
-      B = k.Collision.b2DistanceInput,
-      x = k.Collision.b2DistanceOutput,
-      S = k.Collision.b2DistanceProxy,
-      T = k.Collision.b2SimplexCache;
-    k.inherit(b, k.Collision.Shapes.b2Shape);
-    b.prototype.__super = k.Collision.Shapes.b2Shape.prototype;
+    var a = l.Common.b2Settings,
+      b = l.Collision.Shapes.b2CircleShape,
+      n = l.Collision.Shapes.b2EdgeChainDef,
+      p = l.Collision.Shapes.b2EdgeShape,
+      h = l.Collision.Shapes.b2MassData,
+      g = l.Collision.Shapes.b2PolygonShape,
+      u = l.Collision.Shapes.b2Shape,
+      m = l.Common.Math.b2Mat22,
+      w = l.Common.Math.b2Math,
+      O = l.Common.Math.b2Transform,
+      K = l.Common.Math.b2Vec2,
+      G = l.Collision.b2Distance,
+      A = l.Collision.b2DistanceInput,
+      x = l.Collision.b2DistanceOutput,
+      S = l.Collision.b2DistanceProxy,
+      T = l.Collision.b2SimplexCache;
+    l.inherit(b, l.Collision.Shapes.b2Shape);
+    b.prototype.__super = l.Collision.Shapes.b2Shape.prototype;
     b.b2CircleShape = function () {
-      k.Collision.Shapes.b2Shape.b2Shape.apply(this, arguments);
-      this.m_p = new L();
+      l.Collision.Shapes.b2Shape.b2Shape.apply(this, arguments);
+      this.m_p = new K();
     };
     b.prototype.Copy = function () {
-      var d = new b();
-      d.Set(this);
-      return d;
+      var a = new b();
+      a.Set(this);
+      return a;
     };
-    b.prototype.Set = function (d) {
-      this.__super.Set.call(this, d);
-      k.is(d, b) && this.m_p.SetV((d instanceof b ? d : null).m_p);
+    b.prototype.Set = function (a) {
+      this.__super.Set.call(this, a);
+      l.is(a, b) && this.m_p.SetV((a instanceof b ? a : null).m_p);
     };
-    b.prototype.TestPoint = function (d, a) {
-      var h = d.R,
-        b = d.position.x + (h.col1.x * this.m_p.x + h.col2.x * this.m_p.y);
-      d = d.position.y + (h.col1.y * this.m_p.x + h.col2.y * this.m_p.y);
-      b = a.x - b;
-      d = a.y - d;
-      return b * b + d * d <= this.m_radius * this.m_radius;
+    b.prototype.TestPoint = function (a, m) {
+      var d = a.R,
+        b = a.position.x + (d.col1.x * this.m_p.x + d.col2.x * this.m_p.y);
+      a = a.position.y + (d.col1.y * this.m_p.x + d.col2.y * this.m_p.y);
+      b = m.x - b;
+      a = m.y - a;
+      return b * b + a * a <= this.m_radius * this.m_radius;
     };
-    b.prototype.RayCast = function (d, a, h) {
-      var b = h.R,
-        m = a.p1.x - (h.position.x + (b.col1.x * this.m_p.x + b.col2.x * this.m_p.y));
-      h = a.p1.y - (h.position.y + (b.col1.y * this.m_p.x + b.col2.y * this.m_p.y));
-      b = a.p2.x - a.p1.x;
-      var p = a.p2.y - a.p1.y,
-        g = m * b + h * p,
-        n = b * b + p * p,
-        w = g * g - n * (m * m + h * h - this.m_radius * this.m_radius);
+    b.prototype.RayCast = function (a, m, b) {
+      var d = b.R,
+        p = m.p1.x - (b.position.x + (d.col1.x * this.m_p.x + d.col2.x * this.m_p.y));
+      b = m.p1.y - (b.position.y + (d.col1.y * this.m_p.x + d.col2.y * this.m_p.y));
+      d = m.p2.x - m.p1.x;
+      var h = m.p2.y - m.p1.y,
+        g = p * d + b * h,
+        n = d * d + h * h,
+        w = g * g - n * (p * p + b * b - this.m_radius * this.m_radius);
       if (0 > w || n < Number.MIN_VALUE) return !1;
       g = -(g + Math.sqrt(w));
-      return 0 <= g && g <= a.maxFraction * n ? (g /= n, d.fraction = g, d.normal.x = m + g * b, d.normal.y = h + g * p, d.normal.Normalize(), !0) : !1;
+      return 0 <= g && g <= m.maxFraction * n ? (g /= n, a.fraction = g, a.normal.x = p + g * d, a.normal.y = b + g * h, a.normal.Normalize(), !0) : !1;
     };
-    b.prototype.ComputeAABB = function (d, a) {
-      var h = a.R,
-        b = a.position.x + (h.col1.x * this.m_p.x + h.col2.x * this.m_p.y);
-      a = a.position.y + (h.col1.y * this.m_p.x + h.col2.y * this.m_p.y);
-      d.lowerBound.Set(b - this.m_radius, a - this.m_radius);
-      d.upperBound.Set(b + this.m_radius, a + this.m_radius);
+    b.prototype.ComputeAABB = function (a, m) {
+      var d = m.R,
+        b = m.position.x + (d.col1.x * this.m_p.x + d.col2.x * this.m_p.y);
+      m = m.position.y + (d.col1.y * this.m_p.x + d.col2.y * this.m_p.y);
+      a.lowerBound.Set(b - this.m_radius, m - this.m_radius);
+      a.upperBound.Set(b + this.m_radius, m + this.m_radius);
     };
-    b.prototype.ComputeMass = function (d, h) {
-      void 0 === h && (h = 0);
-      d.mass = h * a.b2_pi * this.m_radius * this.m_radius;
+    b.prototype.ComputeMass = function (d, m) {
+      void 0 === m && (m = 0);
+      d.mass = m * a.b2_pi * this.m_radius * this.m_radius;
       d.center.SetV(this.m_p);
       d.I = d.mass * (.5 * this.m_radius * this.m_radius + (this.m_p.x * this.m_p.x + this.m_p.y * this.m_p.y));
     };
-    b.prototype.ComputeSubmergedArea = function (d, a, h, b) {
-      void 0 === a && (a = 0);
-      h = w.MulX(h, this.m_p);
-      var m = -(w.Dot(d, h) - a);
-      if (m < -this.m_radius + Number.MIN_VALUE) return 0;
-      if (m > this.m_radius) return b.SetV(h), Math.PI * this.m_radius * this.m_radius;
-      a = this.m_radius * this.m_radius;
-      var g = m * m;
-      m = a * (Math.asin(m / this.m_radius) + Math.PI / 2) + m * Math.sqrt(a - g);
-      a = -2 / 3 * Math.pow(a - g, 1.5) / m;
-      b.x = h.x + d.x * a;
-      b.y = h.y + d.y * a;
-      return m;
+    b.prototype.ComputeSubmergedArea = function (a, m, b, p) {
+      void 0 === m && (m = 0);
+      b = w.MulX(b, this.m_p);
+      var d = -(w.Dot(a, b) - m);
+      if (d < -this.m_radius + Number.MIN_VALUE) return 0;
+      if (d > this.m_radius) return p.SetV(b), Math.PI * this.m_radius * this.m_radius;
+      m = this.m_radius * this.m_radius;
+      var h = d * d;
+      d = m * (Math.asin(d / this.m_radius) + Math.PI / 2) + d * Math.sqrt(m - h);
+      m = -2 / 3 * Math.pow(m - h, 1.5) / d;
+      p.x = b.x + a.x * m;
+      p.y = b.y + a.y * m;
+      return d;
     };
     b.prototype.GetLocalPosition = function () {
       return this.m_p;
     };
-    b.prototype.SetLocalPosition = function (d) {
-      this.m_p.SetV(d);
+    b.prototype.SetLocalPosition = function (a) {
+      this.m_p.SetV(a);
     };
     b.prototype.GetRadius = function () {
       return this.m_radius;
     };
-    b.prototype.SetRadius = function (d) {
-      void 0 === d && (d = 0);
-      this.m_radius = d;
+    b.prototype.SetRadius = function (a) {
+      void 0 === a && (a = 0);
+      this.m_radius = a;
     };
-    b.prototype.b2CircleShape = function (d) {
-      void 0 === d && (d = 0);
+    b.prototype.b2CircleShape = function (a) {
+      void 0 === a && (a = 0);
       this.__super.b2Shape.call(this);
-      this.m_type = y.e_circleShape;
-      this.m_radius = d;
+      this.m_type = u.e_circleShape;
+      this.m_radius = a;
     };
     n.b2EdgeChainDef = function () {};
     n.prototype.b2EdgeChainDef = function () {
@@ -1936,131 +1936,131 @@ var _globalExport;
       this.isALoop = !0;
       this.vertices = [];
     };
-    k.inherit(m, k.Collision.Shapes.b2Shape);
-    m.prototype.__super = k.Collision.Shapes.b2Shape.prototype;
-    m.b2EdgeShape = function () {
-      k.Collision.Shapes.b2Shape.b2Shape.apply(this, arguments);
-      this.s_supportVec = new L();
-      this.m_v1 = new L();
-      this.m_v2 = new L();
-      this.m_coreV1 = new L();
-      this.m_coreV2 = new L();
-      this.m_normal = new L();
-      this.m_direction = new L();
-      this.m_cornerDir1 = new L();
-      this.m_cornerDir2 = new L();
+    l.inherit(p, l.Collision.Shapes.b2Shape);
+    p.prototype.__super = l.Collision.Shapes.b2Shape.prototype;
+    p.b2EdgeShape = function () {
+      l.Collision.Shapes.b2Shape.b2Shape.apply(this, arguments);
+      this.s_supportVec = new K();
+      this.m_v1 = new K();
+      this.m_v2 = new K();
+      this.m_coreV1 = new K();
+      this.m_coreV2 = new K();
+      this.m_normal = new K();
+      this.m_direction = new K();
+      this.m_cornerDir1 = new K();
+      this.m_cornerDir2 = new K();
     };
-    m.prototype.TestPoint = function () {
+    p.prototype.TestPoint = function () {
       return !1;
     };
-    m.prototype.RayCast = function (d, a, h) {
-      var b = a.p2.x - a.p1.x,
-        m = a.p2.y - a.p1.y;
-      var g = h.R;
-      var p = h.position.x + (g.col1.x * this.m_v1.x + g.col2.x * this.m_v1.y),
-        n = h.position.y + (g.col1.y * this.m_v1.x + g.col2.y * this.m_v1.y),
-        w = h.position.y + (g.col1.y * this.m_v2.x + g.col2.y * this.m_v2.y) - n;
-      h = -(h.position.x + (g.col1.x * this.m_v2.x + g.col2.x * this.m_v2.y) - p);
-      g = 100 * Number.MIN_VALUE;
-      var P = -(b * w + m * h);
-      if (P > g) {
-        p = a.p1.x - p;
-        var G = a.p1.y - n;
-        n = p * w + G * h;
-        if (0 <= n && n <= a.maxFraction * P && (a = -b * G + m * p, -g * P <= a && a <= P * (1 + g))) return d.fraction = n / P, a = Math.sqrt(w * w + h * h), d.normal.x = w / a, d.normal.y = h / a, !0;
+    p.prototype.RayCast = function (a, m, b) {
+      var d = m.p2.x - m.p1.x,
+        p = m.p2.y - m.p1.y;
+      var h = b.R;
+      var g = b.position.x + (h.col1.x * this.m_v1.x + h.col2.x * this.m_v1.y),
+        n = b.position.y + (h.col1.y * this.m_v1.x + h.col2.y * this.m_v1.y),
+        w = b.position.y + (h.col1.y * this.m_v2.x + h.col2.y * this.m_v2.y) - n;
+      b = -(b.position.x + (h.col1.x * this.m_v2.x + h.col2.x * this.m_v2.y) - g);
+      h = 100 * Number.MIN_VALUE;
+      var P = -(d * w + p * b);
+      if (P > h) {
+        g = m.p1.x - g;
+        var H = m.p1.y - n;
+        n = g * w + H * b;
+        if (0 <= n && n <= m.maxFraction * P && (m = -d * H + p * g, -h * P <= m && m <= P * (1 + h))) return a.fraction = n / P, m = Math.sqrt(w * w + b * b), a.normal.x = w / m, a.normal.y = b / m, !0;
       }
       return !1;
     };
-    m.prototype.ComputeAABB = function (d, a) {
-      var h = a.R,
-        b = a.position.x + (h.col1.x * this.m_v1.x + h.col2.x * this.m_v1.y),
-        m = a.position.y + (h.col1.y * this.m_v1.x + h.col2.y * this.m_v1.y),
-        g = a.position.x + (h.col1.x * this.m_v2.x + h.col2.x * this.m_v2.y);
-      a = a.position.y + (h.col1.y * this.m_v2.x + h.col2.y * this.m_v2.y);
-      b < g ? (d.lowerBound.x = b, d.upperBound.x = g) : (d.lowerBound.x = g, d.upperBound.x = b);
-      m < a ? (d.lowerBound.y = m, d.upperBound.y = a) : (d.lowerBound.y = a, d.upperBound.y = m);
+    p.prototype.ComputeAABB = function (a, m) {
+      var d = m.R,
+        b = m.position.x + (d.col1.x * this.m_v1.x + d.col2.x * this.m_v1.y),
+        p = m.position.y + (d.col1.y * this.m_v1.x + d.col2.y * this.m_v1.y),
+        h = m.position.x + (d.col1.x * this.m_v2.x + d.col2.x * this.m_v2.y);
+      m = m.position.y + (d.col1.y * this.m_v2.x + d.col2.y * this.m_v2.y);
+      b < h ? (a.lowerBound.x = b, a.upperBound.x = h) : (a.lowerBound.x = h, a.upperBound.x = b);
+      p < m ? (a.lowerBound.y = p, a.upperBound.y = m) : (a.lowerBound.y = m, a.upperBound.y = p);
     };
-    m.prototype.ComputeMass = function (d) {
-      d.mass = 0;
-      d.center.SetV(this.m_v1);
-      d.I = 0;
+    p.prototype.ComputeMass = function (a) {
+      a.mass = 0;
+      a.center.SetV(this.m_v1);
+      a.I = 0;
     };
-    m.prototype.ComputeSubmergedArea = function (d, a, h, b) {
-      void 0 === a && (a = 0);
-      var m = new L(d.x * a, d.y * a),
-        g = w.MulX(h, this.m_v1);
-      h = w.MulX(h, this.m_v2);
-      var p = w.Dot(d, g) - a;
-      d = w.Dot(d, h) - a;
-      if (0 < p) {
-        if (0 < d) return 0;
-        g.x = -d / (p - d) * g.x + p / (p - d) * h.x;
-        g.y = -d / (p - d) * g.y + p / (p - d) * h.y;
-      } else 0 < d && (h.x = -d / (p - d) * g.x + p / (p - d) * h.x, h.y = -d / (p - d) * g.y + p / (p - d) * h.y);
-      b.x = (m.x + g.x + h.x) / 3;
-      b.y = (m.y + g.y + h.y) / 3;
-      return .5 * ((g.x - m.x) * (h.y - m.y) - (g.y - m.y) * (h.x - m.x));
+    p.prototype.ComputeSubmergedArea = function (a, m, b, p) {
+      void 0 === m && (m = 0);
+      var d = new K(a.x * m, a.y * m),
+        h = w.MulX(b, this.m_v1);
+      b = w.MulX(b, this.m_v2);
+      var g = w.Dot(a, h) - m;
+      a = w.Dot(a, b) - m;
+      if (0 < g) {
+        if (0 < a) return 0;
+        h.x = -a / (g - a) * h.x + g / (g - a) * b.x;
+        h.y = -a / (g - a) * h.y + g / (g - a) * b.y;
+      } else 0 < a && (b.x = -a / (g - a) * h.x + g / (g - a) * b.x, b.y = -a / (g - a) * h.y + g / (g - a) * b.y);
+      p.x = (d.x + h.x + b.x) / 3;
+      p.y = (d.y + h.y + b.y) / 3;
+      return .5 * ((h.x - d.x) * (b.y - d.y) - (h.y - d.y) * (b.x - d.x));
     };
-    m.prototype.GetLength = function () {
+    p.prototype.GetLength = function () {
       return this.m_length;
     };
-    m.prototype.GetVertex1 = function () {
+    p.prototype.GetVertex1 = function () {
       return this.m_v1;
     };
-    m.prototype.GetVertex2 = function () {
+    p.prototype.GetVertex2 = function () {
       return this.m_v2;
     };
-    m.prototype.GetCoreVertex1 = function () {
+    p.prototype.GetCoreVertex1 = function () {
       return this.m_coreV1;
     };
-    m.prototype.GetCoreVertex2 = function () {
+    p.prototype.GetCoreVertex2 = function () {
       return this.m_coreV2;
     };
-    m.prototype.GetNormalVector = function () {
+    p.prototype.GetNormalVector = function () {
       return this.m_normal;
     };
-    m.prototype.GetDirectionVector = function () {
+    p.prototype.GetDirectionVector = function () {
       return this.m_direction;
     };
-    m.prototype.GetCorner1Vector = function () {
+    p.prototype.GetCorner1Vector = function () {
       return this.m_cornerDir1;
     };
-    m.prototype.GetCorner2Vector = function () {
+    p.prototype.GetCorner2Vector = function () {
       return this.m_cornerDir2;
     };
-    m.prototype.Corner1IsConvex = function () {
+    p.prototype.Corner1IsConvex = function () {
       return this.m_cornerConvex1;
     };
-    m.prototype.Corner2IsConvex = function () {
+    p.prototype.Corner2IsConvex = function () {
       return this.m_cornerConvex2;
     };
-    m.prototype.GetFirstVertex = function (d) {
-      var a = d.R;
-      return new L(d.position.x + (a.col1.x * this.m_coreV1.x + a.col2.x * this.m_coreV1.y), d.position.y + (a.col1.y * this.m_coreV1.x + a.col2.y * this.m_coreV1.y));
+    p.prototype.GetFirstVertex = function (a) {
+      var d = a.R;
+      return new K(a.position.x + (d.col1.x * this.m_coreV1.x + d.col2.x * this.m_coreV1.y), a.position.y + (d.col1.y * this.m_coreV1.x + d.col2.y * this.m_coreV1.y));
     };
-    m.prototype.GetNextEdge = function () {
+    p.prototype.GetNextEdge = function () {
       return this.m_nextEdge;
     };
-    m.prototype.GetPrevEdge = function () {
+    p.prototype.GetPrevEdge = function () {
       return this.m_prevEdge;
     };
-    m.prototype.Support = function (a, h, b) {
-      void 0 === h && (h = 0);
+    p.prototype.Support = function (a, m, b) {
+      void 0 === m && (m = 0);
       void 0 === b && (b = 0);
       var d = a.R,
-        m = a.position.x + (d.col1.x * this.m_coreV1.x + d.col2.x * this.m_coreV1.y),
-        g = a.position.y + (d.col1.y * this.m_coreV1.x + d.col2.y * this.m_coreV1.y),
-        p = a.position.x + (d.col1.x * this.m_coreV2.x + d.col2.x * this.m_coreV2.y);
+        h = a.position.x + (d.col1.x * this.m_coreV1.x + d.col2.x * this.m_coreV1.y),
+        p = a.position.y + (d.col1.y * this.m_coreV1.x + d.col2.y * this.m_coreV1.y),
+        g = a.position.x + (d.col1.x * this.m_coreV2.x + d.col2.x * this.m_coreV2.y);
       a = a.position.y + (d.col1.y * this.m_coreV2.x + d.col2.y * this.m_coreV2.y);
-      m * h + g * b > p * h + a * b ? (this.s_supportVec.x = m, this.s_supportVec.y = g) : (this.s_supportVec.x = p, this.s_supportVec.y = a);
+      h * m + p * b > g * m + a * b ? (this.s_supportVec.x = h, this.s_supportVec.y = p) : (this.s_supportVec.x = g, this.s_supportVec.y = a);
       return this.s_supportVec;
     };
-    m.prototype.b2EdgeShape = function (d, h) {
+    p.prototype.b2EdgeShape = function (d, m) {
       this.__super.b2Shape.call(this);
-      this.m_type = y.e_edgeShape;
+      this.m_type = u.e_edgeShape;
       this.m_nextEdge = this.m_prevEdge = null;
       this.m_v1 = d;
-      this.m_v2 = h;
+      this.m_v2 = m;
       this.m_direction.Set(this.m_v2.x - this.m_v1.x, this.m_v2.y - this.m_v1.y);
       this.m_length = this.m_direction.Normalize();
       this.m_normal.Set(this.m_direction.y, -this.m_direction.x);
@@ -2069,27 +2069,27 @@ var _globalExport;
       this.m_cornerDir1 = this.m_normal;
       this.m_cornerDir2.Set(-this.m_normal.x, -this.m_normal.y);
     };
-    m.prototype.SetPrevEdge = function (a, h, b, m) {
+    p.prototype.SetPrevEdge = function (a, m, b, h) {
       this.m_prevEdge = a;
-      this.m_coreV1 = h;
+      this.m_coreV1 = m;
       this.m_cornerDir1 = b;
-      this.m_cornerConvex1 = m;
+      this.m_cornerConvex1 = h;
     };
-    m.prototype.SetNextEdge = function (a, h, b, m) {
+    p.prototype.SetNextEdge = function (a, m, b, h) {
       this.m_nextEdge = a;
-      this.m_coreV2 = h;
+      this.m_coreV2 = m;
       this.m_cornerDir2 = b;
-      this.m_cornerConvex2 = m;
+      this.m_cornerConvex2 = h;
     };
-    p.b2MassData = function () {
+    h.b2MassData = function () {
       this.mass = 0;
-      this.center = new L(0, 0);
+      this.center = new K(0, 0);
       this.I = 0;
     };
-    k.inherit(g, k.Collision.Shapes.b2Shape);
-    g.prototype.__super = k.Collision.Shapes.b2Shape.prototype;
+    l.inherit(g, l.Collision.Shapes.b2Shape);
+    g.prototype.__super = l.Collision.Shapes.b2Shape.prototype;
     g.b2PolygonShape = function () {
-      k.Collision.Shapes.b2Shape.b2Shape.apply(this, arguments);
+      l.Collision.Shapes.b2Shape.b2Shape.apply(this, arguments);
     };
     g.prototype.Copy = function () {
       var a = new g();
@@ -2098,7 +2098,7 @@ var _globalExport;
     };
     g.prototype.Set = function (a) {
       this.__super.Set.call(this, a);
-      if (k.is(a, g)) {
+      if (l.is(a, g)) {
         a = a instanceof g ? a : null;
         this.m_centroid.SetV(a.m_centroid);
         this.m_vertexCount = a.m_vertexCount;
@@ -2106,78 +2106,78 @@ var _globalExport;
         for (var d = 0; d < this.m_vertexCount; d++) this.m_vertices[d].SetV(a.m_vertices[d]), this.m_normals[d].SetV(a.m_normals[d]);
       }
     };
-    g.prototype.SetAsArray = function (a, h) {
-      void 0 === h && (h = 0);
+    g.prototype.SetAsArray = function (a, m) {
+      void 0 === m && (m = 0);
       var d = new D(),
         b;
       for (b = 0; b < a.length; ++b) {
-        var m = a[b];
-        d.push(m);
+        var h = a[b];
+        d.push(h);
       }
-      this.SetAsVector(d, h);
+      this.SetAsVector(d, m);
     };
-    g.AsArray = function (a, h) {
-      void 0 === h && (h = 0);
+    g.AsArray = function (a, m) {
+      void 0 === m && (m = 0);
       var d = new g();
-      d.SetAsArray(a, h);
+      d.SetAsArray(a, m);
       return d;
     };
-    g.prototype.SetAsVector = function (d, h) {
-      void 0 === h && (h = 0);
-      0 == h && (h = d.length);
-      a.b2Assert(2 <= h);
-      this.m_vertexCount = h;
-      this.Reserve(h);
-      for (h = 0; h < this.m_vertexCount; h++) this.m_vertices[h].SetV(d[h]);
-      for (h = 0; h < this.m_vertexCount; ++h) {
-        d = parseInt(h);
-        var b = parseInt(h + 1 < this.m_vertexCount ? h + 1 : 0);
+    g.prototype.SetAsVector = function (d, m) {
+      void 0 === m && (m = 0);
+      0 == m && (m = d.length);
+      a.b2Assert(2 <= m);
+      this.m_vertexCount = m;
+      this.Reserve(m);
+      for (m = 0; m < this.m_vertexCount; m++) this.m_vertices[m].SetV(d[m]);
+      for (m = 0; m < this.m_vertexCount; ++m) {
+        d = parseInt(m);
+        var b = parseInt(m + 1 < this.m_vertexCount ? m + 1 : 0);
         d = w.SubtractVV(this.m_vertices[b], this.m_vertices[d]);
         a.b2Assert(d.LengthSquared() > Number.MIN_VALUE);
-        this.m_normals[h].SetV(w.CrossVF(d, 1));
-        this.m_normals[h].Normalize();
+        this.m_normals[m].SetV(w.CrossVF(d, 1));
+        this.m_normals[m].Normalize();
       }
       this.m_centroid = g.ComputeCentroid(this.m_vertices, this.m_vertexCount);
     };
-    g.AsVector = function (a, h) {
-      void 0 === h && (h = 0);
+    g.AsVector = function (a, m) {
+      void 0 === m && (m = 0);
       var d = new g();
-      d.SetAsVector(a, h);
+      d.SetAsVector(a, m);
       return d;
     };
-    g.prototype.SetAsBox = function (a, h) {
+    g.prototype.SetAsBox = function (a, m) {
       void 0 === a && (a = 0);
-      void 0 === h && (h = 0);
+      void 0 === m && (m = 0);
       this.m_vertexCount = 4;
       this.Reserve(4);
-      this.m_vertices[0].Set(-a, -h);
-      this.m_vertices[1].Set(a, -h);
-      this.m_vertices[2].Set(a, h);
-      this.m_vertices[3].Set(-a, h);
+      this.m_vertices[0].Set(-a, -m);
+      this.m_vertices[1].Set(a, -m);
+      this.m_vertices[2].Set(a, m);
+      this.m_vertices[3].Set(-a, m);
       this.m_normals[0].Set(0, -1);
       this.m_normals[1].Set(1, 0);
       this.m_normals[2].Set(0, 1);
       this.m_normals[3].Set(-1, 0);
       this.m_centroid.SetZero();
     };
-    g.AsBox = function (a, h) {
+    g.AsBox = function (a, m) {
       void 0 === a && (a = 0);
-      void 0 === h && (h = 0);
+      void 0 === m && (m = 0);
       var d = new g();
-      d.SetAsBox(a, h);
+      d.SetAsBox(a, m);
       return d;
     };
-    g.prototype.SetAsOrientedBox = function (a, h, b, m) {
+    g.prototype.SetAsOrientedBox = function (a, m, b, h) {
       void 0 === a && (a = 0);
-      void 0 === h && (h = 0);
-      void 0 === b && (b = null);
       void 0 === m && (m = 0);
+      void 0 === b && (b = null);
+      void 0 === h && (h = 0);
       this.m_vertexCount = 4;
       this.Reserve(4);
-      this.m_vertices[0].Set(-a, -h);
-      this.m_vertices[1].Set(a, -h);
-      this.m_vertices[2].Set(a, h);
-      this.m_vertices[3].Set(-a, h);
+      this.m_vertices[0].Set(-a, -m);
+      this.m_vertices[1].Set(a, -m);
+      this.m_vertices[2].Set(a, m);
+      this.m_vertices[3].Set(-a, m);
       this.m_normals[0].Set(0, -1);
       this.m_normals[1].Set(1, 0);
       this.m_normals[2].Set(0, 1);
@@ -2185,140 +2185,140 @@ var _globalExport;
       this.m_centroid = b;
       a = new O();
       a.position = b;
-      a.R.Set(m);
+      a.R.Set(h);
       for (b = 0; b < this.m_vertexCount; ++b) this.m_vertices[b] = w.MulX(a, this.m_vertices[b]), this.m_normals[b] = w.MulMV(a.R, this.m_normals[b]);
     };
-    g.AsOrientedBox = function (a, h, b, m) {
+    g.AsOrientedBox = function (a, m, b, h) {
       void 0 === a && (a = 0);
-      void 0 === h && (h = 0);
-      void 0 === b && (b = null);
       void 0 === m && (m = 0);
+      void 0 === b && (b = null);
+      void 0 === h && (h = 0);
       var d = new g();
-      d.SetAsOrientedBox(a, h, b, m);
+      d.SetAsOrientedBox(a, m, b, h);
       return d;
     };
-    g.prototype.SetAsEdge = function (a, h) {
+    g.prototype.SetAsEdge = function (a, m) {
       this.m_vertexCount = 2;
       this.Reserve(2);
       this.m_vertices[0].SetV(a);
-      this.m_vertices[1].SetV(h);
-      this.m_centroid.x = .5 * (a.x + h.x);
-      this.m_centroid.y = .5 * (a.y + h.y);
-      this.m_normals[0] = w.CrossVF(w.SubtractVV(h, a), 1);
+      this.m_vertices[1].SetV(m);
+      this.m_centroid.x = .5 * (a.x + m.x);
+      this.m_centroid.y = .5 * (a.y + m.y);
+      this.m_normals[0] = w.CrossVF(w.SubtractVV(m, a), 1);
       this.m_normals[0].Normalize();
       this.m_normals[1].x = -this.m_normals[0].x;
       this.m_normals[1].y = -this.m_normals[0].y;
     };
-    g.AsEdge = function (a, h) {
+    g.AsEdge = function (a, m) {
       var d = new g();
-      d.SetAsEdge(a, h);
+      d.SetAsEdge(a, m);
       return d;
     };
-    g.prototype.TestPoint = function (a, h) {
+    g.prototype.TestPoint = function (a, m) {
       var d = a.R;
-      var b = h.x - a.position.x;
-      a = h.y - a.position.y;
-      h = b * d.col1.x + a * d.col1.y;
-      for (var m = b * d.col2.x + a * d.col2.y, g = 0; g < this.m_vertexCount; ++g) if (d = this.m_vertices[g], b = h - d.x, a = m - d.y, d = this.m_normals[g], 0 < d.x * b + d.y * a) return !1;
+      var b = m.x - a.position.x;
+      a = m.y - a.position.y;
+      m = b * d.col1.x + a * d.col1.y;
+      for (var h = b * d.col2.x + a * d.col2.y, p = 0; p < this.m_vertexCount; ++p) if (d = this.m_vertices[p], b = m - d.x, a = h - d.y, d = this.m_normals[p], 0 < d.x * b + d.y * a) return !1;
       return !0;
     };
-    g.prototype.RayCast = function (a, h, b) {
+    g.prototype.RayCast = function (a, m, b) {
       var d = 0,
-        m = h.maxFraction;
-      var g = h.p1.x - b.position.x;
-      var p = h.p1.y - b.position.y;
+        h = m.maxFraction;
+      var p = m.p1.x - b.position.x;
+      var g = m.p1.y - b.position.y;
       var n = b.R;
-      var w = g * n.col1.x + p * n.col1.y,
-        x = g * n.col2.x + p * n.col2.y;
-      g = h.p2.x - b.position.x;
-      p = h.p2.y - b.position.y;
+      var w = p * n.col1.x + g * n.col1.y,
+        x = p * n.col2.x + g * n.col2.y;
+      p = m.p2.x - b.position.x;
+      g = m.p2.y - b.position.y;
       n = b.R;
-      h = g * n.col1.x + p * n.col1.y - w;
-      n = g * n.col2.x + p * n.col2.y - x;
-      for (var B = -1, G = 0; G < this.m_vertexCount; ++G) {
-        var e = this.m_vertices[G];
-        g = e.x - w;
-        p = e.y - x;
-        e = this.m_normals[G];
-        g = e.x * g + e.y * p;
-        p = e.x * h + e.y * n;
-        if (0 == p) {
-          if (0 > g) return !1;
-        } else 0 > p && g < d * p ? (d = g / p, B = G) : 0 < p && g < m * p && (m = g / p);
-        if (m < d - Number.MIN_VALUE) return !1;
+      m = p * n.col1.x + g * n.col1.y - w;
+      n = p * n.col2.x + g * n.col2.y - x;
+      for (var A = -1, H = 0; H < this.m_vertexCount; ++H) {
+        var e = this.m_vertices[H];
+        p = e.x - w;
+        g = e.y - x;
+        e = this.m_normals[H];
+        p = e.x * p + e.y * g;
+        g = e.x * m + e.y * n;
+        if (0 == g) {
+          if (0 > p) return !1;
+        } else 0 > g && p < d * g ? (d = p / g, A = H) : 0 < g && p < h * g && (h = p / g);
+        if (h < d - Number.MIN_VALUE) return !1;
       }
-      return 0 <= B ? (a.fraction = d, n = b.R, e = this.m_normals[B], a.normal.x = n.col1.x * e.x + n.col2.x * e.y, a.normal.y = n.col1.y * e.x + n.col2.y * e.y, !0) : !1;
+      return 0 <= A ? (a.fraction = d, n = b.R, e = this.m_normals[A], a.normal.x = n.col1.x * e.x + n.col2.x * e.y, a.normal.y = n.col1.y * e.x + n.col2.y * e.y, !0) : !1;
     };
-    g.prototype.ComputeAABB = function (a, h) {
-      for (var d = h.R, b = this.m_vertices[0], m = h.position.x + (d.col1.x * b.x + d.col2.x * b.y), g = h.position.y + (d.col1.y * b.x + d.col2.y * b.y), p = m, n = g, w = 1; w < this.m_vertexCount; ++w) {
+    g.prototype.ComputeAABB = function (a, m) {
+      for (var d = m.R, b = this.m_vertices[0], h = m.position.x + (d.col1.x * b.x + d.col2.x * b.y), p = m.position.y + (d.col1.y * b.x + d.col2.y * b.y), g = h, n = p, w = 1; w < this.m_vertexCount; ++w) {
         b = this.m_vertices[w];
-        var x = h.position.x + (d.col1.x * b.x + d.col2.x * b.y);
-        b = h.position.y + (d.col1.y * b.x + d.col2.y * b.y);
-        m = m < x ? m : x;
-        g = g < b ? g : b;
-        p = p > x ? p : x;
+        var x = m.position.x + (d.col1.x * b.x + d.col2.x * b.y);
+        b = m.position.y + (d.col1.y * b.x + d.col2.y * b.y);
+        h = h < x ? h : x;
+        p = p < b ? p : b;
+        g = g > x ? g : x;
         n = n > b ? n : b;
       }
-      a.lowerBound.x = m - this.m_radius;
-      a.lowerBound.y = g - this.m_radius;
-      a.upperBound.x = p + this.m_radius;
+      a.lowerBound.x = h - this.m_radius;
+      a.lowerBound.y = p - this.m_radius;
+      a.upperBound.x = g + this.m_radius;
       a.upperBound.y = n + this.m_radius;
     };
-    g.prototype.ComputeMass = function (a, h) {
-      void 0 === h && (h = 0);
+    g.prototype.ComputeMass = function (a, m) {
+      void 0 === m && (m = 0);
       if (2 == this.m_vertexCount) a.center.x = .5 * (this.m_vertices[0].x + this.m_vertices[1].x), a.center.y = .5 * (this.m_vertices[0].y + this.m_vertices[1].y), a.mass = 0, a.I = 0;else {
-        for (var d = 0, b = 0, m = 0, g = 0, p = 1 / 3, n = 0; n < this.m_vertexCount; ++n) {
+        for (var d = 0, b = 0, h = 0, p = 0, g = 1 / 3, n = 0; n < this.m_vertexCount; ++n) {
           var w = this.m_vertices[n],
             x = n + 1 < this.m_vertexCount ? this.m_vertices[parseInt(n + 1)] : this.m_vertices[0],
-            B = w.x - 0,
-            z = w.y - 0,
+            A = w.x - 0,
+            u = w.y - 0,
             e = x.x - 0,
             r = x.y - 0,
-            F = B * r - z * e,
+            F = A * r - u * e,
             f = .5 * F;
-          m += f;
-          d += f * p * (0 + w.x + x.x);
-          b += f * p * (0 + w.y + x.y);
-          w = B;
-          g += F * (p * (.25 * (w * w + e * w + e * e) + (0 * w + 0 * e)) + p * (.25 * (z * z + r * z + r * r) + (0 * z + 0 * r)));
+          h += f;
+          d += f * g * (0 + w.x + x.x);
+          b += f * g * (0 + w.y + x.y);
+          w = A;
+          p += F * (g * (.25 * (w * w + e * w + e * e) + (0 * w + 0 * e)) + g * (.25 * (u * u + r * u + r * r) + (0 * u + 0 * r)));
         }
-        a.mass = h * m;
-        a.center.Set(1 / m * d, 1 / m * b);
-        a.I = h * g;
+        a.mass = m * h;
+        a.center.Set(1 / h * d, 1 / h * b);
+        a.I = m * p;
       }
     };
-    g.prototype.ComputeSubmergedArea = function (a, h, b, m) {
-      void 0 === h && (h = 0);
+    g.prototype.ComputeSubmergedArea = function (a, m, b, p) {
+      void 0 === m && (m = 0);
       var d = w.MulTMV(b.R, a),
-        g = h - w.Dot(a, b.position),
-        n = new N(),
+        g = m - w.Dot(a, b.position),
+        n = new M(),
         x = 0,
-        B = -1;
-      h = -1;
-      var z = !1;
+        A = -1;
+      m = -1;
+      var u = !1;
       for (a = 0; a < this.m_vertexCount; ++a) {
         n[a] = w.Dot(d, this.m_vertices[a]) - g;
         var G = n[a] < -Number.MIN_VALUE;
-        0 < a && (G ? z || (B = a - 1, x++) : z && (h = a - 1, x++));
-        z = G;
+        0 < a && (G ? u || (A = a - 1, x++) : u && (m = a - 1, x++));
+        u = G;
       }
       switch (x) {
         case 0:
-          return z ? (a = new p(), this.ComputeMass(a, 1), m.SetV(w.MulX(b, a.center)), a.mass) : 0;
+          return u ? (a = new h(), this.ComputeMass(a, 1), p.SetV(w.MulX(b, a.center)), a.mass) : 0;
         case 1:
-          -1 == B ? B = this.m_vertexCount - 1 : h = this.m_vertexCount - 1;
+          -1 == A ? A = this.m_vertexCount - 1 : m = this.m_vertexCount - 1;
       }
-      a = parseInt((B + 1) % this.m_vertexCount);
-      d = parseInt((h + 1) % this.m_vertexCount);
-      g = (0 - n[B]) / (n[a] - n[B]);
-      n = (0 - n[h]) / (n[d] - n[h]);
-      B = new L(this.m_vertices[B].x * (1 - g) + this.m_vertices[a].x * g, this.m_vertices[B].y * (1 - g) + this.m_vertices[a].y * g);
-      h = new L(this.m_vertices[h].x * (1 - n) + this.m_vertices[d].x * n, this.m_vertices[h].y * (1 - n) + this.m_vertices[d].y * n);
+      a = parseInt((A + 1) % this.m_vertexCount);
+      d = parseInt((m + 1) % this.m_vertexCount);
+      g = (0 - n[A]) / (n[a] - n[A]);
+      n = (0 - n[m]) / (n[d] - n[m]);
+      A = new K(this.m_vertices[A].x * (1 - g) + this.m_vertices[a].x * g, this.m_vertices[A].y * (1 - g) + this.m_vertices[a].y * g);
+      m = new K(this.m_vertices[m].x * (1 - n) + this.m_vertices[d].x * n, this.m_vertices[m].y * (1 - n) + this.m_vertices[d].y * n);
       n = 0;
-      g = new L();
-      for (x = this.m_vertices[a]; a != d;) a = (a + 1) % this.m_vertexCount, z = a == d ? h : this.m_vertices[a], G = .5 * ((x.x - B.x) * (z.y - B.y) - (x.y - B.y) * (z.x - B.x)), n += G, g.x += G * (B.x + x.x + z.x) / 3, g.y += G * (B.y + x.y + z.y) / 3, x = z;
+      g = new K();
+      for (x = this.m_vertices[a]; a != d;) a = (a + 1) % this.m_vertexCount, u = a == d ? m : this.m_vertices[a], G = .5 * ((x.x - A.x) * (u.y - A.y) - (x.y - A.y) * (u.x - A.x)), n += G, g.x += G * (A.x + x.x + u.x) / 3, g.y += G * (A.y + x.y + u.y) / 3, x = u;
       g.Multiply(1 / n);
-      m.SetV(w.MulX(b, g));
+      p.SetV(w.MulX(b, g));
       return n;
     };
     g.prototype.GetVertexCount = function () {
@@ -2331,133 +2331,133 @@ var _globalExport;
       return this.m_normals;
     };
     g.prototype.GetSupport = function (a) {
-      for (var h = 0, d = this.m_vertices[0].x * a.x + this.m_vertices[0].y * a.y, b = 1; b < this.m_vertexCount; ++b) {
-        var m = this.m_vertices[b].x * a.x + this.m_vertices[b].y * a.y;
-        m > d && (h = b, d = m);
+      for (var m = 0, d = this.m_vertices[0].x * a.x + this.m_vertices[0].y * a.y, b = 1; b < this.m_vertexCount; ++b) {
+        var h = this.m_vertices[b].x * a.x + this.m_vertices[b].y * a.y;
+        h > d && (m = b, d = h);
       }
-      return h;
+      return m;
     };
     g.prototype.GetSupportVertex = function (a) {
-      for (var h = 0, d = this.m_vertices[0].x * a.x + this.m_vertices[0].y * a.y, b = 1; b < this.m_vertexCount; ++b) {
-        var m = this.m_vertices[b].x * a.x + this.m_vertices[b].y * a.y;
-        m > d && (h = b, d = m);
+      for (var m = 0, d = this.m_vertices[0].x * a.x + this.m_vertices[0].y * a.y, b = 1; b < this.m_vertexCount; ++b) {
+        var h = this.m_vertices[b].x * a.x + this.m_vertices[b].y * a.y;
+        h > d && (m = b, d = h);
       }
-      return this.m_vertices[h];
+      return this.m_vertices[m];
     };
     g.prototype.Validate = function () {
       return !1;
     };
     g.prototype.b2PolygonShape = function () {
       this.__super.b2Shape.call(this);
-      this.m_type = y.e_polygonShape;
-      this.m_centroid = new L();
+      this.m_type = u.e_polygonShape;
+      this.m_centroid = new K();
       this.m_vertices = new D();
       this.m_normals = new D();
     };
     g.prototype.Reserve = function (a) {
       void 0 === a && (a = 0);
-      for (var h = parseInt(this.m_vertices.length); h < a; h++) this.m_vertices[h] = new L(), this.m_normals[h] = new L();
+      for (var m = parseInt(this.m_vertices.length); m < a; m++) this.m_vertices[m] = new K(), this.m_normals[m] = new K();
     };
-    g.ComputeCentroid = function (a, h) {
-      void 0 === h && (h = 0);
-      for (var d = new L(), b = 0, m = 1 / 3, g = 0; g < h; ++g) {
+    g.ComputeCentroid = function (a, m) {
+      void 0 === m && (m = 0);
+      for (var b = new K(), d = 0, h = 1 / 3, g = 0; g < m; ++g) {
         var p = a[g],
-          n = g + 1 < h ? a[parseInt(g + 1)] : a[0],
+          n = g + 1 < m ? a[parseInt(g + 1)] : a[0],
           w = .5 * ((p.x - 0) * (n.y - 0) - (p.y - 0) * (n.x - 0));
-        b += w;
-        d.x += w * m * (0 + p.x + n.x);
-        d.y += w * m * (0 + p.y + n.y);
+        d += w;
+        b.x += w * h * (0 + p.x + n.x);
+        b.y += w * h * (0 + p.y + n.y);
       }
-      d.x *= 1 / b;
-      d.y *= 1 / b;
-      return d;
+      b.x *= 1 / d;
+      b.y *= 1 / d;
+      return b;
     };
-    g.ComputeOBB = function (a, h, b) {
+    g.ComputeOBB = function (a, m, b) {
       void 0 === b && (b = 0);
       var d,
-        m = new D(b + 1);
-      for (d = 0; d < b; ++d) m[d] = h[d];
-      m[b] = m[0];
-      h = Number.MAX_VALUE;
+        h = new D(b + 1);
+      for (d = 0; d < b; ++d) h[d] = m[d];
+      h[b] = h[0];
+      m = Number.MAX_VALUE;
       for (d = 1; d <= b; ++d) {
-        var g = m[parseInt(d - 1)],
-          p = m[d].x - g.x,
-          n = m[d].y - g.y,
+        var g = h[parseInt(d - 1)],
+          p = h[d].x - g.x,
+          n = h[d].y - g.y,
           w = Math.sqrt(p * p + n * n);
         p /= w;
         n /= w;
-        for (var x = -n, B = p, z = w = Number.MAX_VALUE, e = -Number.MAX_VALUE, r = -Number.MAX_VALUE, F = 0; F < b; ++F) {
-          var f = m[F].x - g.x,
-            v = m[F].y - g.y,
-            A = p * f + n * v;
-          f = x * f + B * v;
-          A < w && (w = A);
-          f < z && (z = f);
-          A > e && (e = A);
+        for (var x = -n, A = p, u = w = Number.MAX_VALUE, e = -Number.MAX_VALUE, r = -Number.MAX_VALUE, F = 0; F < b; ++F) {
+          var f = h[F].x - g.x,
+            y = h[F].y - g.y,
+            z = p * f + n * y;
+          f = x * f + A * y;
+          z < w && (w = z);
+          f < u && (u = f);
+          z > e && (e = z);
           f > r && (r = f);
         }
-        F = (e - w) * (r - z);
-        F < .95 * h && (h = F, a.R.col1.x = p, a.R.col1.y = n, a.R.col2.x = x, a.R.col2.y = B, p = .5 * (w + e), n = .5 * (z + r), x = a.R, a.center.x = g.x + (x.col1.x * p + x.col2.x * n), a.center.y = g.y + (x.col1.y * p + x.col2.y * n), a.extents.x = .5 * (e - w), a.extents.y = .5 * (r - z));
+        F = (e - w) * (r - u);
+        F < .95 * m && (m = F, a.R.col1.x = p, a.R.col1.y = n, a.R.col2.x = x, a.R.col2.y = A, p = .5 * (w + e), n = .5 * (u + r), x = a.R, a.center.x = g.x + (x.col1.x * p + x.col2.x * n), a.center.y = g.y + (x.col1.y * p + x.col2.y * n), a.extents.x = .5 * (e - w), a.extents.y = .5 * (r - u));
       }
     };
-    k.postDefs.push(function () {
-      k.Collision.Shapes.b2PolygonShape.s_mat = new h();
+    l.postDefs.push(function () {
+      l.Collision.Shapes.b2PolygonShape.s_mat = new m();
     });
-    y.b2Shape = function () {};
-    y.prototype.Copy = function () {
+    u.b2Shape = function () {};
+    u.prototype.Copy = function () {
       return null;
     };
-    y.prototype.Set = function (a) {
+    u.prototype.Set = function (a) {
       this.m_radius = a.m_radius;
     };
-    y.prototype.GetType = function () {
+    u.prototype.GetType = function () {
       return this.m_type;
     };
-    y.prototype.TestPoint = function () {
+    u.prototype.TestPoint = function () {
       return !1;
     };
-    y.prototype.RayCast = function () {
+    u.prototype.RayCast = function () {
       return !1;
     };
-    y.prototype.ComputeAABB = function () {};
-    y.prototype.ComputeMass = function () {};
-    y.prototype.ComputeSubmergedArea = function () {
+    u.prototype.ComputeAABB = function () {};
+    u.prototype.ComputeMass = function () {};
+    u.prototype.ComputeSubmergedArea = function () {
       return 0;
     };
-    y.TestOverlap = function (a, h, b, m) {
-      var d = new B();
+    u.TestOverlap = function (a, m, b, h) {
+      var d = new A();
       d.proxyA = new S();
       d.proxyA.Set(a);
       d.proxyB = new S();
       d.proxyB.Set(b);
-      d.transformA = h;
-      d.transformB = m;
+      d.transformA = m;
+      d.transformB = h;
       d.useRadii = !0;
       a = new T();
       a.count = 0;
-      h = new x();
-      z.Distance(h, a, d);
-      return h.distance < 10 * Number.MIN_VALUE;
+      m = new x();
+      G.Distance(m, a, d);
+      return m.distance < 10 * Number.MIN_VALUE;
     };
-    y.prototype.b2Shape = function () {
-      this.m_type = y.e_unknownShape;
+    u.prototype.b2Shape = function () {
+      this.m_type = u.e_unknownShape;
       this.m_radius = a.b2_linearSlop;
     };
-    k.postDefs.push(function () {
-      k.Collision.Shapes.b2Shape.e_unknownShape = -1;
-      k.Collision.Shapes.b2Shape.e_circleShape = 0;
-      k.Collision.Shapes.b2Shape.e_polygonShape = 1;
-      k.Collision.Shapes.b2Shape.e_edgeShape = 2;
-      k.Collision.Shapes.b2Shape.e_shapeTypeCount = 3;
-      k.Collision.Shapes.b2Shape.e_hitCollide = 1;
-      k.Collision.Shapes.b2Shape.e_missCollide = 0;
-      k.Collision.Shapes.b2Shape.e_startsInsideCollide = -1;
+    l.postDefs.push(function () {
+      l.Collision.Shapes.b2Shape.e_unknownShape = -1;
+      l.Collision.Shapes.b2Shape.e_circleShape = 0;
+      l.Collision.Shapes.b2Shape.e_polygonShape = 1;
+      l.Collision.Shapes.b2Shape.e_edgeShape = 2;
+      l.Collision.Shapes.b2Shape.e_shapeTypeCount = 3;
+      l.Collision.Shapes.b2Shape.e_hitCollide = 1;
+      l.Collision.Shapes.b2Shape.e_missCollide = 0;
+      l.Collision.Shapes.b2Shape.e_startsInsideCollide = -1;
     });
   })();
   (function () {
-    var a = k.Common.b2Color,
-      b = k.Common.b2Settings,
-      n = k.Common.Math.b2Math;
+    var a = l.Common.b2Color,
+      b = l.Common.b2Settings,
+      n = l.Common.Math.b2Math;
     a.b2Color = function () {
       this._b = this._g = this._r = 0;
     };
@@ -2465,24 +2465,24 @@ var _globalExport;
       void 0 === a && (a = 0);
       void 0 === b && (b = 0);
       void 0 === g && (g = 0);
-      this._r = k.parseUInt(255 * n.Clamp(a, 0, 1));
-      this._g = k.parseUInt(255 * n.Clamp(b, 0, 1));
-      this._b = k.parseUInt(255 * n.Clamp(g, 0, 1));
+      this._r = l.parseUInt(255 * n.Clamp(a, 0, 1));
+      this._g = l.parseUInt(255 * n.Clamp(b, 0, 1));
+      this._b = l.parseUInt(255 * n.Clamp(g, 0, 1));
     };
     a.prototype.Set = function (a, b, g) {
       void 0 === a && (a = 0);
       void 0 === b && (b = 0);
       void 0 === g && (g = 0);
-      this._r = k.parseUInt(255 * n.Clamp(a, 0, 1));
-      this._g = k.parseUInt(255 * n.Clamp(b, 0, 1));
-      this._b = k.parseUInt(255 * n.Clamp(g, 0, 1));
+      this._r = l.parseUInt(255 * n.Clamp(a, 0, 1));
+      this._g = l.parseUInt(255 * n.Clamp(b, 0, 1));
+      this._b = l.parseUInt(255 * n.Clamp(g, 0, 1));
     };
     Object.defineProperty(a.prototype, "r", {
       enumerable: !1,
       configurable: !0,
       set: function (a) {
         void 0 === a && (a = 0);
-        this._r = k.parseUInt(255 * n.Clamp(a, 0, 1));
+        this._r = l.parseUInt(255 * n.Clamp(a, 0, 1));
       }
     });
     Object.defineProperty(a.prototype, "g", {
@@ -2490,7 +2490,7 @@ var _globalExport;
       configurable: !0,
       set: function (a) {
         void 0 === a && (a = 0);
-        this._g = k.parseUInt(255 * n.Clamp(a, 0, 1));
+        this._g = l.parseUInt(255 * n.Clamp(a, 0, 1));
       }
     });
     Object.defineProperty(a.prototype, "b", {
@@ -2498,7 +2498,7 @@ var _globalExport;
       configurable: !0,
       set: function (a) {
         void 0 === a && (a = 0);
-        this._b = k.parseUInt(255 * n.Clamp(a, 0, 1));
+        this._b = l.parseUInt(255 * n.Clamp(a, 0, 1));
       }
     });
     Object.defineProperty(a.prototype, "color", {
@@ -2522,40 +2522,40 @@ var _globalExport;
     b.b2Assert = function (a) {
       if (!a) throw "Assertion Failed";
     };
-    k.postDefs.push(function () {
-      k.Common.b2Settings.VERSION = "2.1alpha";
-      k.Common.b2Settings.USHRT_MAX = 65535;
-      k.Common.b2Settings.b2_pi = Math.PI;
-      k.Common.b2Settings.b2_maxManifoldPoints = 2;
-      k.Common.b2Settings.b2_aabbExtension = .1;
-      k.Common.b2Settings.b2_aabbMultiplier = 2;
-      k.Common.b2Settings.b2_polygonRadius = 2 * b.b2_linearSlop;
-      k.Common.b2Settings.b2_linearSlop = .005;
-      k.Common.b2Settings.b2_angularSlop = 2 / 180 * b.b2_pi;
-      k.Common.b2Settings.b2_toiSlop = 8 * b.b2_linearSlop;
-      k.Common.b2Settings.b2_maxTOIContactsPerIsland = 32;
-      k.Common.b2Settings.b2_maxTOIJointsPerIsland = 32;
-      k.Common.b2Settings.b2_velocityThreshold = 1;
-      k.Common.b2Settings.b2_maxLinearCorrection = .2;
-      k.Common.b2Settings.b2_maxAngularCorrection = 8 / 180 * b.b2_pi;
-      k.Common.b2Settings.b2_maxTranslation = 2;
-      k.Common.b2Settings.b2_maxTranslationSquared = b.b2_maxTranslation * b.b2_maxTranslation;
-      k.Common.b2Settings.b2_maxRotation = .5 * b.b2_pi;
-      k.Common.b2Settings.b2_maxRotationSquared = b.b2_maxRotation * b.b2_maxRotation;
-      k.Common.b2Settings.b2_contactBaumgarte = .2;
-      k.Common.b2Settings.b2_timeToSleep = .5;
-      k.Common.b2Settings.b2_linearSleepTolerance = .01;
-      k.Common.b2Settings.b2_angularSleepTolerance = 2 / 180 * b.b2_pi;
+    l.postDefs.push(function () {
+      l.Common.b2Settings.VERSION = "2.1alpha";
+      l.Common.b2Settings.USHRT_MAX = 65535;
+      l.Common.b2Settings.b2_pi = Math.PI;
+      l.Common.b2Settings.b2_maxManifoldPoints = 2;
+      l.Common.b2Settings.b2_aabbExtension = .1;
+      l.Common.b2Settings.b2_aabbMultiplier = 2;
+      l.Common.b2Settings.b2_polygonRadius = 2 * b.b2_linearSlop;
+      l.Common.b2Settings.b2_linearSlop = .005;
+      l.Common.b2Settings.b2_angularSlop = 2 / 180 * b.b2_pi;
+      l.Common.b2Settings.b2_toiSlop = 8 * b.b2_linearSlop;
+      l.Common.b2Settings.b2_maxTOIContactsPerIsland = 32;
+      l.Common.b2Settings.b2_maxTOIJointsPerIsland = 32;
+      l.Common.b2Settings.b2_velocityThreshold = 1;
+      l.Common.b2Settings.b2_maxLinearCorrection = .2;
+      l.Common.b2Settings.b2_maxAngularCorrection = 8 / 180 * b.b2_pi;
+      l.Common.b2Settings.b2_maxTranslation = 2;
+      l.Common.b2Settings.b2_maxTranslationSquared = b.b2_maxTranslation * b.b2_maxTranslation;
+      l.Common.b2Settings.b2_maxRotation = .5 * b.b2_pi;
+      l.Common.b2Settings.b2_maxRotationSquared = b.b2_maxRotation * b.b2_maxRotation;
+      l.Common.b2Settings.b2_contactBaumgarte = .2;
+      l.Common.b2Settings.b2_timeToSleep = .5;
+      l.Common.b2Settings.b2_linearSleepTolerance = .01;
+      l.Common.b2Settings.b2_angularSleepTolerance = 2 / 180 * b.b2_pi;
     });
   })();
   (function () {
-    var a = k.Common.Math.b2Mat22,
-      b = k.Common.Math.b2Mat33,
-      n = k.Common.Math.b2Math,
-      m = k.Common.Math.b2Sweep,
-      p = k.Common.Math.b2Transform,
-      g = k.Common.Math.b2Vec2,
-      y = k.Common.Math.b2Vec3;
+    var a = l.Common.Math.b2Mat22,
+      b = l.Common.Math.b2Mat33,
+      n = l.Common.Math.b2Math,
+      p = l.Common.Math.b2Sweep,
+      h = l.Common.Math.b2Transform,
+      g = l.Common.Math.b2Vec2,
+      u = l.Common.Math.b2Vec3;
     a.b2Mat22 = function () {
       this.col1 = new g();
       this.col2 = new g();
@@ -2563,34 +2563,34 @@ var _globalExport;
     a.prototype.b2Mat22 = function () {
       this.SetIdentity();
     };
-    a.FromAngle = function (h) {
-      void 0 === h && (h = 0);
+    a.FromAngle = function (m) {
+      void 0 === m && (m = 0);
       var b = new a();
-      b.Set(h);
+      b.Set(m);
       return b;
     };
-    a.FromVV = function (h, b) {
+    a.FromVV = function (m, b) {
       var g = new a();
-      g.SetVV(h, b);
+      g.SetVV(m, b);
       return g;
     };
     a.prototype.Set = function (a) {
       void 0 === a && (a = 0);
-      var h = Math.cos(a);
+      var m = Math.cos(a);
       a = Math.sin(a);
-      this.col1.x = h;
+      this.col1.x = m;
       this.col2.x = -a;
       this.col1.y = a;
-      this.col2.y = h;
+      this.col2.y = m;
     };
     a.prototype.SetVV = function (a, b) {
       this.col1.SetV(a);
       this.col2.SetV(b);
     };
     a.prototype.Copy = function () {
-      var h = new a();
-      h.SetM(this);
-      return h;
+      var m = new a();
+      m.SetM(this);
+      return m;
     };
     a.prototype.SetM = function (a) {
       this.col1.SetV(a.col1);
@@ -2618,29 +2618,29 @@ var _globalExport;
       return Math.atan2(this.col1.y, this.col1.x);
     };
     a.prototype.GetInverse = function (a) {
-      var h = this.col1.x,
+      var m = this.col1.x,
         b = this.col2.x,
         g = this.col1.y,
-        m = this.col2.y,
-        n = h * m - b * g;
-      0 != n && (n = 1 / n);
-      a.col1.x = n * m;
-      a.col2.x = -n * b;
-      a.col1.y = -n * g;
-      a.col2.y = n * h;
+        h = this.col2.y,
+        p = m * h - b * g;
+      0 != p && (p = 1 / p);
+      a.col1.x = p * h;
+      a.col2.x = -p * b;
+      a.col1.y = -p * g;
+      a.col2.y = p * m;
       return a;
     };
     a.prototype.Solve = function (a, b, g) {
       void 0 === b && (b = 0);
       void 0 === g && (g = 0);
-      var h = this.col1.x,
-        m = this.col2.x,
-        n = this.col1.y,
-        p = this.col2.y,
-        w = h * p - m * n;
+      var m = this.col1.x,
+        h = this.col2.x,
+        p = this.col1.y,
+        n = this.col2.y,
+        w = m * n - h * p;
       0 != w && (w = 1 / w);
-      a.x = w * (p * b - m * g);
-      a.y = w * (h * g - n * b);
+      a.x = w * (n * b - h * g);
+      a.y = w * (m * g - p * b);
       return a;
     };
     a.prototype.Abs = function () {
@@ -2648,9 +2648,9 @@ var _globalExport;
       this.col2.Abs();
     };
     b.b2Mat33 = function () {
-      this.col1 = new y();
-      this.col2 = new y();
-      this.col3 = new y();
+      this.col1 = new u();
+      this.col2 = new u();
+      this.col3 = new u();
     };
     b.prototype.b2Mat33 = function (a, b, g) {
       void 0 === a && (a = null);
@@ -2707,34 +2707,34 @@ var _globalExport;
     b.prototype.Solve22 = function (a, b, g) {
       void 0 === b && (b = 0);
       void 0 === g && (g = 0);
-      var h = this.col1.x,
-        m = this.col2.x,
-        n = this.col1.y,
-        p = this.col2.y,
-        w = h * p - m * n;
+      var m = this.col1.x,
+        h = this.col2.x,
+        p = this.col1.y,
+        n = this.col2.y,
+        w = m * n - h * p;
       0 != w && (w = 1 / w);
-      a.x = w * (p * b - m * g);
-      a.y = w * (h * g - n * b);
+      a.x = w * (n * b - h * g);
+      a.y = w * (m * g - p * b);
       return a;
     };
-    b.prototype.Solve33 = function (a, b, g, m) {
+    b.prototype.Solve33 = function (a, b, g, h) {
       void 0 === b && (b = 0);
       void 0 === g && (g = 0);
-      void 0 === m && (m = 0);
-      var h = this.col1.x,
-        n = this.col1.y,
-        p = this.col1.z,
+      void 0 === h && (h = 0);
+      var m = this.col1.x,
+        p = this.col1.y,
+        n = this.col1.z,
         w = this.col2.x,
-        y = this.col2.y,
+        u = this.col2.y,
         d = this.col2.z,
         O = this.col3.x,
-        G = this.col3.y,
+        H = this.col3.y,
         J = this.col3.z,
-        H = h * (y * J - d * G) + n * (d * O - w * J) + p * (w * G - y * O);
-      0 != H && (H = 1 / H);
-      a.x = H * (b * (y * J - d * G) + g * (d * O - w * J) + m * (w * G - y * O));
-      a.y = H * (h * (g * J - m * G) + n * (m * O - b * J) + p * (b * G - g * O));
-      a.z = H * (h * (y * m - d * g) + n * (d * b - w * m) + p * (w * g - y * b));
+        C = m * (u * J - d * H) + p * (d * O - w * J) + n * (w * H - u * O);
+      0 != C && (C = 1 / C);
+      a.x = C * (b * (u * J - d * H) + g * (d * O - w * J) + h * (w * H - u * O));
+      a.y = C * (m * (g * J - h * H) + p * (h * O - b * J) + n * (b * H - g * O));
+      a.z = C * (m * (u * h - d * g) + p * (d * b - w * h) + n * (w * g - u * b));
       return a;
     };
     n.b2Math = function () {};
@@ -2770,9 +2770,9 @@ var _globalExport;
     };
     n.MulXT = function (a, b) {
       b = n.SubtractVV(b, a.position);
-      var h = b.x * a.R.col1.x + b.y * a.R.col1.y;
+      var m = b.x * a.R.col1.x + b.y * a.R.col1.y;
       b.y = b.x * a.R.col2.x + b.y * a.R.col2.y;
-      b.x = h;
+      b.x = m;
       return b;
     };
     n.AddVV = function (a, b) {
@@ -2782,14 +2782,14 @@ var _globalExport;
       return new g(a.x - b.x, a.y - b.y);
     };
     n.Distance = function (a, b) {
-      var h = a.x - b.x;
+      var m = a.x - b.x;
       a = a.y - b.y;
-      return Math.sqrt(h * h + a * a);
+      return Math.sqrt(m * m + a * a);
     };
     n.DistanceSquared = function (a, b) {
-      var h = a.x - b.x;
+      var m = a.x - b.x;
       a = a.y - b.y;
-      return h * h + a * a;
+      return m * m + a * a;
     };
     n.MulFV = function (a, b) {
       void 0 === a && (a = 0);
@@ -2801,10 +2801,10 @@ var _globalExport;
     n.MulMM = function (b, g) {
       return a.FromVV(n.MulMV(b, g.col1), n.MulMV(b, g.col2));
     };
-    n.MulTMM = function (b, m) {
-      var h = new g(n.Dot(b.col1, m.col1), n.Dot(b.col2, m.col1));
-      b = new g(n.Dot(b.col1, m.col2), n.Dot(b.col2, m.col2));
-      return a.FromVV(h, b);
+    n.MulTMM = function (b, h) {
+      var m = new g(n.Dot(b.col1, h.col1), n.Dot(b.col2, h.col1));
+      b = new g(n.Dot(b.col1, h.col2), n.Dot(b.col2, h.col2));
+      return a.FromVV(m, b);
     };
     n.Abs = function (a) {
       void 0 === a && (a = 0);
@@ -2842,9 +2842,9 @@ var _globalExport;
       return n.MaxV(b, n.MinV(a, g));
     };
     n.Swap = function (a, b) {
-      var h = a[0];
+      var m = a[0];
       a[0] = b[0];
-      b[0] = h;
+      b[0] = m;
     };
     n.Random = function () {
       return 2 * Math.random() - 1;
@@ -2866,17 +2866,17 @@ var _globalExport;
       void 0 === a && (a = 0);
       return 0 < a && 0 == (a & a - 1);
     };
-    k.postDefs.push(function () {
-      k.Common.Math.b2Math.b2Vec2_zero = new g(0, 0);
-      k.Common.Math.b2Math.b2Mat22_identity = a.FromVV(new g(1, 0), new g(0, 1));
-      k.Common.Math.b2Math.b2Transform_identity = new p(n.b2Vec2_zero, n.b2Mat22_identity);
+    l.postDefs.push(function () {
+      l.Common.Math.b2Math.b2Vec2_zero = new g(0, 0);
+      l.Common.Math.b2Math.b2Mat22_identity = a.FromVV(new g(1, 0), new g(0, 1));
+      l.Common.Math.b2Math.b2Transform_identity = new h(n.b2Vec2_zero, n.b2Mat22_identity);
     });
-    m.b2Sweep = function () {
+    p.b2Sweep = function () {
       this.localCenter = new g();
       this.c0 = new g();
       this.c = new g();
     };
-    m.prototype.Set = function (a) {
+    p.prototype.Set = function (a) {
       this.localCenter.SetV(a.localCenter);
       this.c0.SetV(a.c0);
       this.c.SetV(a.c);
@@ -2884,8 +2884,8 @@ var _globalExport;
       this.a = a.a;
       this.t0 = a.t0;
     };
-    m.prototype.Copy = function () {
-      var a = new m();
+    p.prototype.Copy = function () {
+      var a = new p();
       a.localCenter.SetV(this.localCenter);
       a.c0.SetV(this.c0);
       a.c.SetV(this.c);
@@ -2894,7 +2894,7 @@ var _globalExport;
       a.t0 = this.t0;
       return a;
     };
-    m.prototype.GetTransform = function (a, b) {
+    p.prototype.GetTransform = function (a, b) {
       void 0 === b && (b = 0);
       a.position.x = (1 - b) * this.c0.x + b * this.c.x;
       a.position.y = (1 - b) * this.c0.y + b * this.c.y;
@@ -2903,7 +2903,7 @@ var _globalExport;
       a.position.x -= b.col1.x * this.localCenter.x + b.col2.x * this.localCenter.y;
       a.position.y -= b.col1.y * this.localCenter.x + b.col2.y * this.localCenter.y;
     };
-    m.prototype.Advance = function (a) {
+    p.prototype.Advance = function (a) {
       void 0 === a && (a = 0);
       if (this.t0 < a && 1 - this.t0 > Number.MIN_VALUE) {
         var b = (a - this.t0) / (1 - this.t0);
@@ -2913,28 +2913,28 @@ var _globalExport;
         this.t0 = a;
       }
     };
-    p.b2Transform = function () {
+    h.b2Transform = function () {
       this.position = new g();
       this.R = new a();
     };
-    p.prototype.b2Transform = function (a, b) {
+    h.prototype.b2Transform = function (a, b) {
       void 0 === a && (a = null);
       void 0 === b && (b = null);
       a && (this.position.SetV(a), this.R.SetM(b));
     };
-    p.prototype.Initialize = function (a, b) {
+    h.prototype.Initialize = function (a, b) {
       this.position.SetV(a);
       this.R.SetM(b);
     };
-    p.prototype.SetIdentity = function () {
+    h.prototype.SetIdentity = function () {
       this.position.SetZero();
       this.R.SetIdentity();
     };
-    p.prototype.Set = function (a) {
+    h.prototype.Set = function (a) {
       this.position.SetV(a.position);
       this.R.SetM(a.R);
     };
-    p.prototype.GetAngle = function () {
+    h.prototype.GetAngle = function () {
       return Math.atan2(this.R.col1.y, this.R.col1.x);
     };
     g.b2Vec2 = function () {};
@@ -3036,8 +3036,8 @@ var _globalExport;
     g.prototype.IsValid = function () {
       return n.IsValid(this.x) && n.IsValid(this.y);
     };
-    y.b2Vec3 = function () {};
-    y.prototype.b2Vec3 = function (a, b, g) {
+    u.b2Vec3 = function () {};
+    u.prototype.b2Vec3 = function (a, b, g) {
       void 0 === a && (a = 0);
       void 0 === b && (b = 0);
       void 0 === g && (g = 0);
@@ -3045,10 +3045,10 @@ var _globalExport;
       this.y = b;
       this.z = g;
     };
-    y.prototype.SetZero = function () {
+    u.prototype.SetZero = function () {
       this.x = this.y = this.z = 0;
     };
-    y.prototype.Set = function (a, b, g) {
+    u.prototype.Set = function (a, b, g) {
       void 0 === a && (a = 0);
       void 0 === b && (b = 0);
       void 0 === g && (g = 0);
@@ -3056,33 +3056,33 @@ var _globalExport;
       this.y = b;
       this.z = g;
     };
-    y.prototype.SetV = function (a) {
+    u.prototype.SetV = function (a) {
       this.x = a.x;
       this.y = a.y;
       this.z = a.z;
     };
-    y.prototype.GetNegative = function () {
-      return new y(-this.x, -this.y, -this.z);
+    u.prototype.GetNegative = function () {
+      return new u(-this.x, -this.y, -this.z);
     };
-    y.prototype.NegativeSelf = function () {
+    u.prototype.NegativeSelf = function () {
       this.x = -this.x;
       this.y = -this.y;
       this.z = -this.z;
     };
-    y.prototype.Copy = function () {
-      return new y(this.x, this.y, this.z);
+    u.prototype.Copy = function () {
+      return new u(this.x, this.y, this.z);
     };
-    y.prototype.Add = function (a) {
+    u.prototype.Add = function (a) {
       this.x += a.x;
       this.y += a.y;
       this.z += a.z;
     };
-    y.prototype.Subtract = function (a) {
+    u.prototype.Subtract = function (a) {
       this.x -= a.x;
       this.y -= a.y;
       this.z -= a.z;
     };
-    y.prototype.Multiply = function (a) {
+    u.prototype.Multiply = function (a) {
       void 0 === a && (a = 0);
       this.x *= a;
       this.y *= a;
@@ -3090,64 +3090,64 @@ var _globalExport;
     };
   })();
   (function () {
-    var a = k.Common.Math.b2Math,
-      b = k.Common.Math.b2Sweep,
-      n = k.Common.Math.b2Transform,
-      m = k.Common.Math.b2Vec2,
-      p = k.Common.b2Color,
-      g = k.Common.b2Settings,
-      y = k.Collision.b2AABB,
-      h = k.Collision.b2ContactPoint,
-      w = k.Collision.b2DynamicTreeBroadPhase,
-      O = k.Collision.b2RayCastInput,
-      L = k.Collision.b2RayCastOutput,
-      z = k.Collision.Shapes.b2CircleShape,
-      B = k.Collision.Shapes.b2EdgeShape,
-      x = k.Collision.Shapes.b2MassData,
-      S = k.Collision.Shapes.b2PolygonShape,
-      T = k.Collision.Shapes.b2Shape,
-      d = k.Dynamics.b2Body,
-      P = k.Dynamics.b2BodyDef,
-      G = k.Dynamics.b2ContactFilter,
-      J = k.Dynamics.b2ContactImpulse,
-      H = k.Dynamics.b2ContactListener,
-      Q = k.Dynamics.b2ContactManager,
-      C = k.Dynamics.b2DebugDraw,
-      V = k.Dynamics.b2DestructionListener,
-      I = k.Dynamics.b2FilterData,
-      M = k.Dynamics.b2Fixture,
-      W = k.Dynamics.b2FixtureDef,
-      R = k.Dynamics.b2Island,
-      e = k.Dynamics.b2TimeStep,
-      r = k.Dynamics.b2World,
-      F = k.Dynamics.Contacts.b2Contact,
-      f = k.Dynamics.Contacts.b2ContactFactory,
-      v = k.Dynamics.Contacts.b2ContactSolver,
-      A = k.Dynamics.Joints.b2Joint,
-      K = k.Dynamics.Joints.b2PulleyJoint;
+    var a = l.Common.Math.b2Math,
+      b = l.Common.Math.b2Sweep,
+      n = l.Common.Math.b2Transform,
+      p = l.Common.Math.b2Vec2,
+      h = l.Common.b2Color,
+      g = l.Common.b2Settings,
+      u = l.Collision.b2AABB,
+      m = l.Collision.b2ContactPoint,
+      w = l.Collision.b2DynamicTreeBroadPhase,
+      O = l.Collision.b2RayCastInput,
+      K = l.Collision.b2RayCastOutput,
+      G = l.Collision.Shapes.b2CircleShape,
+      A = l.Collision.Shapes.b2EdgeShape,
+      x = l.Collision.Shapes.b2MassData,
+      S = l.Collision.Shapes.b2PolygonShape,
+      T = l.Collision.Shapes.b2Shape,
+      d = l.Dynamics.b2Body,
+      P = l.Dynamics.b2BodyDef,
+      H = l.Dynamics.b2ContactFilter,
+      J = l.Dynamics.b2ContactImpulse,
+      C = l.Dynamics.b2ContactListener,
+      Q = l.Dynamics.b2ContactManager,
+      B = l.Dynamics.b2DebugDraw,
+      V = l.Dynamics.b2DestructionListener,
+      I = l.Dynamics.b2FilterData,
+      L = l.Dynamics.b2Fixture,
+      W = l.Dynamics.b2FixtureDef,
+      R = l.Dynamics.b2Island,
+      e = l.Dynamics.b2TimeStep,
+      r = l.Dynamics.b2World,
+      F = l.Dynamics.Contacts.b2Contact,
+      f = l.Dynamics.Contacts.b2ContactFactory,
+      y = l.Dynamics.Contacts.b2ContactSolver,
+      z = l.Dynamics.Joints.b2Joint,
+      N = l.Dynamics.Joints.b2PulleyJoint;
     d.b2Body = function () {
       this.m_xf = new n();
       this.m_sweep = new b();
-      this.m_linearVelocity = new m();
-      this.m_force = new m();
+      this.m_linearVelocity = new p();
+      this.m_force = new p();
     };
-    d.prototype.connectEdges = function (c, l, e) {
+    d.prototype.connectEdges = function (c, k, e) {
       void 0 === e && (e = 0);
-      var b = Math.atan2(l.GetDirectionVector().y, l.GetDirectionVector().x);
-      e = a.MulFV(Math.tan(.5 * (b - e)), l.GetDirectionVector());
-      e = a.SubtractVV(e, l.GetNormalVector());
+      var b = Math.atan2(k.GetDirectionVector().y, k.GetDirectionVector().x);
+      e = a.MulFV(Math.tan(.5 * (b - e)), k.GetDirectionVector());
+      e = a.SubtractVV(e, k.GetNormalVector());
       e = a.MulFV(g.b2_toiSlop, e);
-      e = a.AddVV(e, l.GetVertex1());
-      var f = a.AddVV(c.GetDirectionVector(), l.GetDirectionVector());
+      e = a.AddVV(e, k.GetVertex1());
+      var f = a.AddVV(c.GetDirectionVector(), k.GetDirectionVector());
       f.Normalize();
-      var u = 0 < a.Dot(c.GetDirectionVector(), l.GetNormalVector());
-      c.SetNextEdge(l, e, f, u);
-      l.SetPrevEdge(c, e, f, u);
+      var v = 0 < a.Dot(c.GetDirectionVector(), k.GetNormalVector());
+      c.SetNextEdge(k, e, f, v);
+      k.SetPrevEdge(c, e, f, v);
       return b;
     };
     d.prototype.CreateFixture = function (c) {
       if (1 == this.m_world.IsLocked()) return null;
-      var a = new M();
+      var a = new L();
       a.Create(this, this.m_xf, c);
       this.m_flags & d.e_activeFlag && a.CreateProxy(this.m_world.m_contactManager.m_broadPhase, this.m_xf);
       a.m_next = this.m_fixtureList;
@@ -3160,10 +3160,10 @@ var _globalExport;
     };
     d.prototype.CreateFixture2 = function (c, a) {
       void 0 === a && (a = 0);
-      var l = new W();
-      l.shape = c;
-      l.density = a;
-      return this.CreateFixture(l);
+      var k = new W();
+      k.shape = c;
+      k.density = a;
+      return this.CreateFixture(k);
     };
     d.prototype.DestroyFixture = function (c) {
       if (1 != this.m_world.IsLocked()) {
@@ -3273,23 +3273,23 @@ var _globalExport;
       this.m_type == d.b2_dynamicBody && (0 == this.IsAwake() && this.SetAwake(!0), this.m_linearVelocity.x += this.m_invMass * c.x, this.m_linearVelocity.y += this.m_invMass * c.y, this.m_angularVelocity += this.m_invI * ((a.x - this.m_sweep.c.x) * c.y - (a.y - this.m_sweep.c.y) * c.x));
     };
     d.prototype.Split = function (c) {
-      for (var e = this.GetLinearVelocity().Copy(), b = this.GetAngularVelocity(), f = this.GetWorldCenter(), r = this.m_world.CreateBody(this.GetDefinition()), v, d = this.m_fixtureList; d;) if (c(d)) {
-        var A = d.m_next;
-        v ? v.m_next = A : this.m_fixtureList = A;
+      for (var e = this.GetLinearVelocity().Copy(), b = this.GetAngularVelocity(), f = this.GetWorldCenter(), r = this.m_world.CreateBody(this.GetDefinition()), y, d = this.m_fixtureList; d;) if (c(d)) {
+        var z = d.m_next;
+        y ? y.m_next = z : this.m_fixtureList = z;
         this.m_fixtureCount--;
         d.m_next = r.m_fixtureList;
         r.m_fixtureList = d;
         r.m_fixtureCount++;
         d.m_body = r;
-        d = A;
-      } else v = d, d = d.m_next;
+        d = z;
+      } else y = d, d = d.m_next;
       this.ResetMassData();
       r.ResetMassData();
-      v = this.GetWorldCenter();
+      y = this.GetWorldCenter();
       c = r.GetWorldCenter();
-      v = a.AddVV(e, a.CrossFV(b, a.SubtractVV(v, f)));
+      y = a.AddVV(e, a.CrossFV(b, a.SubtractVV(y, f)));
       e = a.AddVV(e, a.CrossFV(b, a.SubtractVV(c, f)));
-      this.SetLinearVelocity(v);
+      this.SetLinearVelocity(y);
       r.SetLinearVelocity(e);
       this.SetAngularVelocity(b);
       r.SetAngularVelocity(b);
@@ -3348,7 +3348,7 @@ var _globalExport;
       this.m_invI = this.m_I = this.m_invMass = this.m_mass = 0;
       this.m_sweep.localCenter.SetZero();
       if (this.m_type != d.b2_staticBody && this.m_type != d.b2_kinematicBody) {
-        for (var c = m.Make(0, 0), e = this.m_fixtureList; e; e = e.m_next) if (0 != e.m_density) {
+        for (var c = p.Make(0, 0), e = this.m_fixtureList; e; e = e.m_next) if (0 != e.m_density) {
           var b = e.GetMassData();
           this.m_mass += b.mass;
           c.x += b.center.x * b.mass;
@@ -3367,7 +3367,7 @@ var _globalExport;
     };
     d.prototype.GetWorldPoint = function (c) {
       var a = this.m_xf.R;
-      c = new m(a.col1.x * c.x + a.col2.x * c.y, a.col1.y * c.x + a.col2.y * c.y);
+      c = new p(a.col1.x * c.x + a.col2.x * c.y, a.col1.y * c.x + a.col2.y * c.y);
       c.x += this.m_xf.position.x;
       c.y += this.m_xf.position.y;
       return c;
@@ -3382,14 +3382,14 @@ var _globalExport;
       return a.MulTMV(this.m_xf.R, c);
     };
     d.prototype.GetLinearVelocityFromWorldPoint = function (c) {
-      return new m(this.m_linearVelocity.x - this.m_angularVelocity * (c.y - this.m_sweep.c.y), this.m_linearVelocity.y + this.m_angularVelocity * (c.x - this.m_sweep.c.x));
+      return new p(this.m_linearVelocity.x - this.m_angularVelocity * (c.y - this.m_sweep.c.y), this.m_linearVelocity.y + this.m_angularVelocity * (c.x - this.m_sweep.c.x));
     };
     d.prototype.GetLinearVelocityFromLocalPoint = function (c) {
       var a = this.m_xf.R;
-      c = new m(a.col1.x * c.x + a.col2.x * c.y, a.col1.y * c.x + a.col2.y * c.y);
+      c = new p(a.col1.x * c.x + a.col2.x * c.y, a.col1.y * c.x + a.col2.y * c.y);
       c.x += this.m_xf.position.x;
       c.y += this.m_xf.position.y;
-      return new m(this.m_linearVelocity.x - this.m_angularVelocity * (c.y - this.m_sweep.c.y), this.m_linearVelocity.y + this.m_angularVelocity * (c.x - this.m_sweep.c.x));
+      return new p(this.m_linearVelocity.x - this.m_angularVelocity * (c.y - this.m_sweep.c.y), this.m_linearVelocity.y + this.m_angularVelocity * (c.x - this.m_sweep.c.x));
     };
     d.prototype.GetLinearDamping = function () {
       return this.m_linearDamping;
@@ -3542,21 +3542,21 @@ var _globalExport;
       this.m_sweep.a = this.m_sweep.a0;
       this.SynchronizeTransform();
     };
-    k.postDefs.push(function () {
-      k.Dynamics.b2Body.s_xf1 = new n();
-      k.Dynamics.b2Body.e_islandFlag = 1;
-      k.Dynamics.b2Body.e_awakeFlag = 2;
-      k.Dynamics.b2Body.e_allowSleepFlag = 4;
-      k.Dynamics.b2Body.e_bulletFlag = 8;
-      k.Dynamics.b2Body.e_fixedRotationFlag = 16;
-      k.Dynamics.b2Body.e_activeFlag = 32;
-      k.Dynamics.b2Body.b2_staticBody = 0;
-      k.Dynamics.b2Body.b2_kinematicBody = 1;
-      k.Dynamics.b2Body.b2_dynamicBody = 2;
+    l.postDefs.push(function () {
+      l.Dynamics.b2Body.s_xf1 = new n();
+      l.Dynamics.b2Body.e_islandFlag = 1;
+      l.Dynamics.b2Body.e_awakeFlag = 2;
+      l.Dynamics.b2Body.e_allowSleepFlag = 4;
+      l.Dynamics.b2Body.e_bulletFlag = 8;
+      l.Dynamics.b2Body.e_fixedRotationFlag = 16;
+      l.Dynamics.b2Body.e_activeFlag = 32;
+      l.Dynamics.b2Body.b2_staticBody = 0;
+      l.Dynamics.b2Body.b2_kinematicBody = 1;
+      l.Dynamics.b2Body.b2_dynamicBody = 2;
     });
     P.b2BodyDef = function () {
-      this.position = new m();
-      this.linearVelocity = new m();
+      this.position = new p();
+      this.linearVelocity = new p();
     };
     P.prototype.b2BodyDef = function () {
       this.userData = null;
@@ -3570,46 +3570,46 @@ var _globalExport;
       this.active = !0;
       this.inertiaScale = 1;
     };
-    G.b2ContactFilter = function () {};
-    G.prototype.ShouldCollide = function (c, a) {
+    H.b2ContactFilter = function () {};
+    H.prototype.ShouldCollide = function (c, a) {
       c = c.GetFilterData();
       a = a.GetFilterData();
       return c.groupIndex == a.groupIndex && 0 != c.groupIndex ? 0 < c.groupIndex : 0 != (c.maskBits & a.categoryBits) && 0 != (c.categoryBits & a.maskBits);
     };
-    G.prototype.RayCollide = function (c, a) {
-      return c ? this.ShouldCollide(c instanceof M ? c : null, a) : !0;
+    H.prototype.RayCollide = function (c, a) {
+      return c ? this.ShouldCollide(c instanceof L ? c : null, a) : !0;
     };
-    k.postDefs.push(function () {
-      k.Dynamics.b2ContactFilter.b2_defaultFilter = new G();
+    l.postDefs.push(function () {
+      l.Dynamics.b2ContactFilter.b2_defaultFilter = new H();
     });
     J.b2ContactImpulse = function () {
-      this.normalImpulses = new N(g.b2_maxManifoldPoints);
-      this.tangentImpulses = new N(g.b2_maxManifoldPoints);
+      this.normalImpulses = new M(g.b2_maxManifoldPoints);
+      this.tangentImpulses = new M(g.b2_maxManifoldPoints);
     };
-    H.b2ContactListener = function () {};
-    H.prototype.BeginContact = function () {};
-    H.prototype.EndContact = function () {};
-    H.prototype.PreSolve = function () {};
-    H.prototype.PostSolve = function () {};
-    k.postDefs.push(function () {
-      k.Dynamics.b2ContactListener.b2_defaultListener = new H();
+    C.b2ContactListener = function () {};
+    C.prototype.BeginContact = function () {};
+    C.prototype.EndContact = function () {};
+    C.prototype.PreSolve = function () {};
+    C.prototype.PostSolve = function () {};
+    l.postDefs.push(function () {
+      l.Dynamics.b2ContactListener.b2_defaultListener = new C();
     });
     Q.b2ContactManager = function () {};
     Q.prototype.b2ContactManager = function () {
       this.m_world = null;
       this.m_contactCount = 0;
-      this.m_contactFilter = G.b2_defaultFilter;
-      this.m_contactListener = H.b2_defaultListener;
+      this.m_contactFilter = H.b2_defaultFilter;
+      this.m_contactListener = C.b2_defaultListener;
       this.m_contactFactory = new f(this.m_allocator);
       this.m_broadPhase = new w();
     };
     Q.prototype.AddPair = function (c, a) {
-      c = c instanceof M ? c : null;
-      a = a instanceof M ? a : null;
+      c = c instanceof L ? c : null;
+      a = a instanceof L ? a : null;
       var e = c.GetBody(),
-        l = a.GetBody();
-      if (e != l) {
-        for (var b = l.GetContactList(); b;) {
+        k = a.GetBody();
+      if (e != k) {
+        for (var b = k.GetContactList(); b;) {
           if (b.other == e) {
             var f = b.contact.GetFixtureA(),
               r = b.contact.GetFixtureB();
@@ -3617,11 +3617,11 @@ var _globalExport;
           }
           b = b.next;
         }
-        0 != l.ShouldCollide(e) && 0 != this.m_contactFilter.ShouldCollide(c, a) && (b = this.m_contactFactory.Create(c, a), c = b.GetFixtureA(), a = b.GetFixtureB(), e = c.m_body, l = a.m_body, b.m_prev = null, b.m_next = this.m_world.m_contactList, null != this.m_world.m_contactList && (this.m_world.m_contactList.m_prev = b), this.m_world.m_contactList = b, b.m_nodeA.contact = b, b.m_nodeA.other = l, b.m_nodeA.prev = null, b.m_nodeA.next = e.m_contactList, null != e.m_contactList && (e.m_contactList.prev = b.m_nodeA), e.m_contactList = b.m_nodeA, b.m_nodeB.contact = b, b.m_nodeB.other = e, b.m_nodeB.prev = null, b.m_nodeB.next = l.m_contactList, null != l.m_contactList && (l.m_contactList.prev = b.m_nodeB), l.m_contactList = b.m_nodeB, ++this.m_world.m_contactCount);
+        0 != k.ShouldCollide(e) && 0 != this.m_contactFilter.ShouldCollide(c, a) && (b = this.m_contactFactory.Create(c, a), c = b.GetFixtureA(), a = b.GetFixtureB(), e = c.m_body, k = a.m_body, b.m_prev = null, b.m_next = this.m_world.m_contactList, null != this.m_world.m_contactList && (this.m_world.m_contactList.m_prev = b), this.m_world.m_contactList = b, b.m_nodeA.contact = b, b.m_nodeA.other = k, b.m_nodeA.prev = null, b.m_nodeA.next = e.m_contactList, null != e.m_contactList && (e.m_contactList.prev = b.m_nodeA), e.m_contactList = b.m_nodeA, b.m_nodeB.contact = b, b.m_nodeB.other = e, b.m_nodeB.prev = null, b.m_nodeB.next = k.m_contactList, null != k.m_contactList && (k.m_contactList.prev = b.m_nodeB), k.m_contactList = b.m_nodeB, ++this.m_world.m_contactCount);
       }
     };
     Q.prototype.FindNewContacts = function () {
-      this.m_broadPhase.UpdatePairs(k.generateCallback(this, this.AddPair));
+      this.m_broadPhase.UpdatePairs(l.generateCallback(this, this.AddPair));
     };
     Q.prototype.Destroy = function (c) {
       var a = c.GetFixtureA(),
@@ -3667,40 +3667,40 @@ var _globalExport;
         }
       }
     };
-    k.postDefs.push(function () {
-      k.Dynamics.b2ContactManager.s_evalCP = new h();
+    l.postDefs.push(function () {
+      l.Dynamics.b2ContactManager.s_evalCP = new m();
     });
-    C.b2DebugDraw = function () {};
-    C.prototype.b2DebugDraw = function () {};
-    C.prototype.SetFlags = function () {};
-    C.prototype.GetFlags = function () {};
-    C.prototype.AppendFlags = function () {};
-    C.prototype.ClearFlags = function () {};
-    C.prototype.SetSprite = function () {};
-    C.prototype.GetSprite = function () {};
-    C.prototype.SetDrawScale = function () {};
-    C.prototype.GetDrawScale = function () {};
-    C.prototype.SetLineThickness = function () {};
-    C.prototype.GetLineThickness = function () {};
-    C.prototype.SetAlpha = function () {};
-    C.prototype.GetAlpha = function () {};
-    C.prototype.SetFillAlpha = function () {};
-    C.prototype.GetFillAlpha = function () {};
-    C.prototype.SetXFormScale = function () {};
-    C.prototype.GetXFormScale = function () {};
-    C.prototype.DrawPolygon = function () {};
-    C.prototype.DrawSolidPolygon = function () {};
-    C.prototype.DrawCircle = function () {};
-    C.prototype.DrawSolidCircle = function () {};
-    C.prototype.DrawSegment = function () {};
-    C.prototype.DrawTransform = function () {};
-    k.postDefs.push(function () {
-      k.Dynamics.b2DebugDraw.e_shapeBit = 1;
-      k.Dynamics.b2DebugDraw.e_jointBit = 2;
-      k.Dynamics.b2DebugDraw.e_aabbBit = 4;
-      k.Dynamics.b2DebugDraw.e_pairBit = 8;
-      k.Dynamics.b2DebugDraw.e_centerOfMassBit = 16;
-      k.Dynamics.b2DebugDraw.e_controllerBit = 32;
+    B.b2DebugDraw = function () {};
+    B.prototype.b2DebugDraw = function () {};
+    B.prototype.SetFlags = function () {};
+    B.prototype.GetFlags = function () {};
+    B.prototype.AppendFlags = function () {};
+    B.prototype.ClearFlags = function () {};
+    B.prototype.SetSprite = function () {};
+    B.prototype.GetSprite = function () {};
+    B.prototype.SetDrawScale = function () {};
+    B.prototype.GetDrawScale = function () {};
+    B.prototype.SetLineThickness = function () {};
+    B.prototype.GetLineThickness = function () {};
+    B.prototype.SetAlpha = function () {};
+    B.prototype.GetAlpha = function () {};
+    B.prototype.SetFillAlpha = function () {};
+    B.prototype.GetFillAlpha = function () {};
+    B.prototype.SetXFormScale = function () {};
+    B.prototype.GetXFormScale = function () {};
+    B.prototype.DrawPolygon = function () {};
+    B.prototype.DrawSolidPolygon = function () {};
+    B.prototype.DrawCircle = function () {};
+    B.prototype.DrawSolidCircle = function () {};
+    B.prototype.DrawSegment = function () {};
+    B.prototype.DrawTransform = function () {};
+    l.postDefs.push(function () {
+      l.Dynamics.b2DebugDraw.e_shapeBit = 1;
+      l.Dynamics.b2DebugDraw.e_jointBit = 2;
+      l.Dynamics.b2DebugDraw.e_aabbBit = 4;
+      l.Dynamics.b2DebugDraw.e_pairBit = 8;
+      l.Dynamics.b2DebugDraw.e_centerOfMassBit = 16;
+      l.Dynamics.b2DebugDraw.e_controllerBit = 32;
     });
     V.b2DestructionListener = function () {};
     V.prototype.SayGoodbyeJoint = function () {};
@@ -3717,16 +3717,16 @@ var _globalExport;
       c.groupIndex = this.groupIndex;
       return c;
     };
-    M.b2Fixture = function () {
+    L.b2Fixture = function () {
       this.m_filter = new I();
     };
-    M.prototype.GetType = function () {
+    L.prototype.GetType = function () {
       return this.m_shape.GetType();
     };
-    M.prototype.GetShape = function () {
+    L.prototype.GetShape = function () {
       return this.m_shape;
     };
-    M.prototype.SetSensor = function (c) {
+    L.prototype.SetSensor = function (c) {
       if (this.m_isSensor != c && (this.m_isSensor = c, null != this.m_body)) for (c = this.m_body.GetContactList(); c;) {
         var a = c.contact,
           e = a.GetFixtureA(),
@@ -3735,10 +3735,10 @@ var _globalExport;
         c = c.next;
       }
     };
-    M.prototype.IsSensor = function () {
+    L.prototype.IsSensor = function () {
       return this.m_isSensor;
     };
-    M.prototype.SetFilterData = function (c) {
+    L.prototype.SetFilterData = function (c) {
       this.m_filter = c.Copy();
       if (!this.m_body) for (c = this.m_body.GetContactList(); c;) {
         var a = c.contact,
@@ -3748,63 +3748,63 @@ var _globalExport;
         c = c.next;
       }
     };
-    M.prototype.GetFilterData = function () {
+    L.prototype.GetFilterData = function () {
       return this.m_filter.Copy();
     };
-    M.prototype.GetBody = function () {
+    L.prototype.GetBody = function () {
       return this.m_body;
     };
-    M.prototype.GetNext = function () {
+    L.prototype.GetNext = function () {
       return this.m_next;
     };
-    M.prototype.GetUserData = function () {
+    L.prototype.GetUserData = function () {
       return this.m_userData;
     };
-    M.prototype.SetUserData = function (c) {
+    L.prototype.SetUserData = function (c) {
       this.m_userData = c;
     };
-    M.prototype.TestPoint = function (c) {
+    L.prototype.TestPoint = function (c) {
       return this.m_shape.TestPoint(this.m_body.GetTransform(), c);
     };
-    M.prototype.RayCast = function (c, a) {
+    L.prototype.RayCast = function (c, a) {
       return this.m_shape.RayCast(c, a, this.m_body.GetTransform());
     };
-    M.prototype.GetMassData = function (c) {
+    L.prototype.GetMassData = function (c) {
       void 0 === c && (c = null);
       null == c && (c = new x());
       this.m_shape.ComputeMass(c, this.m_density);
       return c;
     };
-    M.prototype.SetDensity = function (c) {
+    L.prototype.SetDensity = function (c) {
       void 0 === c && (c = 0);
       this.m_density = c;
     };
-    M.prototype.GetDensity = function () {
+    L.prototype.GetDensity = function () {
       return this.m_density;
     };
-    M.prototype.GetFriction = function () {
+    L.prototype.GetFriction = function () {
       return this.m_friction;
     };
-    M.prototype.SetFriction = function (c) {
+    L.prototype.SetFriction = function (c) {
       void 0 === c && (c = 0);
       this.m_friction = c;
     };
-    M.prototype.GetRestitution = function () {
+    L.prototype.GetRestitution = function () {
       return this.m_restitution;
     };
-    M.prototype.SetRestitution = function (c) {
+    L.prototype.SetRestitution = function (c) {
       void 0 === c && (c = 0);
       this.m_restitution = c;
     };
-    M.prototype.GetAABB = function () {
+    L.prototype.GetAABB = function () {
       return this.m_aabb;
     };
-    M.prototype.b2Fixture = function () {
-      this.m_aabb = new y();
+    L.prototype.b2Fixture = function () {
+      this.m_aabb = new u();
       this.m_shape = this.m_next = this.m_body = this.m_userData = null;
       this.m_restitution = this.m_friction = this.m_density = 0;
     };
-    M.prototype.Create = function (c, a, e) {
+    L.prototype.Create = function (c, a, e) {
       this.m_userData = e.userData;
       this.m_friction = e.friction;
       this.m_restitution = e.restitution;
@@ -3815,23 +3815,23 @@ var _globalExport;
       this.m_shape = e.shape.Copy();
       this.m_density = e.density;
     };
-    M.prototype.Destroy = function () {
+    L.prototype.Destroy = function () {
       this.m_shape = null;
     };
-    M.prototype.CreateProxy = function (c, a) {
+    L.prototype.CreateProxy = function (c, a) {
       this.m_shape.ComputeAABB(this.m_aabb, a);
       this.m_proxy = c.CreateProxy(this.m_aabb, this);
     };
-    M.prototype.DestroyProxy = function (c) {
+    L.prototype.DestroyProxy = function (c) {
       null != this.m_proxy && (c.DestroyProxy(this.m_proxy), this.m_proxy = null);
     };
-    M.prototype.Synchronize = function (c, e, b) {
+    L.prototype.Synchronize = function (c, e, b) {
       if (this.m_proxy) {
-        var l = new y(),
-          f = new y();
-        this.m_shape.ComputeAABB(l, e);
+        var k = new u(),
+          f = new u();
+        this.m_shape.ComputeAABB(k, e);
         this.m_shape.ComputeAABB(f, b);
-        this.m_aabb.Combine(l, f);
+        this.m_aabb.Combine(k, f);
         e = a.SubtractVV(b.position, e.position);
         c.MoveProxy(this.m_proxy, this.m_aabb, e);
       }
@@ -3873,28 +3873,28 @@ var _globalExport;
       this.m_jointCount = this.m_contactCount = this.m_bodyCount = 0;
     };
     R.prototype.Solve = function (c, e, b) {
-      var l;
-      for (l = 0; l < this.m_bodyCount; ++l) {
-        var f = this.m_bodies[l];
+      var k;
+      for (k = 0; k < this.m_bodyCount; ++k) {
+        var f = this.m_bodies[k];
         f.GetType() == d.b2_dynamicBody && (f.m_linearVelocity.x += c.dt * (e.x + f.m_invMass * f.m_force.x), f.m_linearVelocity.y += c.dt * (e.y + f.m_invMass * f.m_force.y), f.m_angularVelocity += c.dt * f.m_invI * f.m_torque, f.m_linearVelocity.Multiply(a.Clamp(1 - c.dt * f.m_linearDamping, 0, 1)), f.m_angularVelocity *= a.Clamp(1 - c.dt * f.m_angularDamping, 0, 1));
       }
       this.m_contactSolver.Initialize(c, this.m_contacts, this.m_contactCount, this.m_allocator);
       e = this.m_contactSolver;
       e.InitVelocityConstraints(c);
-      for (l = 0; l < this.m_jointCount; ++l) {
-        var r = this.m_joints[l];
+      for (k = 0; k < this.m_jointCount; ++k) {
+        var r = this.m_joints[k];
         r.InitVelocityConstraints(c);
       }
-      for (l = 0; l < c.velocityIterations; ++l) {
+      for (k = 0; k < c.velocityIterations; ++k) {
         for (f = 0; f < this.m_jointCount; ++f) r = this.m_joints[f], r.SolveVelocityConstraints(c);
         e.SolveVelocityConstraints();
       }
-      for (l = 0; l < this.m_jointCount; ++l) r = this.m_joints[l], r.FinalizeVelocityConstraints();
+      for (k = 0; k < this.m_jointCount; ++k) r = this.m_joints[k], r.FinalizeVelocityConstraints();
       e.FinalizeVelocityConstraints();
-      for (l = 0; l < this.m_bodyCount; ++l) if (f = this.m_bodies[l], f.GetType() != d.b2_staticBody) {
+      for (k = 0; k < this.m_bodyCount; ++k) if (f = this.m_bodies[k], f.GetType() != d.b2_staticBody) {
         var v = c.dt * f.m_linearVelocity.x,
-          u = c.dt * f.m_linearVelocity.y;
-        v * v + u * u > g.b2_maxTranslationSquared && (f.m_linearVelocity.Normalize(), f.m_linearVelocity.x = f.m_linearVelocity.x * g.b2_maxTranslation * c.inv_dt, f.m_linearVelocity.y = f.m_linearVelocity.y * g.b2_maxTranslation * c.inv_dt);
+          y = c.dt * f.m_linearVelocity.y;
+        v * v + y * y > g.b2_maxTranslationSquared && (f.m_linearVelocity.Normalize(), f.m_linearVelocity.x = f.m_linearVelocity.x * g.b2_maxTranslation * c.inv_dt, f.m_linearVelocity.y = f.m_linearVelocity.y * g.b2_maxTranslation * c.inv_dt);
         v = c.dt * f.m_angularVelocity;
         v * v > g.b2_maxRotationSquared && (f.m_angularVelocity = 0 > f.m_angularVelocity ? -g.b2_maxRotation * c.inv_dt : g.b2_maxRotation * c.inv_dt);
         f.m_sweep.c0.SetV(f.m_sweep.c);
@@ -3904,33 +3904,33 @@ var _globalExport;
         f.m_sweep.a += c.dt * f.m_angularVelocity;
         f.SynchronizeTransform();
       }
-      for (l = 0; l < c.positionIterations; ++l) {
+      for (k = 0; k < c.positionIterations; ++k) {
         v = e.SolvePositionConstraints(g.b2_contactBaumgarte);
-        u = !0;
-        for (f = 0; f < this.m_jointCount; ++f) r = this.m_joints[f], r = r.SolvePositionConstraints(g.b2_contactBaumgarte), u = u && r;
-        if (v && u) break;
+        y = !0;
+        for (f = 0; f < this.m_jointCount; ++f) r = this.m_joints[f], r = r.SolvePositionConstraints(g.b2_contactBaumgarte), y = y && r;
+        if (v && y) break;
       }
       this.Report(e.m_constraints);
       if (b) {
         b = Number.MAX_VALUE;
         e = g.b2_linearSleepTolerance * g.b2_linearSleepTolerance;
         v = g.b2_angularSleepTolerance * g.b2_angularSleepTolerance;
-        for (l = 0; l < this.m_bodyCount; ++l) f = this.m_bodies[l], f.GetType() != d.b2_staticBody && (0 == (f.m_flags & d.e_allowSleepFlag) && (b = f.m_sleepTime = 0), 0 == (f.m_flags & d.e_allowSleepFlag) || f.m_angularVelocity * f.m_angularVelocity > v || a.Dot(f.m_linearVelocity, f.m_linearVelocity) > e ? b = f.m_sleepTime = 0 : (f.m_sleepTime += c.dt, b = a.Min(b, f.m_sleepTime)));
-        if (b >= g.b2_timeToSleep) for (l = 0; l < this.m_bodyCount; ++l) f = this.m_bodies[l], f.SetAwake(!1);
+        for (k = 0; k < this.m_bodyCount; ++k) f = this.m_bodies[k], f.GetType() != d.b2_staticBody && (0 == (f.m_flags & d.e_allowSleepFlag) && (b = f.m_sleepTime = 0), 0 == (f.m_flags & d.e_allowSleepFlag) || f.m_angularVelocity * f.m_angularVelocity > v || a.Dot(f.m_linearVelocity, f.m_linearVelocity) > e ? b = f.m_sleepTime = 0 : (f.m_sleepTime += c.dt, b = a.Min(b, f.m_sleepTime)));
+        if (b >= g.b2_timeToSleep) for (k = 0; k < this.m_bodyCount; ++k) f = this.m_bodies[k], f.SetAwake(!1);
       }
     };
     R.prototype.SolveTOI = function (c) {
       var a, e;
       this.m_contactSolver.Initialize(c, this.m_contacts, this.m_contactCount, this.m_allocator);
-      var f = this.m_contactSolver;
+      var b = this.m_contactSolver;
       for (a = 0; a < this.m_jointCount; ++a) this.m_joints[a].InitVelocityConstraints(c);
-      for (a = 0; a < c.velocityIterations; ++a) for (f.SolveVelocityConstraints(), e = 0; e < this.m_jointCount; ++e) this.m_joints[e].SolveVelocityConstraints(c);
+      for (a = 0; a < c.velocityIterations; ++a) for (b.SolveVelocityConstraints(), e = 0; e < this.m_jointCount; ++e) this.m_joints[e].SolveVelocityConstraints(c);
       for (a = 0; a < this.m_bodyCount; ++a) if (e = this.m_bodies[a], e.GetType() != d.b2_staticBody) {
-        var b = c.dt * e.m_linearVelocity.x,
+        var f = c.dt * e.m_linearVelocity.x,
           r = c.dt * e.m_linearVelocity.y;
-        b * b + r * r > g.b2_maxTranslationSquared && (e.m_linearVelocity.Normalize(), e.m_linearVelocity.x = e.m_linearVelocity.x * g.b2_maxTranslation * c.inv_dt, e.m_linearVelocity.y = e.m_linearVelocity.y * g.b2_maxTranslation * c.inv_dt);
-        b = c.dt * e.m_angularVelocity;
-        b * b > g.b2_maxRotationSquared && (e.m_angularVelocity = 0 > e.m_angularVelocity ? -g.b2_maxRotation * c.inv_dt : g.b2_maxRotation * c.inv_dt);
+        f * f + r * r > g.b2_maxTranslationSquared && (e.m_linearVelocity.Normalize(), e.m_linearVelocity.x = e.m_linearVelocity.x * g.b2_maxTranslation * c.inv_dt, e.m_linearVelocity.y = e.m_linearVelocity.y * g.b2_maxTranslation * c.inv_dt);
+        f = c.dt * e.m_angularVelocity;
+        f * f > g.b2_maxRotationSquared && (e.m_angularVelocity = 0 > e.m_angularVelocity ? -g.b2_maxRotation * c.inv_dt : g.b2_maxRotation * c.inv_dt);
         e.m_sweep.c0.SetV(e.m_sweep.c);
         e.m_sweep.a0 = e.m_sweep.a;
         e.m_sweep.c.x += c.dt * e.m_linearVelocity.x;
@@ -3939,19 +3939,19 @@ var _globalExport;
         e.SynchronizeTransform();
       }
       for (a = 0; a < c.positionIterations; ++a) {
-        b = f.SolvePositionConstraints(.75);
+        f = b.SolvePositionConstraints(.75);
         r = !0;
         for (e = 0; e < this.m_jointCount; ++e) {
-          var v = this.m_joints[e].SolvePositionConstraints(g.b2_contactBaumgarte);
-          r = r && v;
+          var y = this.m_joints[e].SolvePositionConstraints(g.b2_contactBaumgarte);
+          r = r && y;
         }
-        if (b && r) break;
+        if (f && r) break;
       }
-      this.Report(f.m_constraints);
+      this.Report(b.m_constraints);
     };
     R.prototype.Report = function (c) {
       if (null != this.m_listener) for (var a = 0; a < this.m_contactCount; ++a) {
-        for (var e = this.m_contacts[a], f = c[a], b = 0; b < f.pointCount; ++b) R.s_impulse.normalImpulses[b] = f.points[b].normalImpulse, R.s_impulse.tangentImpulses[b] = f.points[b].tangentImpulse;
+        for (var e = this.m_contacts[a], b = c[a], f = 0; f < b.pointCount; ++f) R.s_impulse.normalImpulses[f] = b.points[f].normalImpulse, R.s_impulse.tangentImpulses[f] = b.points[f].tangentImpulse;
         this.m_listener.PostSolve(e, R.s_impulse);
       }
     };
@@ -3965,8 +3965,8 @@ var _globalExport;
     R.prototype.AddJoint = function (c) {
       this.m_joints[this.m_jointCount++] = c;
     };
-    k.postDefs.push(function () {
-      k.Dynamics.b2Island.s_impulse = new J();
+    l.postDefs.push(function () {
+      l.Dynamics.b2Island.s_impulse = new J();
     });
     e.b2TimeStep = function () {};
     e.prototype.Set = function (c) {
@@ -3979,7 +3979,7 @@ var _globalExport;
     r.b2World = function () {
       this.s_stack = new D();
       this.m_contactManager = new Q();
-      this.m_contactSolver = new v();
+      this.m_contactSolver = new y();
       this.m_island = new R();
     };
     r.prototype.b2World = function (c, a) {
@@ -4009,7 +4009,7 @@ var _globalExport;
     r.prototype.SetBroadPhase = function (c) {
       var a = this.m_contactManager.m_broadPhase;
       this.m_contactManager.m_broadPhase = c;
-      for (var e = this.m_bodyList; e; e = e.m_next) for (var f = e.m_fixtureList; f; f = f.m_next) f.m_proxy = c.CreateProxy(a.GetFatAABB(f.m_proxy), f);
+      for (var e = this.m_bodyList; e; e = e.m_next) for (var b = e.m_fixtureList; b; b = b.m_next) b.m_proxy = c.CreateProxy(a.GetFatAABB(b.m_proxy), b);
     };
     r.prototype.Validate = function () {
       this.m_contactManager.m_broadPhase.Validate();
@@ -4047,7 +4047,7 @@ var _globalExport;
       }
     };
     r.prototype.CreateJoint = function (c) {
-      var a = A.Create(c, null);
+      var a = z.Create(c, null);
       a.m_prev = null;
       if (a.m_next = this.m_jointList) this.m_jointList.m_prev = a;
       this.m_jointList = a;
@@ -4063,8 +4063,8 @@ var _globalExport;
       if (a.m_edgeB.next = a.m_bodyB.m_jointList) a.m_bodyB.m_jointList.prev = a.m_edgeB;
       a.m_bodyB.m_jointList = a.m_edgeB;
       var e = c.bodyA,
-        f = c.bodyB;
-      if (0 == c.collideConnected) for (c = f.GetContactList(); c;) c.other == e && c.contact.FlagForFiltering(), c = c.next;
+        b = c.bodyB;
+      if (0 == c.collideConnected) for (c = b.GetContactList(); c;) c.other == e && c.contact.FlagForFiltering(), c = c.next;
       return a;
     };
     r.prototype.DestroyJoint = function (c) {
@@ -4073,9 +4073,9 @@ var _globalExport;
       c.m_next && (c.m_next.m_prev = c.m_prev);
       c == this.m_jointList && (this.m_jointList = c.m_next);
       var e = c.m_bodyA,
-        f = c.m_bodyB;
+        b = c.m_bodyB;
       e.SetAwake(!0);
-      f.SetAwake(!0);
+      b.SetAwake(!0);
       c.m_edgeA.prev && (c.m_edgeA.prev.next = c.m_edgeA.next);
       c.m_edgeA.next && (c.m_edgeA.next.prev = c.m_edgeA.prev);
       c.m_edgeA == e.m_jointList && (e.m_jointList = c.m_edgeA.next);
@@ -4083,12 +4083,12 @@ var _globalExport;
       c.m_edgeA.next = null;
       c.m_edgeB.prev && (c.m_edgeB.prev.next = c.m_edgeB.next);
       c.m_edgeB.next && (c.m_edgeB.next.prev = c.m_edgeB.prev);
-      c.m_edgeB == f.m_jointList && (f.m_jointList = c.m_edgeB.next);
+      c.m_edgeB == b.m_jointList && (b.m_jointList = c.m_edgeB.next);
       c.m_edgeB.prev = null;
       c.m_edgeB.next = null;
-      A.Destroy(c, null);
+      z.Destroy(c, null);
       --this.m_jointCount;
-      if (0 == a) for (c = f.GetContactList(); c;) c.other == e && c.contact.FlagForFiltering(), c = c.next;
+      if (0 == a) for (c = b.GetContactList(); c;) c.other == e && c.contact.FlagForFiltering(), c = c.next;
     };
     r.prototype.AddController = function (c) {
       c.m_next = this.m_controllerList;
@@ -4151,17 +4151,17 @@ var _globalExport;
       void 0 === e && (e = 0);
       this.m_flags & r.e_newFixture && (this.m_contactManager.FindNewContacts(), this.m_flags &= ~r.e_newFixture);
       this.m_flags |= r.e_locked;
-      var f = r.s_timestep2;
-      f.dt = c;
-      f.velocityIterations = a;
-      f.positionIterations = e;
-      f.inv_dt = 0 < c ? 1 / c : 0;
-      f.dtRatio = this.m_inv_dt0 * c;
-      f.warmStarting = r.m_warmStarting;
+      var b = r.s_timestep2;
+      b.dt = c;
+      b.velocityIterations = a;
+      b.positionIterations = e;
+      b.inv_dt = 0 < c ? 1 / c : 0;
+      b.dtRatio = this.m_inv_dt0 * c;
+      b.warmStarting = r.m_warmStarting;
       this.m_contactManager.Collide();
-      0 < f.dt && this.Solve(f);
-      r.m_continuousPhysics && 0 < f.dt && this.SolveTOI(f);
-      0 < f.dt && (this.m_inv_dt0 = f.inv_dt);
+      0 < b.dt && this.Solve(b);
+      r.m_continuousPhysics && 0 < b.dt && this.SolveTOI(b);
+      0 < b.dt && (this.m_inv_dt0 = b.inv_dt);
       this.m_flags &= ~r.e_locked;
     };
     r.prototype.ClearForces = function () {
@@ -4173,96 +4173,96 @@ var _globalExport;
         var c = this.m_debugDraw.GetFlags(),
           a,
           e;
-        new m();
-        new m();
-        new m();
-        new y();
-        new y();
-        new m();
-        new m();
-        new m();
-        new m();
-        var f = new p(0, 0, 0);
-        if (c & C.e_shapeBit) for (a = this.m_bodyList; a; a = a.m_next) {
-          var b = a.m_xf;
+        new p();
+        new p();
+        new p();
+        new u();
+        new u();
+        new p();
+        new p();
+        new p();
+        new p();
+        var b = new h(0, 0, 0);
+        if (c & B.e_shapeBit) for (a = this.m_bodyList; a; a = a.m_next) {
+          var f = a.m_xf;
           for (e = a.GetFixtureList(); e; e = e.m_next) {
-            var v = e.GetShape();
-            0 == a.IsActive() ? f.Set(.5, .5, .3) : a.GetType() == d.b2_staticBody ? f.Set(.5, .9, .5) : a.GetType() == d.b2_kinematicBody ? f.Set(.5, .5, .9) : 0 == a.IsAwake() ? f.Set(.6, .6, .6) : f.Set(.9, .7, .7);
-            this.DrawShape(v, b, f);
+            var y = e.GetShape();
+            0 == a.IsActive() ? b.Set(.5, .5, .3) : a.GetType() == d.b2_staticBody ? b.Set(.5, .9, .5) : a.GetType() == d.b2_kinematicBody ? b.Set(.5, .5, .9) : 0 == a.IsAwake() ? b.Set(.6, .6, .6) : b.Set(.9, .7, .7);
+            this.DrawShape(y, f, b);
           }
         }
-        if (c & C.e_jointBit) for (a = this.m_jointList; a; a = a.m_next) this.DrawJoint(a);
-        if (c & C.e_controllerBit) for (a = this.m_controllerList; a; a = a.m_next) a.Draw(this.m_debugDraw);
-        if (c & C.e_pairBit) for (f.Set(.3, .9, .9), a = this.m_contactManager.m_contactList; a; a = a.GetNext()) v = a.GetFixtureA(), e = a.GetFixtureB(), v = v.GetAABB().GetCenter(), e = e.GetAABB().GetCenter(), this.m_debugDraw.DrawSegment(v, e, f);
-        if (c & C.e_aabbBit) for (v = this.m_contactManager.m_broadPhase, b = [new m(), new m(), new m(), new m()], a = this.m_bodyList; a; a = a.GetNext()) if (0 != a.IsActive()) for (e = a.GetFixtureList(); e; e = e.GetNext()) {
-          var A = v.GetFatAABB(e.m_proxy);
-          b[0].Set(A.lowerBound.x, A.lowerBound.y);
-          b[1].Set(A.upperBound.x, A.lowerBound.y);
-          b[2].Set(A.upperBound.x, A.upperBound.y);
-          b[3].Set(A.lowerBound.x, A.upperBound.y);
-          this.m_debugDraw.DrawPolygon(b, 4, f);
+        if (c & B.e_jointBit) for (a = this.m_jointList; a; a = a.m_next) this.DrawJoint(a);
+        if (c & B.e_controllerBit) for (a = this.m_controllerList; a; a = a.m_next) a.Draw(this.m_debugDraw);
+        if (c & B.e_pairBit) for (b.Set(.3, .9, .9), a = this.m_contactManager.m_contactList; a; a = a.GetNext()) y = a.GetFixtureA(), e = a.GetFixtureB(), y = y.GetAABB().GetCenter(), e = e.GetAABB().GetCenter(), this.m_debugDraw.DrawSegment(y, e, b);
+        if (c & B.e_aabbBit) for (y = this.m_contactManager.m_broadPhase, f = [new p(), new p(), new p(), new p()], a = this.m_bodyList; a; a = a.GetNext()) if (0 != a.IsActive()) for (e = a.GetFixtureList(); e; e = e.GetNext()) {
+          var z = y.GetFatAABB(e.m_proxy);
+          f[0].Set(z.lowerBound.x, z.lowerBound.y);
+          f[1].Set(z.upperBound.x, z.lowerBound.y);
+          f[2].Set(z.upperBound.x, z.upperBound.y);
+          f[3].Set(z.lowerBound.x, z.upperBound.y);
+          this.m_debugDraw.DrawPolygon(f, 4, b);
         }
-        if (c & C.e_centerOfMassBit) for (a = this.m_bodyList; a; a = a.m_next) b = r.s_xf, b.R = a.m_xf.R, b.position = a.GetWorldCenter(), this.m_debugDraw.DrawTransform(b);
+        if (c & B.e_centerOfMassBit) for (a = this.m_bodyList; a; a = a.m_next) f = r.s_xf, f.R = a.m_xf.R, f.position = a.GetWorldCenter(), this.m_debugDraw.DrawTransform(f);
       }
     };
-    r.prototype.QueryAABB = function (c, a) {
-      var e = this.m_contactManager.m_broadPhase;
-      e.Query(function (a) {
-        return c(e.GetUserData(a));
-      }, a);
+    r.prototype.QueryAABB = function (a, e) {
+      var c = this.m_contactManager.m_broadPhase;
+      c.Query(function (e) {
+        return a(c.GetUserData(e));
+      }, e);
     };
-    r.prototype.QueryShape = function (c, a, e) {
-      void 0 === e && (e = null);
-      null == e && (e = new n(), e.SetIdentity());
-      var f = this.m_contactManager.m_broadPhase,
-        b = new y();
-      a.ComputeAABB(b, e);
-      f.Query(function (b) {
-        b = f.GetUserData(b) instanceof M ? f.GetUserData(b) : null;
-        return T.TestOverlap(a, e, b.GetShape(), b.GetBody().GetTransform()) ? c(b) : !0;
-      }, b);
-    };
-    r.prototype.QueryPoint = function (c, a) {
-      var e = this.m_contactManager.m_broadPhase,
-        f = new y();
-      f.lowerBound.Set(a.x - g.b2_linearSlop, a.y - g.b2_linearSlop);
-      f.upperBound.Set(a.x + g.b2_linearSlop, a.y + g.b2_linearSlop);
-      e.Query(function (f) {
-        f = e.GetUserData(f) instanceof M ? e.GetUserData(f) : null;
-        return f.TestPoint(a) ? c(f) : !0;
+    r.prototype.QueryShape = function (a, e, b) {
+      void 0 === b && (b = null);
+      null == b && (b = new n(), b.SetIdentity());
+      var c = this.m_contactManager.m_broadPhase,
+        f = new u();
+      e.ComputeAABB(f, b);
+      c.Query(function (f) {
+        f = c.GetUserData(f) instanceof L ? c.GetUserData(f) : null;
+        return T.TestOverlap(e, b, f.GetShape(), f.GetBody().GetTransform()) ? a(f) : !0;
       }, f);
     };
-    r.prototype.RayCast = function (c, a, e) {
-      var f = this.m_contactManager.m_broadPhase,
-        b = new L(),
-        l = new O(a, e);
-      f.RayCast(function (l, r) {
-        r = f.GetUserData(r);
-        r = r instanceof M ? r : null;
-        if (r.RayCast(b, l)) {
-          l = b.fraction;
-          var v = new m((1 - l) * a.x + l * e.x, (1 - l) * a.y + l * e.y);
-          return c(r, v, b.normal, l);
+    r.prototype.QueryPoint = function (a, e) {
+      var c = this.m_contactManager.m_broadPhase,
+        b = new u();
+      b.lowerBound.Set(e.x - g.b2_linearSlop, e.y - g.b2_linearSlop);
+      b.upperBound.Set(e.x + g.b2_linearSlop, e.y + g.b2_linearSlop);
+      c.Query(function (b) {
+        b = c.GetUserData(b) instanceof L ? c.GetUserData(b) : null;
+        return b.TestPoint(e) ? a(b) : !0;
+      }, b);
+    };
+    r.prototype.RayCast = function (a, e, b) {
+      var c = this.m_contactManager.m_broadPhase,
+        f = new K(),
+        k = new O(e, b);
+      c.RayCast(function (k, r) {
+        r = c.GetUserData(r);
+        r = r instanceof L ? r : null;
+        if (r.RayCast(f, k)) {
+          k = f.fraction;
+          var y = new p((1 - k) * e.x + k * b.x, (1 - k) * e.y + k * b.y);
+          return a(r, y, f.normal, k);
         }
-        return l.maxFraction;
-      }, l);
+        return k.maxFraction;
+      }, k);
     };
-    r.prototype.RayCastOne = function (c, a) {
-      var e;
-      this.RayCast(function (c, a, f, b) {
-        void 0 === b && (b = 0);
-        e = c;
-        return b;
-      }, c, a);
-      return e;
+    r.prototype.RayCastOne = function (a, e) {
+      var c;
+      this.RayCast(function (a, e, b, f) {
+        void 0 === f && (f = 0);
+        c = a;
+        return f;
+      }, a, e);
+      return c;
     };
-    r.prototype.RayCastAll = function (c, a) {
-      var e = new D();
-      this.RayCast(function (c) {
-        e[e.length] = c;
+    r.prototype.RayCastAll = function (a, e) {
+      var c = new D();
+      this.RayCast(function (a) {
+        c[c.length] = a;
         return 1;
-      }, c, a);
-      return e;
+      }, a, e);
+      return c;
     };
     r.prototype.GetBodyList = function () {
       return this.m_bodyList;
@@ -4276,90 +4276,90 @@ var _globalExport;
     r.prototype.IsLocked = function () {
       return 0 < (this.m_flags & r.e_locked);
     };
-    r.prototype.Solve = function (c) {
-      for (var a, e = this.m_controllerList; e; e = e.m_next) e.Step(c);
+    r.prototype.Solve = function (a) {
+      for (var c, e = this.m_controllerList; e; e = e.m_next) e.Step(a);
       e = this.m_island;
       e.Initialize(this.m_bodyCount, this.m_contactCount, this.m_jointCount, null, this.m_contactManager.m_contactListener, this.m_contactSolver);
-      for (a = this.m_bodyList; a; a = a.m_next) a.m_flags &= ~d.e_islandFlag;
-      for (var f = this.m_contactList; f; f = f.m_next) f.m_flags &= ~F.e_islandFlag;
-      for (f = this.m_jointList; f; f = f.m_next) f.m_islandFlag = !1;
+      for (c = this.m_bodyList; c; c = c.m_next) c.m_flags &= ~d.e_islandFlag;
+      for (var b = this.m_contactList; b; b = b.m_next) b.m_flags &= ~F.e_islandFlag;
+      for (b = this.m_jointList; b; b = b.m_next) b.m_islandFlag = !1;
       parseInt(this.m_bodyCount);
-      f = this.s_stack;
-      for (var b = this.m_bodyList; b; b = b.m_next) if (!(b.m_flags & d.e_islandFlag) && 0 != b.IsAwake() && 0 != b.IsActive() && b.GetType() != d.b2_staticBody) {
+      b = this.s_stack;
+      for (var f = this.m_bodyList; f; f = f.m_next) if (!(f.m_flags & d.e_islandFlag) && 0 != f.IsAwake() && 0 != f.IsActive() && f.GetType() != d.b2_staticBody) {
         e.Clear();
         var r = 0;
-        f[r++] = b;
-        for (b.m_flags |= d.e_islandFlag; 0 < r;) if (a = f[--r], e.AddBody(a), 0 == a.IsAwake() && a.SetAwake(!0), a.GetType() != d.b2_staticBody) {
-          for (var v, A = a.m_contactList; A; A = A.next) A.contact.m_flags & F.e_islandFlag || 1 == A.contact.IsSensor() || 0 == A.contact.IsEnabled() || 0 == A.contact.IsTouching() || (e.AddContact(A.contact), A.contact.m_flags |= F.e_islandFlag, v = A.other, v.m_flags & d.e_islandFlag || (f[r++] = v, v.m_flags |= d.e_islandFlag));
-          for (a = a.m_jointList; a; a = a.next) 1 != a.joint.m_islandFlag && (v = a.other, 0 != v.IsActive() && (e.AddJoint(a.joint), a.joint.m_islandFlag = !0, v.m_flags & d.e_islandFlag || (f[r++] = v, v.m_flags |= d.e_islandFlag)));
+        b[r++] = f;
+        for (f.m_flags |= d.e_islandFlag; 0 < r;) if (c = b[--r], e.AddBody(c), 0 == c.IsAwake() && c.SetAwake(!0), c.GetType() != d.b2_staticBody) {
+          for (var y, z = c.m_contactList; z; z = z.next) z.contact.m_flags & F.e_islandFlag || 1 == z.contact.IsSensor() || 0 == z.contact.IsEnabled() || 0 == z.contact.IsTouching() || (e.AddContact(z.contact), z.contact.m_flags |= F.e_islandFlag, y = z.other, y.m_flags & d.e_islandFlag || (b[r++] = y, y.m_flags |= d.e_islandFlag));
+          for (c = c.m_jointList; c; c = c.next) 1 != c.joint.m_islandFlag && (y = c.other, 0 != y.IsActive() && (e.AddJoint(c.joint), c.joint.m_islandFlag = !0, y.m_flags & d.e_islandFlag || (b[r++] = y, y.m_flags |= d.e_islandFlag)));
         }
-        e.Solve(c, this.m_gravity, this.m_allowSleep);
-        for (r = 0; r < e.m_bodyCount; ++r) a = e.m_bodies[r], a.GetType() == d.b2_staticBody && (a.m_flags &= ~d.e_islandFlag);
+        e.Solve(a, this.m_gravity, this.m_allowSleep);
+        for (r = 0; r < e.m_bodyCount; ++r) c = e.m_bodies[r], c.GetType() == d.b2_staticBody && (c.m_flags &= ~d.e_islandFlag);
       }
-      for (r = 0; r < f.length && f[r]; ++r) f[r] = null;
-      for (a = this.m_bodyList; a; a = a.m_next) 0 != a.IsAwake() && 0 != a.IsActive() && a.GetType() != d.b2_staticBody && a.SynchronizeFixtures();
+      for (r = 0; r < b.length && b[r]; ++r) b[r] = null;
+      for (c = this.m_bodyList; c; c = c.m_next) 0 != c.IsAwake() && 0 != c.IsActive() && c.GetType() != d.b2_staticBody && c.SynchronizeFixtures();
       this.m_contactManager.FindNewContacts();
     };
     r.prototype.SolveTOI = function (c) {
       var a,
         e,
-        f = this.m_island;
-      f.Initialize(this.m_bodyCount, g.b2_maxTOIContactsPerIsland, g.b2_maxTOIJointsPerIsland, null, this.m_contactManager.m_contactListener, this.m_contactSolver);
-      var b = r.s_queue;
+        b = this.m_island;
+      b.Initialize(this.m_bodyCount, g.b2_maxTOIContactsPerIsland, g.b2_maxTOIJointsPerIsland, null, this.m_contactManager.m_contactListener, this.m_contactSolver);
+      var f = r.s_queue;
       for (a = this.m_bodyList; a; a = a.m_next) a.m_flags &= ~d.e_islandFlag, a.m_sweep.t0 = 0;
       for (e = this.m_contactList; e; e = e.m_next) e.m_flags &= ~(F.e_toiFlag | F.e_islandFlag);
       for (e = this.m_jointList; e; e = e.m_next) e.m_islandFlag = !1;
       for (;;) {
-        var v = null,
-          A = 1;
+        var y = null,
+          z = 1;
         for (e = this.m_contactList; e; e = e.m_next) if (1 != e.IsSensor() && 0 != e.IsEnabled() && 0 != e.IsContinuous()) {
           if (e.m_flags & F.e_toiFlag) a = e.m_toi;else {
             a = e.m_fixtureA;
-            var m = e.m_fixtureB;
+            var h = e.m_fixtureB;
             a = a.m_body;
-            m = m.m_body;
-            if (!(a.GetType() == d.b2_dynamicBody && 0 != a.IsAwake() || m.GetType() == d.b2_dynamicBody && 0 != m.IsAwake())) continue;
-            var K = a.m_sweep.t0;
-            a.m_sweep.t0 < m.m_sweep.t0 ? (K = m.m_sweep.t0, a.m_sweep.Advance(K)) : m.m_sweep.t0 < a.m_sweep.t0 && (K = a.m_sweep.t0, m.m_sweep.Advance(K));
-            a = e.ComputeTOI(a.m_sweep, m.m_sweep);
+            h = h.m_body;
+            if (!(a.GetType() == d.b2_dynamicBody && 0 != a.IsAwake() || h.GetType() == d.b2_dynamicBody && 0 != h.IsAwake())) continue;
+            var N = a.m_sweep.t0;
+            a.m_sweep.t0 < h.m_sweep.t0 ? (N = h.m_sweep.t0, a.m_sweep.Advance(N)) : h.m_sweep.t0 < a.m_sweep.t0 && (N = a.m_sweep.t0, h.m_sweep.Advance(N));
+            a = e.ComputeTOI(a.m_sweep, h.m_sweep);
             g.b2Assert(0 <= a && 1 >= a);
-            0 < a && 1 > a && (a = (1 - a) * K + a, 1 < a && (a = 1));
+            0 < a && 1 > a && (a = (1 - a) * N + a, 1 < a && (a = 1));
             e.m_toi = a;
             e.m_flags |= F.e_toiFlag;
           }
-          Number.MIN_VALUE < a && a < A && (v = e, A = a);
+          Number.MIN_VALUE < a && a < z && (y = e, z = a);
         }
-        if (null == v || 1 - 100 * Number.MIN_VALUE < A) break;
-        a = v.m_fixtureA;
-        m = v.m_fixtureB;
+        if (null == y || 1 - 100 * Number.MIN_VALUE < z) break;
+        a = y.m_fixtureA;
+        h = y.m_fixtureB;
         a = a.m_body;
-        m = m.m_body;
+        h = h.m_body;
         r.s_backupA.Set(a.m_sweep);
-        r.s_backupB.Set(m.m_sweep);
-        a.Advance(A);
-        m.Advance(A);
-        v.Update(this.m_contactManager.m_contactListener);
-        v.m_flags &= ~F.e_toiFlag;
-        if (1 == v.IsSensor() || 0 == v.IsEnabled()) a.m_sweep.Set(r.s_backupA), m.m_sweep.Set(r.s_backupB), a.SynchronizeTransform(), m.SynchronizeTransform();else if (0 != v.IsTouching()) {
-          a.GetType() != d.b2_dynamicBody && (a = m);
-          f.Clear();
-          v = e = 0;
-          b[e + v++] = a;
-          for (a.m_flags |= d.e_islandFlag; 0 < v;) if (a = b[e++], --v, f.AddBody(a), 0 == a.IsAwake() && a.SetAwake(!0), a.GetType() == d.b2_dynamicBody) {
-            for (m = a.m_contactList; m && f.m_contactCount != f.m_contactCapacity; m = m.next) m.contact.m_flags & F.e_islandFlag || 1 == m.contact.IsSensor() || 0 == m.contact.IsEnabled() || 0 == m.contact.IsTouching() || (f.AddContact(m.contact), m.contact.m_flags |= F.e_islandFlag, K = m.other, K.m_flags & d.e_islandFlag || (K.GetType() != d.b2_staticBody && (K.Advance(A), K.SetAwake(!0)), b[e + v] = K, ++v, K.m_flags |= d.e_islandFlag));
-            for (a = a.m_jointList; a; a = a.next) f.m_jointCount != f.m_jointCapacity && 1 != a.joint.m_islandFlag && (K = a.other, 0 != K.IsActive() && (f.AddJoint(a.joint), a.joint.m_islandFlag = !0, K.m_flags & d.e_islandFlag || (K.GetType() != d.b2_staticBody && (K.Advance(A), K.SetAwake(!0)), b[e + v] = K, ++v, K.m_flags |= d.e_islandFlag)));
+        r.s_backupB.Set(h.m_sweep);
+        a.Advance(z);
+        h.Advance(z);
+        y.Update(this.m_contactManager.m_contactListener);
+        y.m_flags &= ~F.e_toiFlag;
+        if (1 == y.IsSensor() || 0 == y.IsEnabled()) a.m_sweep.Set(r.s_backupA), h.m_sweep.Set(r.s_backupB), a.SynchronizeTransform(), h.SynchronizeTransform();else if (0 != y.IsTouching()) {
+          a.GetType() != d.b2_dynamicBody && (a = h);
+          b.Clear();
+          y = e = 0;
+          f[e + y++] = a;
+          for (a.m_flags |= d.e_islandFlag; 0 < y;) if (a = f[e++], --y, b.AddBody(a), 0 == a.IsAwake() && a.SetAwake(!0), a.GetType() == d.b2_dynamicBody) {
+            for (h = a.m_contactList; h && b.m_contactCount != b.m_contactCapacity; h = h.next) h.contact.m_flags & F.e_islandFlag || 1 == h.contact.IsSensor() || 0 == h.contact.IsEnabled() || 0 == h.contact.IsTouching() || (b.AddContact(h.contact), h.contact.m_flags |= F.e_islandFlag, N = h.other, N.m_flags & d.e_islandFlag || (N.GetType() != d.b2_staticBody && (N.Advance(z), N.SetAwake(!0)), f[e + y] = N, ++y, N.m_flags |= d.e_islandFlag));
+            for (a = a.m_jointList; a; a = a.next) b.m_jointCount != b.m_jointCapacity && 1 != a.joint.m_islandFlag && (N = a.other, 0 != N.IsActive() && (b.AddJoint(a.joint), a.joint.m_islandFlag = !0, N.m_flags & d.e_islandFlag || (N.GetType() != d.b2_staticBody && (N.Advance(z), N.SetAwake(!0)), f[e + y] = N, ++y, N.m_flags |= d.e_islandFlag)));
           }
           e = r.s_timestep;
           e.warmStarting = !1;
-          e.dt = (1 - A) * c.dt;
+          e.dt = (1 - z) * c.dt;
           e.inv_dt = 1 / e.dt;
           e.dtRatio = 0;
           e.velocityIterations = c.velocityIterations;
           e.positionIterations = c.positionIterations;
-          f.SolveTOI(e);
-          for (A = 0; A < f.m_bodyCount; ++A) if (a = f.m_bodies[A], a.m_flags &= ~d.e_islandFlag, 0 != a.IsAwake() && a.GetType() == d.b2_dynamicBody) for (a.SynchronizeFixtures(), m = a.m_contactList; m; m = m.next) m.contact.m_flags &= ~F.e_toiFlag;
-          for (A = 0; A < f.m_contactCount; ++A) e = f.m_contacts[A], e.m_flags &= ~(F.e_toiFlag | F.e_islandFlag);
-          for (A = 0; A < f.m_jointCount; ++A) e = f.m_joints[A], e.m_islandFlag = !1;
+          b.SolveTOI(e);
+          for (z = 0; z < b.m_bodyCount; ++z) if (a = b.m_bodies[z], a.m_flags &= ~d.e_islandFlag, 0 != a.IsAwake() && a.GetType() == d.b2_dynamicBody) for (a.SynchronizeFixtures(), h = a.m_contactList; h; h = h.next) h.contact.m_flags &= ~F.e_toiFlag;
+          for (z = 0; z < b.m_contactCount; ++z) e = b.m_contacts[z], e.m_flags &= ~(F.e_toiFlag | F.e_islandFlag);
+          for (z = 0; z < b.m_jointCount; ++z) e = b.m_joints[z], e.m_islandFlag = !1;
           this.m_contactManager.FindNewContacts();
         }
       }
@@ -4367,109 +4367,109 @@ var _globalExport;
     r.prototype.DrawJoint = function (a) {
       var c = a.GetBodyA(),
         e = a.GetBodyB(),
-        f = c.m_xf.position,
-        b = e.m_xf.position,
-        v = a.GetAnchorA(),
+        b = c.m_xf.position,
+        f = e.m_xf.position,
+        y = a.GetAnchorA(),
         d = a.GetAnchorB(),
-        g = r.s_jointColor;
+        h = r.s_jointColor;
       switch (a.m_type) {
-        case A.e_distanceJoint:
-          this.m_debugDraw.DrawSegment(v, d, g);
+        case z.e_distanceJoint:
+          this.m_debugDraw.DrawSegment(y, d, h);
           break;
-        case A.e_pulleyJoint:
-          c = a instanceof K ? a : null;
+        case z.e_pulleyJoint:
+          c = a instanceof N ? a : null;
           a = c.GetGroundAnchorA();
           c = c.GetGroundAnchorB();
-          this.m_debugDraw.DrawSegment(a, v, g);
-          this.m_debugDraw.DrawSegment(c, d, g);
-          this.m_debugDraw.DrawSegment(a, c, g);
+          this.m_debugDraw.DrawSegment(a, y, h);
+          this.m_debugDraw.DrawSegment(c, d, h);
+          this.m_debugDraw.DrawSegment(a, c, h);
           break;
-        case A.e_mouseJoint:
-          this.m_debugDraw.DrawSegment(v, d, g);
+        case z.e_mouseJoint:
+          this.m_debugDraw.DrawSegment(y, d, h);
           break;
         default:
-          c != this.m_groundBody && this.m_debugDraw.DrawSegment(f, v, g), this.m_debugDraw.DrawSegment(v, d, g), e != this.m_groundBody && this.m_debugDraw.DrawSegment(b, d, g);
+          c != this.m_groundBody && this.m_debugDraw.DrawSegment(b, y, h), this.m_debugDraw.DrawSegment(y, d, h), e != this.m_groundBody && this.m_debugDraw.DrawSegment(f, d, h);
       }
     };
-    r.prototype.DrawShape = function (c, e, f) {
+    r.prototype.DrawShape = function (c, e, b) {
       switch (c.m_type) {
         case T.e_circleShape:
-          c = c instanceof z ? c : null;
-          var b = a.MulX(e, c.m_p);
-          this.m_debugDraw.DrawSolidCircle(b, c.m_radius, e.R.col1, f);
+          c = c instanceof G ? c : null;
+          var f = a.MulX(e, c.m_p);
+          this.m_debugDraw.DrawSolidCircle(f, c.m_radius, e.R.col1, b);
           break;
         case T.e_polygonShape:
-          b = c instanceof S ? c : null;
-          c = parseInt(b.GetVertexCount());
-          var r = b.GetVertices(),
-            v = new D(c);
-          for (b = 0; b < c; ++b) v[b] = a.MulX(e, r[b]);
-          this.m_debugDraw.DrawSolidPolygon(v, c, f);
+          f = c instanceof S ? c : null;
+          c = parseInt(f.GetVertexCount());
+          var r = f.GetVertices(),
+            k = new D(c);
+          for (f = 0; f < c; ++f) k[f] = a.MulX(e, r[f]);
+          this.m_debugDraw.DrawSolidPolygon(k, c, b);
           break;
         case T.e_edgeShape:
-          c = c instanceof B ? c : null, this.m_debugDraw.DrawSegment(a.MulX(e, c.GetVertex1()), a.MulX(e, c.GetVertex2()), f);
+          c = c instanceof A ? c : null, this.m_debugDraw.DrawSegment(a.MulX(e, c.GetVertex1()), a.MulX(e, c.GetVertex2()), b);
       }
     };
-    k.postDefs.push(function () {
-      k.Dynamics.b2World.s_timestep2 = new e();
-      k.Dynamics.b2World.s_xf = new n();
-      k.Dynamics.b2World.s_backupA = new b();
-      k.Dynamics.b2World.s_backupB = new b();
-      k.Dynamics.b2World.s_timestep = new e();
-      k.Dynamics.b2World.s_queue = new D();
-      k.Dynamics.b2World.s_jointColor = new p(.5, .8, .8);
-      k.Dynamics.b2World.e_newFixture = 1;
-      k.Dynamics.b2World.e_locked = 2;
+    l.postDefs.push(function () {
+      l.Dynamics.b2World.s_timestep2 = new e();
+      l.Dynamics.b2World.s_xf = new n();
+      l.Dynamics.b2World.s_backupA = new b();
+      l.Dynamics.b2World.s_backupB = new b();
+      l.Dynamics.b2World.s_timestep = new e();
+      l.Dynamics.b2World.s_queue = new D();
+      l.Dynamics.b2World.s_jointColor = new h(.5, .8, .8);
+      l.Dynamics.b2World.e_newFixture = 1;
+      l.Dynamics.b2World.e_locked = 2;
     });
   })();
   (function () {
-    var a = k.Collision.Shapes.b2CircleShape,
-      b = k.Collision.Shapes.b2EdgeShape,
-      n = k.Collision.Shapes.b2PolygonShape,
-      m = k.Collision.Shapes.b2Shape,
-      p = k.Dynamics.Contacts.b2CircleContact,
-      g = k.Dynamics.Contacts.b2Contact,
-      y = k.Dynamics.Contacts.b2ContactConstraint,
-      h = k.Dynamics.Contacts.b2ContactConstraintPoint,
-      w = k.Dynamics.Contacts.b2ContactEdge,
-      O = k.Dynamics.Contacts.b2ContactFactory,
-      L = k.Dynamics.Contacts.b2ContactRegister,
-      z = k.Dynamics.Contacts.b2ContactResult,
-      B = k.Dynamics.Contacts.b2ContactSolver,
-      x = k.Dynamics.Contacts.b2EdgeAndCircleContact,
-      S = k.Dynamics.Contacts.b2NullContact,
-      T = k.Dynamics.Contacts.b2PolyAndCircleContact,
-      d = k.Dynamics.Contacts.b2PolyAndEdgeContact,
-      P = k.Dynamics.Contacts.b2PolygonContact,
-      G = k.Dynamics.Contacts.b2PositionSolverManifold,
-      J = k.Dynamics.b2Body,
-      H = k.Dynamics.b2TimeStep,
-      Q = k.Common.b2Settings,
-      C = k.Common.Math.b2Mat22,
-      V = k.Common.Math.b2Math,
-      I = k.Common.Math.b2Vec2,
-      M = k.Collision.b2Collision,
-      W = k.Collision.b2ContactID,
-      R = k.Collision.b2Manifold,
-      e = k.Collision.b2TimeOfImpact,
-      r = k.Collision.b2TOIInput,
-      F = k.Collision.b2WorldManifold;
-    k.inherit(p, k.Dynamics.Contacts.b2Contact);
-    p.prototype.__super = k.Dynamics.Contacts.b2Contact.prototype;
-    p.b2CircleContact = function () {
-      k.Dynamics.Contacts.b2Contact.b2Contact.apply(this, arguments);
+    var a = l.Collision.Shapes.b2CircleShape,
+      b = l.Collision.Shapes.b2EdgeShape,
+      n = l.Collision.Shapes.b2PolygonShape,
+      p = l.Collision.Shapes.b2Shape,
+      h = l.Dynamics.Contacts.b2CircleContact,
+      g = l.Dynamics.Contacts.b2Contact,
+      u = l.Dynamics.Contacts.b2ContactConstraint,
+      m = l.Dynamics.Contacts.b2ContactConstraintPoint,
+      w = l.Dynamics.Contacts.b2ContactEdge,
+      O = l.Dynamics.Contacts.b2ContactFactory,
+      K = l.Dynamics.Contacts.b2ContactRegister,
+      G = l.Dynamics.Contacts.b2ContactResult,
+      A = l.Dynamics.Contacts.b2ContactSolver,
+      x = l.Dynamics.Contacts.b2EdgeAndCircleContact,
+      S = l.Dynamics.Contacts.b2NullContact,
+      T = l.Dynamics.Contacts.b2PolyAndCircleContact,
+      d = l.Dynamics.Contacts.b2PolyAndEdgeContact,
+      P = l.Dynamics.Contacts.b2PolygonContact,
+      H = l.Dynamics.Contacts.b2PositionSolverManifold,
+      J = l.Dynamics.b2Body,
+      C = l.Dynamics.b2TimeStep,
+      Q = l.Common.b2Settings,
+      B = l.Common.Math.b2Mat22,
+      V = l.Common.Math.b2Math,
+      I = l.Common.Math.b2Vec2,
+      L = l.Collision.b2Collision,
+      W = l.Collision.b2ContactID,
+      R = l.Collision.b2Manifold,
+      e = l.Collision.b2TimeOfImpact,
+      r = l.Collision.b2TOIInput,
+      F = l.Collision.b2WorldManifold;
+    l.inherit(h, l.Dynamics.Contacts.b2Contact);
+    h.prototype.__super = l.Dynamics.Contacts.b2Contact.prototype;
+    h.b2CircleContact = function () {
+      l.Dynamics.Contacts.b2Contact.b2Contact.apply(this, arguments);
     };
-    p.Create = function () {
-      return new p();
+    h.Create = function () {
+      return new h();
     };
-    p.Destroy = function () {};
-    p.prototype.Reset = function (a, e) {
+    h.Destroy = function () {};
+    h.prototype.Reset = function (a, e) {
       this.__super.Reset.call(this, a, e);
     };
-    p.prototype.Evaluate = function () {
+    h.prototype.Evaluate = function () {
       var e = this.m_fixtureA.GetBody(),
         b = this.m_fixtureB.GetBody();
-      M.CollideCircles(this.m_manifold, this.m_fixtureA.GetShape() instanceof a ? this.m_fixtureA.GetShape() : null, e.m_xf, this.m_fixtureB.GetShape() instanceof a ? this.m_fixtureB.GetShape() : null, b.m_xf);
+      L.CollideCircles(this.m_manifold, this.m_fixtureA.GetShape() instanceof a ? this.m_fixtureA.GetShape() : null, e.m_xf, this.m_fixtureB.GetShape() instanceof a ? this.m_fixtureB.GetShape() : null, b.m_xf);
     };
     g.b2Contact = function () {
       this.m_nodeA = new w();
@@ -4482,10 +4482,10 @@ var _globalExport;
     };
     g.prototype.GetWorldManifold = function (a) {
       var e = this.m_fixtureA.GetBody(),
-        f = this.m_fixtureB.GetBody(),
-        b = this.m_fixtureA.GetShape(),
+        b = this.m_fixtureB.GetBody(),
+        f = this.m_fixtureA.GetShape(),
         c = this.m_fixtureB.GetShape();
-      a.Initialize(this.m_manifold, e.GetTransform(), b.m_radius, f.GetTransform(), c.m_radius);
+      a.Initialize(this.m_manifold, e.GetTransform(), f.m_radius, b.GetTransform(), c.m_radius);
     };
     g.prototype.IsTouching = function () {
       return (this.m_flags & g.e_touchingFlag) == g.e_touchingFlag;
@@ -4524,9 +4524,9 @@ var _globalExport;
       this.m_flags = g.e_enabledFlag;
       if (a && e) {
         if (a.IsSensor() || e.IsSensor()) this.m_flags |= g.e_sensorFlag;
-        var f = a.GetBody(),
-          b = e.GetBody();
-        if (f.GetType() != J.b2_dynamicBody || f.IsBullet() || b.GetType() != J.b2_dynamicBody || b.IsBullet()) this.m_flags |= g.e_continuousFlag;
+        var b = a.GetBody(),
+          f = e.GetBody();
+        if (b.GetType() != J.b2_dynamicBody || b.IsBullet() || f.GetType() != J.b2_dynamicBody || f.IsBullet()) this.m_flags |= g.e_continuousFlag;
         this.m_fixtureA = a;
         this.m_fixtureB = e;
         this.m_manifold.m_pointCount = 0;
@@ -4546,31 +4546,31 @@ var _globalExport;
       this.m_oldManifold = this.m_manifold;
       this.m_manifold = e;
       this.m_flags |= g.e_enabledFlag;
-      var f = !1;
+      var b = !1;
       e = (this.m_flags & g.e_touchingFlag) == g.e_touchingFlag;
-      var b = this.m_fixtureA.m_body,
+      var f = this.m_fixtureA.m_body,
         c = this.m_fixtureB.m_body,
         r = this.m_fixtureA.m_aabb.TestOverlap(this.m_fixtureB.m_aabb);
-      if (this.m_flags & g.e_sensorFlag) r && (f = this.m_fixtureA.GetShape(), r = this.m_fixtureB.GetShape(), b = b.GetTransform(), c = c.GetTransform(), f = m.TestOverlap(f, b, r, c)), this.m_manifold.m_pointCount = 0;else {
-        b.GetType() != J.b2_dynamicBody || b.IsBullet() || c.GetType() != J.b2_dynamicBody || c.IsBullet() ? this.m_flags |= g.e_continuousFlag : this.m_flags &= ~g.e_continuousFlag;
-        if (r) for (this.Evaluate(), f = 0 < this.m_manifold.m_pointCount, r = 0; r < this.m_manifold.m_pointCount; ++r) {
+      if (this.m_flags & g.e_sensorFlag) r && (b = this.m_fixtureA.GetShape(), r = this.m_fixtureB.GetShape(), f = f.GetTransform(), c = c.GetTransform(), b = p.TestOverlap(b, f, r, c)), this.m_manifold.m_pointCount = 0;else {
+        f.GetType() != J.b2_dynamicBody || f.IsBullet() || c.GetType() != J.b2_dynamicBody || c.IsBullet() ? this.m_flags |= g.e_continuousFlag : this.m_flags &= ~g.e_continuousFlag;
+        if (r) for (this.Evaluate(), b = 0 < this.m_manifold.m_pointCount, r = 0; r < this.m_manifold.m_pointCount; ++r) {
           var d = this.m_manifold.m_points[r];
           d.m_normalImpulse = 0;
           d.m_tangentImpulse = 0;
-          for (var q = d.m_id, F = 0; F < this.m_oldManifold.m_pointCount; ++F) {
-            var n = this.m_oldManifold.m_points[F];
-            if (n.m_id.key == q.key) {
-              d.m_normalImpulse = n.m_normalImpulse;
-              d.m_tangentImpulse = n.m_tangentImpulse;
+          for (var q = d.m_id, h = 0; h < this.m_oldManifold.m_pointCount; ++h) {
+            var F = this.m_oldManifold.m_points[h];
+            if (F.m_id.key == q.key) {
+              d.m_normalImpulse = F.m_normalImpulse;
+              d.m_tangentImpulse = F.m_tangentImpulse;
               break;
             }
           }
         } else this.m_manifold.m_pointCount = 0;
-        f != e && (b.SetAwake(!0), c.SetAwake(!0));
+        b != e && (f.SetAwake(!0), c.SetAwake(!0));
       }
-      this.m_flags = f ? this.m_flags | g.e_touchingFlag : this.m_flags & ~g.e_touchingFlag;
-      0 == e && 1 == f && a.BeginContact(this);
-      1 == e && 0 == f && a.EndContact(this);
+      this.m_flags = b ? this.m_flags | g.e_touchingFlag : this.m_flags & ~g.e_touchingFlag;
+      0 == e && 1 == b && a.BeginContact(this);
+      1 == e && 0 == b && a.EndContact(this);
       0 == (this.m_flags & g.e_sensorFlag) && a.PreSolve(this, this.m_oldManifold);
     };
     g.prototype.Evaluate = function () {};
@@ -4582,28 +4582,28 @@ var _globalExport;
       g.s_input.tolerance = Q.b2_linearSlop;
       return e.TimeOfImpact(g.s_input);
     };
-    k.postDefs.push(function () {
-      k.Dynamics.Contacts.b2Contact.e_sensorFlag = 1;
-      k.Dynamics.Contacts.b2Contact.e_continuousFlag = 2;
-      k.Dynamics.Contacts.b2Contact.e_islandFlag = 4;
-      k.Dynamics.Contacts.b2Contact.e_toiFlag = 8;
-      k.Dynamics.Contacts.b2Contact.e_touchingFlag = 16;
-      k.Dynamics.Contacts.b2Contact.e_enabledFlag = 32;
-      k.Dynamics.Contacts.b2Contact.e_filterFlag = 64;
-      k.Dynamics.Contacts.b2Contact.s_input = new r();
+    l.postDefs.push(function () {
+      l.Dynamics.Contacts.b2Contact.e_sensorFlag = 1;
+      l.Dynamics.Contacts.b2Contact.e_continuousFlag = 2;
+      l.Dynamics.Contacts.b2Contact.e_islandFlag = 4;
+      l.Dynamics.Contacts.b2Contact.e_toiFlag = 8;
+      l.Dynamics.Contacts.b2Contact.e_touchingFlag = 16;
+      l.Dynamics.Contacts.b2Contact.e_enabledFlag = 32;
+      l.Dynamics.Contacts.b2Contact.e_filterFlag = 64;
+      l.Dynamics.Contacts.b2Contact.s_input = new r();
     });
-    y.b2ContactConstraint = function () {
+    u.b2ContactConstraint = function () {
       this.localPlaneNormal = new I();
       this.localPoint = new I();
       this.normal = new I();
-      this.normalMass = new C();
-      this.K = new C();
+      this.normalMass = new B();
+      this.K = new B();
     };
-    y.prototype.b2ContactConstraint = function () {
+    u.prototype.b2ContactConstraint = function () {
       this.points = new D(Q.b2_maxManifoldPoints);
-      for (var a = 0; a < Q.b2_maxManifoldPoints; a++) this.points[a] = new h();
+      for (var a = 0; a < Q.b2_maxManifoldPoints; a++) this.points[a] = new m();
     };
-    h.b2ContactConstraintPoint = function () {
+    m.b2ContactConstraintPoint = function () {
       this.localPoint = new I();
       this.rA = new I();
       this.rB = new I();
@@ -4623,16 +4623,16 @@ var _globalExport;
       b != r && (this.m_registers[r][b].createFcn = a, this.m_registers[r][b].destroyFcn = e, this.m_registers[r][b].primary = !1);
     };
     O.prototype.InitializeRegisters = function () {
-      this.m_registers = new D(m.e_shapeTypeCount);
-      for (var a = 0; a < m.e_shapeTypeCount; a++) {
-        this.m_registers[a] = new D(m.e_shapeTypeCount);
-        for (var e = 0; e < m.e_shapeTypeCount; e++) this.m_registers[a][e] = new L();
+      this.m_registers = new D(p.e_shapeTypeCount);
+      for (var a = 0; a < p.e_shapeTypeCount; a++) {
+        this.m_registers[a] = new D(p.e_shapeTypeCount);
+        for (var e = 0; e < p.e_shapeTypeCount; e++) this.m_registers[a][e] = new K();
       }
-      this.AddType(p.Create, p.Destroy, m.e_circleShape, m.e_circleShape);
-      this.AddType(T.Create, T.Destroy, m.e_polygonShape, m.e_circleShape);
-      this.AddType(P.Create, P.Destroy, m.e_polygonShape, m.e_polygonShape);
-      this.AddType(x.Create, x.Destroy, m.e_edgeShape, m.e_circleShape);
-      this.AddType(d.Create, d.Destroy, m.e_polygonShape, m.e_edgeShape);
+      this.AddType(h.Create, h.Destroy, p.e_circleShape, p.e_circleShape);
+      this.AddType(T.Create, T.Destroy, p.e_polygonShape, p.e_circleShape);
+      this.AddType(P.Create, P.Destroy, p.e_polygonShape, p.e_polygonShape);
+      this.AddType(x.Create, x.Destroy, p.e_edgeShape, p.e_circleShape);
+      this.AddType(d.Create, d.Destroy, p.e_polygonShape, p.e_edgeShape);
     };
     O.prototype.Create = function (a, e) {
       var b = parseInt(a.GetType()),
@@ -4653,292 +4653,292 @@ var _globalExport;
       e = e.destroyFcn;
       e(a, this.m_allocator);
     };
-    L.b2ContactRegister = function () {};
-    z.b2ContactResult = function () {
+    K.b2ContactRegister = function () {};
+    G.b2ContactResult = function () {
       this.position = new I();
       this.normal = new I();
       this.id = new W();
     };
-    B.b2ContactSolver = function () {
-      this.m_step = new H();
+    A.b2ContactSolver = function () {
+      this.m_step = new C();
       this.m_constraints = new D();
     };
-    B.prototype.b2ContactSolver = function () {};
-    B.prototype.Initialize = function (a, e, b, r) {
+    A.prototype.b2ContactSolver = function () {};
+    A.prototype.Initialize = function (a, e, b, r) {
       void 0 === b && (b = 0);
       this.m_step.Set(a);
       this.m_allocator = r;
-      for (this.m_constraintCount = b; this.m_constraints.length < this.m_constraintCount;) this.m_constraints[this.m_constraints.length] = new y();
+      for (this.m_constraintCount = b; this.m_constraints.length < this.m_constraintCount;) this.m_constraints[this.m_constraints.length] = new u();
       for (a = 0; a < b; ++a) {
         var c = e[a];
         r = c.m_fixtureA;
         var f = c.m_fixtureB,
-          v = r.m_shape.m_radius,
-          d = f.m_shape.m_radius,
-          A = r.m_body,
-          g = f.m_body,
-          m = c.GetManifold(),
+          d = r.m_shape.m_radius,
+          y = f.m_shape.m_radius,
+          z = r.m_body,
+          h = f.m_body,
+          g = c.GetManifold(),
           F = Q.b2MixFriction(r.GetFriction(), f.GetFriction()),
-          n = Q.b2MixRestitution(r.GetRestitution(), f.GetRestitution()),
-          h = A.m_linearVelocity.x,
-          p = A.m_linearVelocity.y,
-          K = g.m_linearVelocity.x,
-          x = g.m_linearVelocity.y,
-          w = A.m_angularVelocity,
-          z = g.m_angularVelocity;
-        Q.b2Assert(0 < m.m_pointCount);
-        B.s_worldManifold.Initialize(m, A.m_xf, v, g.m_xf, d);
-        f = B.s_worldManifold.m_normal.x;
-        c = B.s_worldManifold.m_normal.y;
+          p = Q.b2MixRestitution(r.GetRestitution(), f.GetRestitution()),
+          n = z.m_linearVelocity.x,
+          m = z.m_linearVelocity.y,
+          N = h.m_linearVelocity.x,
+          x = h.m_linearVelocity.y,
+          w = z.m_angularVelocity,
+          G = h.m_angularVelocity;
+        Q.b2Assert(0 < g.m_pointCount);
+        A.s_worldManifold.Initialize(g, z.m_xf, d, h.m_xf, y);
+        f = A.s_worldManifold.m_normal.x;
+        c = A.s_worldManifold.m_normal.y;
         r = this.m_constraints[a];
-        r.bodyA = A;
-        r.bodyB = g;
-        r.manifold = m;
+        r.bodyA = z;
+        r.bodyB = h;
+        r.manifold = g;
         r.normal.x = f;
         r.normal.y = c;
-        r.pointCount = m.m_pointCount;
+        r.pointCount = g.m_pointCount;
         r.friction = F;
-        r.restitution = n;
-        r.localPlaneNormal.x = m.m_localPlaneNormal.x;
-        r.localPlaneNormal.y = m.m_localPlaneNormal.y;
-        r.localPoint.x = m.m_localPoint.x;
-        r.localPoint.y = m.m_localPoint.y;
-        r.radius = v + d;
-        r.type = m.m_type;
-        for (v = 0; v < r.pointCount; ++v) {
-          F = m.m_points[v];
-          d = r.points[v];
-          d.normalImpulse = F.m_normalImpulse;
-          d.tangentImpulse = F.m_tangentImpulse;
-          d.localPoint.SetV(F.m_localPoint);
-          F = d.rA.x = B.s_worldManifold.m_points[v].x - A.m_sweep.c.x;
-          n = d.rA.y = B.s_worldManifold.m_points[v].y - A.m_sweep.c.y;
-          var G = d.rB.x = B.s_worldManifold.m_points[v].x - g.m_sweep.c.x,
-            C = d.rB.y = B.s_worldManifold.m_points[v].y - g.m_sweep.c.y,
-            H = F * c - n * f,
-            J = G * c - C * f;
-          H *= H;
+        r.restitution = p;
+        r.localPlaneNormal.x = g.m_localPlaneNormal.x;
+        r.localPlaneNormal.y = g.m_localPlaneNormal.y;
+        r.localPoint.x = g.m_localPoint.x;
+        r.localPoint.y = g.m_localPoint.y;
+        r.radius = d + y;
+        r.type = g.m_type;
+        for (d = 0; d < r.pointCount; ++d) {
+          F = g.m_points[d];
+          y = r.points[d];
+          y.normalImpulse = F.m_normalImpulse;
+          y.tangentImpulse = F.m_tangentImpulse;
+          y.localPoint.SetV(F.m_localPoint);
+          F = y.rA.x = A.s_worldManifold.m_points[d].x - z.m_sweep.c.x;
+          p = y.rA.y = A.s_worldManifold.m_points[d].y - z.m_sweep.c.y;
+          var H = y.rB.x = A.s_worldManifold.m_points[d].x - h.m_sweep.c.x,
+            B = y.rB.y = A.s_worldManifold.m_points[d].y - h.m_sweep.c.y,
+            C = F * c - p * f,
+            J = H * c - B * f;
+          C *= C;
           J *= J;
-          d.normalMass = 1 / (A.m_invMass + g.m_invMass + A.m_invI * H + g.m_invI * J);
-          var I = A.m_mass * A.m_invMass + g.m_mass * g.m_invMass;
-          I += A.m_mass * A.m_invI * H + g.m_mass * g.m_invI * J;
-          d.equalizedMass = 1 / I;
+          y.normalMass = 1 / (z.m_invMass + h.m_invMass + z.m_invI * C + h.m_invI * J);
+          var I = z.m_mass * z.m_invMass + h.m_mass * h.m_invMass;
+          I += z.m_mass * z.m_invI * C + h.m_mass * h.m_invI * J;
+          y.equalizedMass = 1 / I;
           J = c;
           I = -f;
-          H = F * I - n * J;
-          J = G * I - C * J;
-          H *= H;
+          C = F * I - p * J;
+          J = H * I - B * J;
+          C *= C;
           J *= J;
-          d.tangentMass = 1 / (A.m_invMass + g.m_invMass + A.m_invI * H + g.m_invI * J);
-          d.velocityBias = 0;
-          F = r.normal.x * (K + -z * C - h - -w * n) + r.normal.y * (x + z * G - p - w * F);
-          F < -Q.b2_velocityThreshold && (d.velocityBias += -r.restitution * F);
+          y.tangentMass = 1 / (z.m_invMass + h.m_invMass + z.m_invI * C + h.m_invI * J);
+          y.velocityBias = 0;
+          F = r.normal.x * (N + -G * B - n - -w * p) + r.normal.y * (x + G * H - m - w * F);
+          F < -Q.b2_velocityThreshold && (y.velocityBias += -r.restitution * F);
         }
-        2 == r.pointCount && (x = r.points[0], K = r.points[1], m = A.m_invMass, A = A.m_invI, h = g.m_invMass, g = g.m_invI, p = x.rA.x * c - x.rA.y * f, x = x.rB.x * c - x.rB.y * f, w = K.rA.x * c - K.rA.y * f, K = K.rB.x * c - K.rB.y * f, f = m + h + A * p * p + g * x * x, c = m + h + A * w * w + g * K * K, g = m + h + A * p * w + g * x * K, f * f < 100 * (f * c - g * g) ? (r.K.col1.Set(f, g), r.K.col2.Set(g, c), r.K.GetInverse(r.normalMass)) : r.pointCount = 1);
+        2 == r.pointCount && (x = r.points[0], N = r.points[1], g = z.m_invMass, z = z.m_invI, n = h.m_invMass, h = h.m_invI, m = x.rA.x * c - x.rA.y * f, x = x.rB.x * c - x.rB.y * f, w = N.rA.x * c - N.rA.y * f, N = N.rB.x * c - N.rB.y * f, f = g + n + z * m * m + h * x * x, c = g + n + z * w * w + h * N * N, h = g + n + z * m * w + h * x * N, f * f < 100 * (f * c - h * h) ? (r.K.col1.Set(f, h), r.K.col2.Set(h, c), r.K.GetInverse(r.normalMass)) : r.pointCount = 1);
       }
     };
-    B.prototype.InitVelocityConstraints = function (a) {
+    A.prototype.InitVelocityConstraints = function (a) {
       for (var e = 0; e < this.m_constraintCount; ++e) {
         var b = this.m_constraints[e],
           f = b.bodyA,
           c = b.bodyB,
           r = f.m_invMass,
           d = f.m_invI,
-          g = c.m_invMass,
-          m = c.m_invI,
+          h = c.m_invMass,
+          g = c.m_invI,
           F = b.normal.x,
-          n = b.normal.y,
-          h = n,
-          p = -F,
+          p = b.normal.y,
+          n = p,
+          m = -F,
           x;
         if (a.warmStarting) {
-          var B = b.pointCount;
-          for (x = 0; x < B; ++x) {
-            var w = b.points[x];
-            w.normalImpulse *= a.dtRatio;
-            w.tangentImpulse *= a.dtRatio;
-            var z = w.normalImpulse * F + w.tangentImpulse * h,
-              y = w.normalImpulse * n + w.tangentImpulse * p;
-            f.m_angularVelocity -= d * (w.rA.x * y - w.rA.y * z);
-            f.m_linearVelocity.x -= r * z;
-            f.m_linearVelocity.y -= r * y;
-            c.m_angularVelocity += m * (w.rB.x * y - w.rB.y * z);
-            c.m_linearVelocity.x += g * z;
-            c.m_linearVelocity.y += g * y;
+          var u = b.pointCount;
+          for (x = 0; x < u; ++x) {
+            var A = b.points[x];
+            A.normalImpulse *= a.dtRatio;
+            A.tangentImpulse *= a.dtRatio;
+            var w = A.normalImpulse * F + A.tangentImpulse * n,
+              G = A.normalImpulse * p + A.tangentImpulse * m;
+            f.m_angularVelocity -= d * (A.rA.x * G - A.rA.y * w);
+            f.m_linearVelocity.x -= r * w;
+            f.m_linearVelocity.y -= r * G;
+            c.m_angularVelocity += g * (A.rB.x * G - A.rB.y * w);
+            c.m_linearVelocity.x += h * w;
+            c.m_linearVelocity.y += h * G;
           }
-        } else for (B = b.pointCount, x = 0; x < B; ++x) f = b.points[x], f.normalImpulse = 0, f.tangentImpulse = 0;
+        } else for (u = b.pointCount, x = 0; x < u; ++x) f = b.points[x], f.normalImpulse = 0, f.tangentImpulse = 0;
       }
     };
-    B.prototype.SolveVelocityConstraints = function () {
-      for (var a, e, b, r, c, l, d, g, m, F, n = 0; n < this.m_constraintCount; ++n) {
-        c = this.m_constraints[n];
-        var h = c.bodyA,
-          p = c.bodyB,
-          x = h.m_angularVelocity,
-          w = p.m_angularVelocity,
-          B = h.m_linearVelocity,
-          z = p.m_linearVelocity,
-          y = h.m_invMass,
-          G = h.m_invI,
-          C = p.m_invMass,
-          J = p.m_invI;
-        g = c.normal.x;
-        var H = m = c.normal.y;
-        F = -g;
+    A.prototype.SolveVelocityConstraints = function () {
+      for (var a, e, b, r, c, k, d, h, g, F, p = 0; p < this.m_constraintCount; ++p) {
+        c = this.m_constraints[p];
+        var n = c.bodyA,
+          m = c.bodyB,
+          x = n.m_angularVelocity,
+          A = m.m_angularVelocity,
+          u = n.m_linearVelocity,
+          w = m.m_linearVelocity,
+          G = n.m_invMass,
+          H = n.m_invI,
+          B = m.m_invMass,
+          J = m.m_invI;
+        h = c.normal.x;
+        var C = g = c.normal.y;
+        F = -h;
         d = c.friction;
-        for (a = 0; a < c.pointCount; a++) e = c.points[a], b = z.x - w * e.rB.y - B.x + x * e.rA.y, r = z.y + w * e.rB.x - B.y - x * e.rA.x, b = b * H + r * F, b = e.tangentMass * -b, r = d * e.normalImpulse, r = V.Clamp(e.tangentImpulse + b, -r, r), b = r - e.tangentImpulse, l = b * H, b *= F, B.x -= y * l, B.y -= y * b, x -= G * (e.rA.x * b - e.rA.y * l), z.x += C * l, z.y += C * b, w += J * (e.rB.x * b - e.rB.y * l), e.tangentImpulse = r;
+        for (a = 0; a < c.pointCount; a++) e = c.points[a], b = w.x - A * e.rB.y - u.x + x * e.rA.y, r = w.y + A * e.rB.x - u.y - x * e.rA.x, b = b * C + r * F, b = e.tangentMass * -b, r = d * e.normalImpulse, r = V.Clamp(e.tangentImpulse + b, -r, r), b = r - e.tangentImpulse, k = b * C, b *= F, u.x -= G * k, u.y -= G * b, x -= H * (e.rA.x * b - e.rA.y * k), w.x += B * k, w.y += B * b, A += J * (e.rB.x * b - e.rB.y * k), e.tangentImpulse = r;
         parseInt(c.pointCount);
-        if (1 == c.pointCount) e = c.points[0], b = z.x + -w * e.rB.y - B.x - -x * e.rA.y, r = z.y + w * e.rB.x - B.y - x * e.rA.x, c = b * g + r * m, b = -e.normalMass * (c - e.velocityBias), r = e.normalImpulse + b, r = 0 < r ? r : 0, b = r - e.normalImpulse, l = b * g, b *= m, B.x -= y * l, B.y -= y * b, x -= G * (e.rA.x * b - e.rA.y * l), z.x += C * l, z.y += C * b, w += J * (e.rB.x * b - e.rB.y * l), e.normalImpulse = r;else {
+        if (1 == c.pointCount) e = c.points[0], b = w.x + -A * e.rB.y - u.x - -x * e.rA.y, r = w.y + A * e.rB.x - u.y - x * e.rA.x, c = b * h + r * g, b = -e.normalMass * (c - e.velocityBias), r = e.normalImpulse + b, r = 0 < r ? r : 0, b = r - e.normalImpulse, k = b * h, b *= g, u.x -= G * k, u.y -= G * b, x -= H * (e.rA.x * b - e.rA.y * k), w.x += B * k, w.y += B * b, A += J * (e.rB.x * b - e.rB.y * k), e.normalImpulse = r;else {
           e = c.points[0];
           a = c.points[1];
           b = e.normalImpulse;
           d = a.normalImpulse;
-          var I = (z.x - w * e.rB.y - B.x + x * e.rA.y) * g + (z.y + w * e.rB.x - B.y - x * e.rA.x) * m,
-            S = (z.x - w * a.rB.y - B.x + x * a.rA.y) * g + (z.y + w * a.rB.x - B.y - x * a.rA.x) * m;
+          var I = (w.x - A * e.rB.y - u.x + x * e.rA.y) * h + (w.y + A * e.rB.x - u.y - x * e.rA.x) * g,
+            S = (w.x - A * a.rB.y - u.x + x * a.rA.y) * h + (w.y + A * a.rB.x - u.y - x * a.rA.x) * g;
           r = I - e.velocityBias;
-          l = S - a.velocityBias;
+          k = S - a.velocityBias;
           F = c.K;
           r -= F.col1.x * b + F.col2.x * d;
-          for (l -= F.col1.y * b + F.col2.y * d;;) {
+          for (k -= F.col1.y * b + F.col2.y * d;;) {
             F = c.normalMass;
-            H = -(F.col1.x * r + F.col2.x * l);
-            F = -(F.col1.y * r + F.col2.y * l);
-            if (0 <= H && 0 <= F) {
-              b = H - b;
+            C = -(F.col1.x * r + F.col2.x * k);
+            F = -(F.col1.y * r + F.col2.y * k);
+            if (0 <= C && 0 <= F) {
+              b = C - b;
               d = F - d;
-              c = b * g;
-              b *= m;
+              c = b * h;
+              b *= g;
+              h *= d;
               g *= d;
-              m *= d;
-              B.x -= y * (c + g);
-              B.y -= y * (b + m);
-              x -= G * (e.rA.x * b - e.rA.y * c + a.rA.x * m - a.rA.y * g);
-              z.x += C * (c + g);
-              z.y += C * (b + m);
-              w += J * (e.rB.x * b - e.rB.y * c + a.rB.x * m - a.rB.y * g);
-              e.normalImpulse = H;
+              u.x -= G * (c + h);
+              u.y -= G * (b + g);
+              x -= H * (e.rA.x * b - e.rA.y * c + a.rA.x * g - a.rA.y * h);
+              w.x += B * (c + h);
+              w.y += B * (b + g);
+              A += J * (e.rB.x * b - e.rB.y * c + a.rB.x * g - a.rB.y * h);
+              e.normalImpulse = C;
               a.normalImpulse = F;
               break;
             }
-            H = -e.normalMass * r;
+            C = -e.normalMass * r;
             F = 0;
-            S = c.K.col1.y * H + l;
-            if (0 <= H && 0 <= S) {
-              b = H - b;
+            S = c.K.col1.y * C + k;
+            if (0 <= C && 0 <= S) {
+              b = C - b;
               d = F - d;
-              c = b * g;
-              b *= m;
+              c = b * h;
+              b *= g;
+              h *= d;
               g *= d;
-              m *= d;
-              B.x -= y * (c + g);
-              B.y -= y * (b + m);
-              x -= G * (e.rA.x * b - e.rA.y * c + a.rA.x * m - a.rA.y * g);
-              z.x += C * (c + g);
-              z.y += C * (b + m);
-              w += J * (e.rB.x * b - e.rB.y * c + a.rB.x * m - a.rB.y * g);
-              e.normalImpulse = H;
+              u.x -= G * (c + h);
+              u.y -= G * (b + g);
+              x -= H * (e.rA.x * b - e.rA.y * c + a.rA.x * g - a.rA.y * h);
+              w.x += B * (c + h);
+              w.y += B * (b + g);
+              A += J * (e.rB.x * b - e.rB.y * c + a.rB.x * g - a.rB.y * h);
+              e.normalImpulse = C;
               a.normalImpulse = F;
               break;
             }
-            H = 0;
-            F = -a.normalMass * l;
+            C = 0;
+            F = -a.normalMass * k;
             I = c.K.col2.x * F + r;
             if (0 <= F && 0 <= I) {
-              b = H - b;
+              b = C - b;
               d = F - d;
-              c = b * g;
-              b *= m;
+              c = b * h;
+              b *= g;
+              h *= d;
               g *= d;
-              m *= d;
-              B.x -= y * (c + g);
-              B.y -= y * (b + m);
-              x -= G * (e.rA.x * b - e.rA.y * c + a.rA.x * m - a.rA.y * g);
-              z.x += C * (c + g);
-              z.y += C * (b + m);
-              w += J * (e.rB.x * b - e.rB.y * c + a.rB.x * m - a.rB.y * g);
-              e.normalImpulse = H;
+              u.x -= G * (c + h);
+              u.y -= G * (b + g);
+              x -= H * (e.rA.x * b - e.rA.y * c + a.rA.x * g - a.rA.y * h);
+              w.x += B * (c + h);
+              w.y += B * (b + g);
+              A += J * (e.rB.x * b - e.rB.y * c + a.rB.x * g - a.rB.y * h);
+              e.normalImpulse = C;
               a.normalImpulse = F;
               break;
             }
-            F = H = 0;
+            F = C = 0;
             I = r;
-            S = l;
+            S = k;
             if (0 <= I && 0 <= S) {
-              b = H - b;
+              b = C - b;
               d = F - d;
-              c = b * g;
-              b *= m;
+              c = b * h;
+              b *= g;
+              h *= d;
               g *= d;
-              m *= d;
-              B.x -= y * (c + g);
-              B.y -= y * (b + m);
-              x -= G * (e.rA.x * b - e.rA.y * c + a.rA.x * m - a.rA.y * g);
-              z.x += C * (c + g);
-              z.y += C * (b + m);
-              w += J * (e.rB.x * b - e.rB.y * c + a.rB.x * m - a.rB.y * g);
-              e.normalImpulse = H;
+              u.x -= G * (c + h);
+              u.y -= G * (b + g);
+              x -= H * (e.rA.x * b - e.rA.y * c + a.rA.x * g - a.rA.y * h);
+              w.x += B * (c + h);
+              w.y += B * (b + g);
+              A += J * (e.rB.x * b - e.rB.y * c + a.rB.x * g - a.rB.y * h);
+              e.normalImpulse = C;
               a.normalImpulse = F;
               break;
             }
             break;
           }
         }
-        h.m_angularVelocity = x;
-        p.m_angularVelocity = w;
+        n.m_angularVelocity = x;
+        m.m_angularVelocity = A;
       }
     };
-    B.prototype.FinalizeVelocityConstraints = function () {
+    A.prototype.FinalizeVelocityConstraints = function () {
       for (var a = 0; a < this.m_constraintCount; ++a) for (var e = this.m_constraints[a], b = e.manifold, r = 0; r < e.pointCount; ++r) {
         var c = b.m_points[r],
-          d = e.points[r];
-        c.m_normalImpulse = d.normalImpulse;
-        c.m_tangentImpulse = d.tangentImpulse;
+          k = e.points[r];
+        c.m_normalImpulse = k.normalImpulse;
+        c.m_tangentImpulse = k.tangentImpulse;
       }
     };
-    B.prototype.SolvePositionConstraints = function (a) {
+    A.prototype.SolvePositionConstraints = function (a) {
       void 0 === a && (a = 0);
       for (var e = 0, b = 0; b < this.m_constraintCount; b++) {
-        var f = this.m_constraints[b],
-          c = f.bodyA,
-          r = f.bodyB,
+        var r = this.m_constraints[b],
+          c = r.bodyA,
+          f = r.bodyB,
           d = c.m_mass * c.m_invMass,
-          g = c.m_mass * c.m_invI,
-          m = r.m_mass * r.m_invMass,
-          F = r.m_mass * r.m_invI;
-        B.s_psm.Initialize(f);
-        for (var n = B.s_psm.m_normal, h = 0; h < f.pointCount; h++) {
-          var p = f.points[h],
-            x = B.s_psm.m_points[h],
-            w = B.s_psm.m_separations[h],
-            z = x.x - c.m_sweep.c.x,
-            y = x.y - c.m_sweep.c.y,
-            G = x.x - r.m_sweep.c.x;
-          x = x.y - r.m_sweep.c.y;
-          e = e < w ? e : w;
-          w = V.Clamp(a * (w + Q.b2_linearSlop), -Q.b2_maxLinearCorrection, 0);
-          w *= -p.equalizedMass;
-          p = w * n.x;
-          w *= n.y;
-          c.m_sweep.c.x -= d * p;
-          c.m_sweep.c.y -= d * w;
-          c.m_sweep.a -= g * (z * w - y * p);
+          h = c.m_mass * c.m_invI,
+          g = f.m_mass * f.m_invMass,
+          F = f.m_mass * f.m_invI;
+        A.s_psm.Initialize(r);
+        for (var p = A.s_psm.m_normal, n = 0; n < r.pointCount; n++) {
+          var m = r.points[n],
+            x = A.s_psm.m_points[n],
+            u = A.s_psm.m_separations[n],
+            w = x.x - c.m_sweep.c.x,
+            G = x.y - c.m_sweep.c.y,
+            H = x.x - f.m_sweep.c.x;
+          x = x.y - f.m_sweep.c.y;
+          e = e < u ? e : u;
+          u = V.Clamp(a * (u + Q.b2_linearSlop), -Q.b2_maxLinearCorrection, 0);
+          u *= -m.equalizedMass;
+          m = u * p.x;
+          u *= p.y;
+          c.m_sweep.c.x -= d * m;
+          c.m_sweep.c.y -= d * u;
+          c.m_sweep.a -= h * (w * u - G * m);
           c.SynchronizeTransform();
-          r.m_sweep.c.x += m * p;
-          r.m_sweep.c.y += m * w;
-          r.m_sweep.a += F * (G * w - x * p);
-          r.SynchronizeTransform();
+          f.m_sweep.c.x += g * m;
+          f.m_sweep.c.y += g * u;
+          f.m_sweep.a += F * (H * u - x * m);
+          f.SynchronizeTransform();
         }
       }
       return e > -1.5 * Q.b2_linearSlop;
     };
-    k.postDefs.push(function () {
-      k.Dynamics.Contacts.b2ContactSolver.s_worldManifold = new F();
-      k.Dynamics.Contacts.b2ContactSolver.s_psm = new G();
+    l.postDefs.push(function () {
+      l.Dynamics.Contacts.b2ContactSolver.s_worldManifold = new F();
+      l.Dynamics.Contacts.b2ContactSolver.s_psm = new H();
     });
-    k.inherit(x, k.Dynamics.Contacts.b2Contact);
-    x.prototype.__super = k.Dynamics.Contacts.b2Contact.prototype;
+    l.inherit(x, l.Dynamics.Contacts.b2Contact);
+    x.prototype.__super = l.Dynamics.Contacts.b2Contact.prototype;
     x.b2EdgeAndCircleContact = function () {
-      k.Dynamics.Contacts.b2Contact.b2Contact.apply(this, arguments);
+      l.Dynamics.Contacts.b2Contact.b2Contact.apply(this, arguments);
     };
     x.Create = function () {
       return new x();
@@ -4953,19 +4953,19 @@ var _globalExport;
       this.b2CollideEdgeAndCircle(this.m_manifold, this.m_fixtureA.GetShape() instanceof b ? this.m_fixtureA.GetShape() : null, e.m_xf, this.m_fixtureB.GetShape() instanceof a ? this.m_fixtureB.GetShape() : null, r.m_xf);
     };
     x.prototype.b2CollideEdgeAndCircle = function () {};
-    k.inherit(S, k.Dynamics.Contacts.b2Contact);
-    S.prototype.__super = k.Dynamics.Contacts.b2Contact.prototype;
+    l.inherit(S, l.Dynamics.Contacts.b2Contact);
+    S.prototype.__super = l.Dynamics.Contacts.b2Contact.prototype;
     S.b2NullContact = function () {
-      k.Dynamics.Contacts.b2Contact.b2Contact.apply(this, arguments);
+      l.Dynamics.Contacts.b2Contact.b2Contact.apply(this, arguments);
     };
     S.prototype.b2NullContact = function () {
       this.__super.b2Contact.call(this);
     };
     S.prototype.Evaluate = function () {};
-    k.inherit(T, k.Dynamics.Contacts.b2Contact);
-    T.prototype.__super = k.Dynamics.Contacts.b2Contact.prototype;
+    l.inherit(T, l.Dynamics.Contacts.b2Contact);
+    T.prototype.__super = l.Dynamics.Contacts.b2Contact.prototype;
     T.b2PolyAndCircleContact = function () {
-      k.Dynamics.Contacts.b2Contact.b2Contact.apply(this, arguments);
+      l.Dynamics.Contacts.b2Contact.b2Contact.apply(this, arguments);
     };
     T.Create = function () {
       return new T();
@@ -4973,18 +4973,18 @@ var _globalExport;
     T.Destroy = function () {};
     T.prototype.Reset = function (a, e) {
       this.__super.Reset.call(this, a, e);
-      Q.b2Assert(a.GetType() == m.e_polygonShape);
-      Q.b2Assert(e.GetType() == m.e_circleShape);
+      Q.b2Assert(a.GetType() == p.e_polygonShape);
+      Q.b2Assert(e.GetType() == p.e_circleShape);
     };
     T.prototype.Evaluate = function () {
       var e = this.m_fixtureA.m_body,
         b = this.m_fixtureB.m_body;
-      M.CollidePolygonAndCircle(this.m_manifold, this.m_fixtureA.GetShape() instanceof n ? this.m_fixtureA.GetShape() : null, e.m_xf, this.m_fixtureB.GetShape() instanceof a ? this.m_fixtureB.GetShape() : null, b.m_xf);
+      L.CollidePolygonAndCircle(this.m_manifold, this.m_fixtureA.GetShape() instanceof n ? this.m_fixtureA.GetShape() : null, e.m_xf, this.m_fixtureB.GetShape() instanceof a ? this.m_fixtureB.GetShape() : null, b.m_xf);
     };
-    k.inherit(d, k.Dynamics.Contacts.b2Contact);
-    d.prototype.__super = k.Dynamics.Contacts.b2Contact.prototype;
+    l.inherit(d, l.Dynamics.Contacts.b2Contact);
+    d.prototype.__super = l.Dynamics.Contacts.b2Contact.prototype;
     d.b2PolyAndEdgeContact = function () {
-      k.Dynamics.Contacts.b2Contact.b2Contact.apply(this, arguments);
+      l.Dynamics.Contacts.b2Contact.b2Contact.apply(this, arguments);
     };
     d.Create = function () {
       return new d();
@@ -4992,8 +4992,8 @@ var _globalExport;
     d.Destroy = function () {};
     d.prototype.Reset = function (a, e) {
       this.__super.Reset.call(this, a, e);
-      Q.b2Assert(a.GetType() == m.e_polygonShape);
-      Q.b2Assert(e.GetType() == m.e_edgeShape);
+      Q.b2Assert(a.GetType() == p.e_polygonShape);
+      Q.b2Assert(e.GetType() == p.e_edgeShape);
     };
     d.prototype.Evaluate = function () {
       var a = this.m_fixtureA.GetBody(),
@@ -5001,10 +5001,10 @@ var _globalExport;
       this.b2CollidePolyAndEdge(this.m_manifold, this.m_fixtureA.GetShape() instanceof n ? this.m_fixtureA.GetShape() : null, a.m_xf, this.m_fixtureB.GetShape() instanceof b ? this.m_fixtureB.GetShape() : null, e.m_xf);
     };
     d.prototype.b2CollidePolyAndEdge = function () {};
-    k.inherit(P, k.Dynamics.Contacts.b2Contact);
-    P.prototype.__super = k.Dynamics.Contacts.b2Contact.prototype;
+    l.inherit(P, l.Dynamics.Contacts.b2Contact);
+    P.prototype.__super = l.Dynamics.Contacts.b2Contact.prototype;
     P.b2PolygonContact = function () {
-      k.Dynamics.Contacts.b2Contact.b2Contact.apply(this, arguments);
+      l.Dynamics.Contacts.b2Contact.b2Contact.apply(this, arguments);
     };
     P.Create = function () {
       return new P();
@@ -5016,16 +5016,16 @@ var _globalExport;
     P.prototype.Evaluate = function () {
       var a = this.m_fixtureA.GetBody(),
         e = this.m_fixtureB.GetBody();
-      M.CollidePolygons(this.m_manifold, this.m_fixtureA.GetShape() instanceof n ? this.m_fixtureA.GetShape() : null, a.m_xf, this.m_fixtureB.GetShape() instanceof n ? this.m_fixtureB.GetShape() : null, e.m_xf);
+      L.CollidePolygons(this.m_manifold, this.m_fixtureA.GetShape() instanceof n ? this.m_fixtureA.GetShape() : null, a.m_xf, this.m_fixtureB.GetShape() instanceof n ? this.m_fixtureB.GetShape() : null, e.m_xf);
     };
-    G.b2PositionSolverManifold = function () {};
-    G.prototype.b2PositionSolverManifold = function () {
+    H.b2PositionSolverManifold = function () {};
+    H.prototype.b2PositionSolverManifold = function () {
       this.m_normal = new I();
-      this.m_separations = new N(Q.b2_maxManifoldPoints);
+      this.m_separations = new M(Q.b2_maxManifoldPoints);
       this.m_points = new D(Q.b2_maxManifoldPoints);
       for (var a = 0; a < Q.b2_maxManifoldPoints; a++) this.m_points[a] = new I();
     };
-    G.prototype.Initialize = function (a) {
+    H.prototype.Initialize = function (a) {
       Q.b2Assert(0 < a.pointCount);
       switch (a.type) {
         case R.e_circles:
@@ -5039,8 +5039,8 @@ var _globalExport;
           e = a.bodyB.m_xf.position.y + (e.col1.y * b.x + e.col2.y * b.y);
           b = f - r;
           var d = e - c;
-          var g = b * b + d * d;
-          g > Number.MIN_VALUE * Number.MIN_VALUE ? (g = Math.sqrt(g), this.m_normal.x = b / g, this.m_normal.y = d / g) : (this.m_normal.x = 1, this.m_normal.y = 0);
+          var h = b * b + d * d;
+          h > Number.MIN_VALUE * Number.MIN_VALUE ? (h = Math.sqrt(h), this.m_normal.x = b / h, this.m_normal.y = d / h) : (this.m_normal.x = 1, this.m_normal.y = 0);
           this.m_points[0].x = .5 * (r + f);
           this.m_points[0].y = .5 * (c + e);
           this.m_separations[0] = b * this.m_normal.x + d * this.m_normal.y - a.radius;
@@ -5072,27 +5072,27 @@ var _globalExport;
           this.m_normal.y *= -1;
       }
     };
-    k.postDefs.push(function () {
-      k.Dynamics.Contacts.b2PositionSolverManifold.circlePointA = new I();
-      k.Dynamics.Contacts.b2PositionSolverManifold.circlePointB = new I();
+    l.postDefs.push(function () {
+      l.Dynamics.Contacts.b2PositionSolverManifold.circlePointA = new I();
+      l.Dynamics.Contacts.b2PositionSolverManifold.circlePointB = new I();
     });
   })();
   (function () {
-    var a = k.Common.Math.b2Mat22,
-      b = k.Common.Math.b2Math,
-      n = k.Common.Math.b2Vec2,
-      m = k.Common.b2Color,
-      p = k.Dynamics.Controllers.b2BuoyancyController,
-      g = k.Dynamics.Controllers.b2ConstantAccelController,
-      y = k.Dynamics.Controllers.b2ConstantForceController,
-      h = k.Dynamics.Controllers.b2Controller,
-      w = k.Dynamics.Controllers.b2ControllerEdge,
-      O = k.Dynamics.Controllers.b2GravityController,
-      L = k.Dynamics.Controllers.b2TensorDampingController;
-    k.inherit(p, k.Dynamics.Controllers.b2Controller);
-    p.prototype.__super = k.Dynamics.Controllers.b2Controller.prototype;
-    p.b2BuoyancyController = function () {
-      k.Dynamics.Controllers.b2Controller.b2Controller.apply(this, arguments);
+    var a = l.Common.Math.b2Mat22,
+      b = l.Common.Math.b2Math,
+      n = l.Common.Math.b2Vec2,
+      p = l.Common.b2Color,
+      h = l.Dynamics.Controllers.b2BuoyancyController,
+      g = l.Dynamics.Controllers.b2ConstantAccelController,
+      u = l.Dynamics.Controllers.b2ConstantForceController,
+      m = l.Dynamics.Controllers.b2Controller,
+      w = l.Dynamics.Controllers.b2ControllerEdge,
+      O = l.Dynamics.Controllers.b2GravityController,
+      K = l.Dynamics.Controllers.b2TensorDampingController;
+    l.inherit(h, l.Dynamics.Controllers.b2Controller);
+    h.prototype.__super = l.Dynamics.Controllers.b2Controller.prototype;
+    h.b2BuoyancyController = function () {
+      l.Dynamics.Controllers.b2Controller.b2Controller.apply(this, arguments);
       this.normal = new n(0, -1);
       this.density = this.offset = 0;
       this.velocity = new n(0, 0);
@@ -5102,70 +5102,70 @@ var _globalExport;
       this.useWorldGravity = !0;
       this.gravity = null;
     };
-    p.prototype.Step = function () {
+    h.prototype.Step = function () {
       if (this.m_bodyList) {
         this.useWorldGravity && (this.gravity = this.GetWorld().GetGravity().Copy());
         for (var a = this.m_bodyList; a; a = a.nextBody) {
           var b = a.body;
           if (0 != b.IsAwake()) {
-            for (var g = new n(), m = new n(), h = 0, d = 0, p = b.GetFixtureList(); p; p = p.GetNext()) {
-              var w = new n(),
-                y = p.GetShape().ComputeSubmergedArea(this.normal, this.offset, b.GetTransform(), w);
-              h += y;
-              g.x += y * w.x;
-              g.y += y * w.y;
-              d += 1 * y;
-              m.x += y * w.x;
-              m.y += y * w.y;
+            for (var h = new n(), g = new n(), p = 0, d = 0, m = b.GetFixtureList(); m; m = m.GetNext()) {
+              var u = new n(),
+                w = m.GetShape().ComputeSubmergedArea(this.normal, this.offset, b.GetTransform(), u);
+              p += w;
+              h.x += w * u.x;
+              h.y += w * u.y;
+              d += 1 * w;
+              g.x += w * u.x;
+              g.y += w * u.y;
             }
-            g.x /= h;
-            g.y /= h;
-            m.x /= d;
-            m.y /= d;
-            h < Number.MIN_VALUE || (d = this.gravity.GetNegative(), d.Multiply(this.density * h), b.ApplyForce(d, m), m = b.GetLinearVelocityFromWorldPoint(g), m.Subtract(this.velocity), m.Multiply(-this.linearDrag * h), b.ApplyForce(m, g), b.ApplyTorque(-b.GetInertia() / b.GetMass() * h * b.GetAngularVelocity() * this.angularDrag));
+            h.x /= p;
+            h.y /= p;
+            g.x /= d;
+            g.y /= d;
+            p < Number.MIN_VALUE || (d = this.gravity.GetNegative(), d.Multiply(this.density * p), b.ApplyForce(d, g), g = b.GetLinearVelocityFromWorldPoint(h), g.Subtract(this.velocity), g.Multiply(-this.linearDrag * p), b.ApplyForce(g, h), b.ApplyTorque(-b.GetInertia() / b.GetMass() * p * b.GetAngularVelocity() * this.angularDrag));
           }
         }
       }
     };
-    p.prototype.Draw = function (a) {
+    h.prototype.Draw = function (a) {
       var b = new n(),
-        g = new n();
+        h = new n();
       b.x = this.normal.x * this.offset + 1E3 * this.normal.y;
       b.y = this.normal.y * this.offset - 1E3 * this.normal.x;
-      g.x = this.normal.x * this.offset - 1E3 * this.normal.y;
-      g.y = this.normal.y * this.offset + 1E3 * this.normal.x;
-      var h = new m(0, 0, 1);
-      a.DrawSegment(b, g, h);
+      h.x = this.normal.x * this.offset - 1E3 * this.normal.y;
+      h.y = this.normal.y * this.offset + 1E3 * this.normal.x;
+      var g = new p(0, 0, 1);
+      a.DrawSegment(b, h, g);
     };
-    k.inherit(g, k.Dynamics.Controllers.b2Controller);
-    g.prototype.__super = k.Dynamics.Controllers.b2Controller.prototype;
+    l.inherit(g, l.Dynamics.Controllers.b2Controller);
+    g.prototype.__super = l.Dynamics.Controllers.b2Controller.prototype;
     g.b2ConstantAccelController = function () {
-      k.Dynamics.Controllers.b2Controller.b2Controller.apply(this, arguments);
+      l.Dynamics.Controllers.b2Controller.b2Controller.apply(this, arguments);
       this.A = new n(0, 0);
     };
     g.prototype.Step = function (a) {
       a = new n(this.A.x * a.dt, this.A.y * a.dt);
       for (var b = this.m_bodyList; b; b = b.nextBody) {
-        var g = b.body;
-        g.IsAwake() && g.SetLinearVelocity(new n(g.GetLinearVelocity().x + a.x, g.GetLinearVelocity().y + a.y));
+        var h = b.body;
+        h.IsAwake() && h.SetLinearVelocity(new n(h.GetLinearVelocity().x + a.x, h.GetLinearVelocity().y + a.y));
       }
     };
-    k.inherit(y, k.Dynamics.Controllers.b2Controller);
-    y.prototype.__super = k.Dynamics.Controllers.b2Controller.prototype;
-    y.b2ConstantForceController = function () {
-      k.Dynamics.Controllers.b2Controller.b2Controller.apply(this, arguments);
+    l.inherit(u, l.Dynamics.Controllers.b2Controller);
+    u.prototype.__super = l.Dynamics.Controllers.b2Controller.prototype;
+    u.b2ConstantForceController = function () {
+      l.Dynamics.Controllers.b2Controller.b2Controller.apply(this, arguments);
       this.F = new n(0, 0);
     };
-    y.prototype.Step = function () {
+    u.prototype.Step = function () {
       for (var a = this.m_bodyList; a; a = a.nextBody) {
         var b = a.body;
         b.IsAwake() && b.ApplyForce(this.F, b.GetWorldCenter());
       }
     };
-    h.b2Controller = function () {};
-    h.prototype.Step = function () {};
-    h.prototype.Draw = function () {};
-    h.prototype.AddBody = function (a) {
+    m.b2Controller = function () {};
+    m.prototype.Step = function () {};
+    m.prototype.Draw = function () {};
+    m.prototype.AddBody = function (a) {
       var b = new w();
       b.controller = this;
       b.body = a;
@@ -5180,7 +5180,7 @@ var _globalExport;
       b.nextController && (b.nextController.prevController = b);
       a.m_controllerCount++;
     };
-    h.prototype.RemoveBody = function (a) {
+    m.prototype.RemoveBody = function (a) {
       for (var b = a.m_controllerList; b && b.controller != this;) b = b.nextController;
       b.prevBody && (b.prevBody.nextBody = b.nextBody);
       b.nextBody && (b.nextBody.prevBody = b.prevBody);
@@ -5191,50 +5191,50 @@ var _globalExport;
       a.m_controllerCount--;
       this.m_bodyCount--;
     };
-    h.prototype.Clear = function () {
+    m.prototype.Clear = function () {
       for (; this.m_bodyList;) this.RemoveBody(this.m_bodyList.body);
     };
-    h.prototype.GetNext = function () {
+    m.prototype.GetNext = function () {
       return this.m_next;
     };
-    h.prototype.GetWorld = function () {
+    m.prototype.GetWorld = function () {
       return this.m_world;
     };
-    h.prototype.GetBodyList = function () {
+    m.prototype.GetBodyList = function () {
       return this.m_bodyList;
     };
     w.b2ControllerEdge = function () {};
-    k.inherit(O, k.Dynamics.Controllers.b2Controller);
-    O.prototype.__super = k.Dynamics.Controllers.b2Controller.prototype;
+    l.inherit(O, l.Dynamics.Controllers.b2Controller);
+    O.prototype.__super = l.Dynamics.Controllers.b2Controller.prototype;
     O.b2GravityController = function () {
-      k.Dynamics.Controllers.b2Controller.b2Controller.apply(this, arguments);
+      l.Dynamics.Controllers.b2Controller.b2Controller.apply(this, arguments);
       this.G = 1;
       this.invSqr = !0;
     };
     O.prototype.Step = function () {
       var a, b;
       if (this.invSqr) for (a = this.m_bodyList; a; a = a.nextBody) {
-        var g = a.body;
-        var m = g.GetWorldCenter();
-        var h = g.GetMass();
+        var h = a.body;
+        var g = h.GetWorldCenter();
+        var p = h.GetMass();
         for (b = this.m_bodyList; b != a; b = b.nextBody) {
           var d = b.body;
-          var p = d.GetWorldCenter();
-          var w = p.x - m.x;
-          var y = p.y - m.y;
-          var H = w * w + y * y;
-          H < Number.MIN_VALUE || (w = new n(w, y), w.Multiply(this.G / H / Math.sqrt(H) * h * d.GetMass()), g.IsAwake() && g.ApplyForce(w, m), w.Multiply(-1), d.IsAwake() && d.ApplyForce(w, p));
+          var m = d.GetWorldCenter();
+          var u = m.x - g.x;
+          var w = m.y - g.y;
+          var C = u * u + w * w;
+          C < Number.MIN_VALUE || (u = new n(u, w), u.Multiply(this.G / C / Math.sqrt(C) * p * d.GetMass()), h.IsAwake() && h.ApplyForce(u, g), u.Multiply(-1), d.IsAwake() && d.ApplyForce(u, m));
         }
-      } else for (a = this.m_bodyList; a; a = a.nextBody) for (g = a.body, m = g.GetWorldCenter(), h = g.GetMass(), b = this.m_bodyList; b != a; b = b.nextBody) d = b.body, p = d.GetWorldCenter(), w = p.x - m.x, y = p.y - m.y, H = w * w + y * y, H < Number.MIN_VALUE || (w = new n(w, y), w.Multiply(this.G / H * h * d.GetMass()), g.IsAwake() && g.ApplyForce(w, m), w.Multiply(-1), d.IsAwake() && d.ApplyForce(w, p));
+      } else for (a = this.m_bodyList; a; a = a.nextBody) for (h = a.body, g = h.GetWorldCenter(), p = h.GetMass(), b = this.m_bodyList; b != a; b = b.nextBody) d = b.body, m = d.GetWorldCenter(), u = m.x - g.x, w = m.y - g.y, C = u * u + w * w, C < Number.MIN_VALUE || (u = new n(u, w), u.Multiply(this.G / C * p * d.GetMass()), h.IsAwake() && h.ApplyForce(u, g), u.Multiply(-1), d.IsAwake() && d.ApplyForce(u, m));
     };
-    k.inherit(L, k.Dynamics.Controllers.b2Controller);
-    L.prototype.__super = k.Dynamics.Controllers.b2Controller.prototype;
-    L.b2TensorDampingController = function () {
-      k.Dynamics.Controllers.b2Controller.b2Controller.apply(this, arguments);
+    l.inherit(K, l.Dynamics.Controllers.b2Controller);
+    K.prototype.__super = l.Dynamics.Controllers.b2Controller.prototype;
+    K.b2TensorDampingController = function () {
+      l.Dynamics.Controllers.b2Controller.b2Controller.apply(this, arguments);
       this.T = new a();
       this.maxTimestep = 0;
     };
-    L.prototype.SetAxisAligned = function (a, b) {
+    K.prototype.SetAxisAligned = function (a, b) {
       void 0 === a && (a = 0);
       void 0 === b && (b = 0);
       this.T.col1.x = -a;
@@ -5243,92 +5243,92 @@ var _globalExport;
       this.T.col2.y = -b;
       this.maxTimestep = 0 < a || 0 < b ? 1 / Math.max(a, b) : 0;
     };
-    L.prototype.Step = function (a) {
+    K.prototype.Step = function (a) {
       a = a.dt;
       if (!(a <= Number.MIN_VALUE)) {
         a > this.maxTimestep && 0 < this.maxTimestep && (a = this.maxTimestep);
-        for (var g = this.m_bodyList; g; g = g.nextBody) {
-          var m = g.body;
-          if (m.IsAwake()) {
-            var h = m.GetWorldVector(b.MulMV(this.T, m.GetLocalVector(m.GetLinearVelocity())));
-            m.SetLinearVelocity(new n(m.GetLinearVelocity().x + h.x * a, m.GetLinearVelocity().y + h.y * a));
+        for (var h = this.m_bodyList; h; h = h.nextBody) {
+          var g = h.body;
+          if (g.IsAwake()) {
+            var p = g.GetWorldVector(b.MulMV(this.T, g.GetLocalVector(g.GetLinearVelocity())));
+            g.SetLinearVelocity(new n(g.GetLinearVelocity().x + p.x * a, g.GetLinearVelocity().y + p.y * a));
           }
         }
       }
     };
   })();
   (function () {
-    var a = k.Common.b2Settings,
-      b = k.Common.Math.b2Mat22,
-      n = k.Common.Math.b2Mat33,
-      m = k.Common.Math.b2Math,
-      p = k.Common.Math.b2Vec2,
-      g = k.Common.Math.b2Vec3,
-      y = k.Dynamics.Joints.b2DistanceJoint,
-      h = k.Dynamics.Joints.b2DistanceJointDef,
-      w = k.Dynamics.Joints.b2FrictionJoint,
-      O = k.Dynamics.Joints.b2FrictionJointDef,
-      L = k.Dynamics.Joints.b2GearJoint,
-      z = k.Dynamics.Joints.b2GearJointDef,
-      B = k.Dynamics.Joints.b2Jacobian,
-      x = k.Dynamics.Joints.b2Joint,
-      S = k.Dynamics.Joints.b2JointDef,
-      T = k.Dynamics.Joints.b2JointEdge,
-      d = k.Dynamics.Joints.b2LineJoint,
-      P = k.Dynamics.Joints.b2LineJointDef,
-      G = k.Dynamics.Joints.b2MouseJoint,
-      J = k.Dynamics.Joints.b2MouseJointDef,
-      H = k.Dynamics.Joints.b2PrismaticJoint,
-      Q = k.Dynamics.Joints.b2PrismaticJointDef,
-      C = k.Dynamics.Joints.b2PulleyJoint,
-      V = k.Dynamics.Joints.b2PulleyJointDef,
-      I = k.Dynamics.Joints.b2RevoluteJoint,
-      M = k.Dynamics.Joints.b2RevoluteJointDef,
-      W = k.Dynamics.Joints.b2WeldJoint,
-      R = k.Dynamics.Joints.b2WeldJointDef;
-    k.inherit(y, k.Dynamics.Joints.b2Joint);
-    y.prototype.__super = k.Dynamics.Joints.b2Joint.prototype;
-    y.b2DistanceJoint = function () {
-      k.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
-      this.m_localAnchor1 = new p();
-      this.m_localAnchor2 = new p();
-      this.m_u = new p();
+    var a = l.Common.b2Settings,
+      b = l.Common.Math.b2Mat22,
+      n = l.Common.Math.b2Mat33,
+      p = l.Common.Math.b2Math,
+      h = l.Common.Math.b2Vec2,
+      g = l.Common.Math.b2Vec3,
+      u = l.Dynamics.Joints.b2DistanceJoint,
+      m = l.Dynamics.Joints.b2DistanceJointDef,
+      w = l.Dynamics.Joints.b2FrictionJoint,
+      O = l.Dynamics.Joints.b2FrictionJointDef,
+      K = l.Dynamics.Joints.b2GearJoint,
+      G = l.Dynamics.Joints.b2GearJointDef,
+      A = l.Dynamics.Joints.b2Jacobian,
+      x = l.Dynamics.Joints.b2Joint,
+      S = l.Dynamics.Joints.b2JointDef,
+      T = l.Dynamics.Joints.b2JointEdge,
+      d = l.Dynamics.Joints.b2LineJoint,
+      P = l.Dynamics.Joints.b2LineJointDef,
+      H = l.Dynamics.Joints.b2MouseJoint,
+      J = l.Dynamics.Joints.b2MouseJointDef,
+      C = l.Dynamics.Joints.b2PrismaticJoint,
+      Q = l.Dynamics.Joints.b2PrismaticJointDef,
+      B = l.Dynamics.Joints.b2PulleyJoint,
+      V = l.Dynamics.Joints.b2PulleyJointDef,
+      I = l.Dynamics.Joints.b2RevoluteJoint,
+      L = l.Dynamics.Joints.b2RevoluteJointDef,
+      W = l.Dynamics.Joints.b2WeldJoint,
+      R = l.Dynamics.Joints.b2WeldJointDef;
+    l.inherit(u, l.Dynamics.Joints.b2Joint);
+    u.prototype.__super = l.Dynamics.Joints.b2Joint.prototype;
+    u.b2DistanceJoint = function () {
+      l.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
+      this.m_localAnchor1 = new h();
+      this.m_localAnchor2 = new h();
+      this.m_u = new h();
     };
-    y.prototype.GetAnchorA = function () {
+    u.prototype.GetAnchorA = function () {
       return this.m_bodyA.GetWorldPoint(this.m_localAnchor1);
     };
-    y.prototype.GetAnchorB = function () {
+    u.prototype.GetAnchorB = function () {
       return this.m_bodyB.GetWorldPoint(this.m_localAnchor2);
     };
-    y.prototype.GetReactionForce = function (a) {
+    u.prototype.GetReactionForce = function (a) {
       void 0 === a && (a = 0);
-      return new p(a * this.m_impulse * this.m_u.x, a * this.m_impulse * this.m_u.y);
+      return new h(a * this.m_impulse * this.m_u.x, a * this.m_impulse * this.m_u.y);
     };
-    y.prototype.GetReactionTorque = function () {
+    u.prototype.GetReactionTorque = function () {
       return 0;
     };
-    y.prototype.GetLength = function () {
+    u.prototype.GetLength = function () {
       return this.m_length;
     };
-    y.prototype.SetLength = function (a) {
+    u.prototype.SetLength = function (a) {
       void 0 === a && (a = 0);
       this.m_length = a;
     };
-    y.prototype.GetFrequency = function () {
+    u.prototype.GetFrequency = function () {
       return this.m_frequencyHz;
     };
-    y.prototype.SetFrequency = function (a) {
+    u.prototype.SetFrequency = function (a) {
       void 0 === a && (a = 0);
       this.m_frequencyHz = a;
     };
-    y.prototype.GetDampingRatio = function () {
+    u.prototype.GetDampingRatio = function () {
       return this.m_dampingRatio;
     };
-    y.prototype.SetDampingRatio = function (a) {
+    u.prototype.SetDampingRatio = function (a) {
       void 0 === a && (a = 0);
       this.m_dampingRatio = a;
     };
-    y.prototype.b2DistanceJoint = function (a) {
+    u.prototype.b2DistanceJoint = function (a) {
       this.__super.b2Joint.call(this, a);
       this.m_localAnchor1.SetV(a.localAnchorA);
       this.m_localAnchor2.SetV(a.localAnchorB);
@@ -5337,118 +5337,118 @@ var _globalExport;
       this.m_dampingRatio = a.dampingRatio;
       this.m_bias = this.m_gamma = this.m_impulse = 0;
     };
-    y.prototype.InitVelocityConstraints = function (e) {
+    u.prototype.InitVelocityConstraints = function (e) {
       var b = this.m_bodyA,
         d = this.m_bodyB;
       var f = b.m_xf.R;
-      var g = this.m_localAnchor1.x - b.m_sweep.localCenter.x,
-        m = this.m_localAnchor1.y - b.m_sweep.localCenter.y;
-      var h = f.col1.x * g + f.col2.x * m;
-      m = f.col1.y * g + f.col2.y * m;
-      g = h;
+      var h = this.m_localAnchor1.x - b.m_sweep.localCenter.x,
+        g = this.m_localAnchor1.y - b.m_sweep.localCenter.y;
+      var p = f.col1.x * h + f.col2.x * g;
+      g = f.col1.y * h + f.col2.y * g;
+      h = p;
       f = d.m_xf.R;
       var c = this.m_localAnchor2.x - d.m_sweep.localCenter.x,
-        l = this.m_localAnchor2.y - d.m_sweep.localCenter.y;
-      h = f.col1.x * c + f.col2.x * l;
-      l = f.col1.y * c + f.col2.y * l;
-      c = h;
-      this.m_u.x = d.m_sweep.c.x + c - b.m_sweep.c.x - g;
-      this.m_u.y = d.m_sweep.c.y + l - b.m_sweep.c.y - m;
-      h = Math.sqrt(this.m_u.x * this.m_u.x + this.m_u.y * this.m_u.y);
-      h > a.b2_linearSlop ? this.m_u.Multiply(1 / h) : this.m_u.SetZero();
-      f = g * this.m_u.y - m * this.m_u.x;
-      var u = c * this.m_u.y - l * this.m_u.x;
-      f = b.m_invMass + b.m_invI * f * f + d.m_invMass + d.m_invI * u * u;
+        k = this.m_localAnchor2.y - d.m_sweep.localCenter.y;
+      p = f.col1.x * c + f.col2.x * k;
+      k = f.col1.y * c + f.col2.y * k;
+      c = p;
+      this.m_u.x = d.m_sweep.c.x + c - b.m_sweep.c.x - h;
+      this.m_u.y = d.m_sweep.c.y + k - b.m_sweep.c.y - g;
+      p = Math.sqrt(this.m_u.x * this.m_u.x + this.m_u.y * this.m_u.y);
+      p > a.b2_linearSlop ? this.m_u.Multiply(1 / p) : this.m_u.SetZero();
+      f = h * this.m_u.y - g * this.m_u.x;
+      var v = c * this.m_u.y - k * this.m_u.x;
+      f = b.m_invMass + b.m_invI * f * f + d.m_invMass + d.m_invI * v * v;
       this.m_mass = 0 != f ? 1 / f : 0;
       if (0 < this.m_frequencyHz) {
-        h -= this.m_length;
-        u = 2 * Math.PI * this.m_frequencyHz;
-        var q = this.m_mass * u * u;
-        this.m_gamma = e.dt * (2 * this.m_mass * this.m_dampingRatio * u + e.dt * q);
+        p -= this.m_length;
+        v = 2 * Math.PI * this.m_frequencyHz;
+        var q = this.m_mass * v * v;
+        this.m_gamma = e.dt * (2 * this.m_mass * this.m_dampingRatio * v + e.dt * q);
         this.m_gamma = 0 != this.m_gamma ? 1 / this.m_gamma : 0;
-        this.m_bias = h * e.dt * q * this.m_gamma;
+        this.m_bias = p * e.dt * q * this.m_gamma;
         this.m_mass = f + this.m_gamma;
         this.m_mass = 0 != this.m_mass ? 1 / this.m_mass : 0;
       }
-      e.warmStarting ? (this.m_impulse *= e.dtRatio, e = this.m_impulse * this.m_u.x, f = this.m_impulse * this.m_u.y, b.m_linearVelocity.x -= b.m_invMass * e, b.m_linearVelocity.y -= b.m_invMass * f, b.m_angularVelocity -= b.m_invI * (g * f - m * e), d.m_linearVelocity.x += d.m_invMass * e, d.m_linearVelocity.y += d.m_invMass * f, d.m_angularVelocity += d.m_invI * (c * f - l * e)) : this.m_impulse = 0;
+      e.warmStarting ? (this.m_impulse *= e.dtRatio, e = this.m_impulse * this.m_u.x, f = this.m_impulse * this.m_u.y, b.m_linearVelocity.x -= b.m_invMass * e, b.m_linearVelocity.y -= b.m_invMass * f, b.m_angularVelocity -= b.m_invI * (h * f - g * e), d.m_linearVelocity.x += d.m_invMass * e, d.m_linearVelocity.y += d.m_invMass * f, d.m_angularVelocity += d.m_invI * (c * f - k * e)) : this.m_impulse = 0;
     };
-    y.prototype.SolveVelocityConstraints = function () {
+    u.prototype.SolveVelocityConstraints = function () {
       var a = this.m_bodyA,
         b = this.m_bodyB;
       var d = a.m_xf.R;
       var f = this.m_localAnchor1.x - a.m_sweep.localCenter.x,
-        g = this.m_localAnchor1.y - a.m_sweep.localCenter.y,
-        m = d.col1.x * f + d.col2.x * g;
-      g = d.col1.y * f + d.col2.y * g;
-      f = m;
+        h = this.m_localAnchor1.y - a.m_sweep.localCenter.y,
+        g = d.col1.x * f + d.col2.x * h;
+      h = d.col1.y * f + d.col2.y * h;
+      f = g;
       d = b.m_xf.R;
-      var h = this.m_localAnchor2.x - b.m_sweep.localCenter.x,
+      var p = this.m_localAnchor2.x - b.m_sweep.localCenter.x,
         c = this.m_localAnchor2.y - b.m_sweep.localCenter.y;
-      m = d.col1.x * h + d.col2.x * c;
-      c = d.col1.y * h + d.col2.y * c;
-      h = m;
-      m = -this.m_mass * (this.m_u.x * (b.m_linearVelocity.x + -b.m_angularVelocity * c - (a.m_linearVelocity.x + -a.m_angularVelocity * g)) + this.m_u.y * (b.m_linearVelocity.y + b.m_angularVelocity * h - (a.m_linearVelocity.y + a.m_angularVelocity * f)) + this.m_bias + this.m_gamma * this.m_impulse);
-      this.m_impulse += m;
-      d = m * this.m_u.x;
-      m *= this.m_u.y;
+      g = d.col1.x * p + d.col2.x * c;
+      c = d.col1.y * p + d.col2.y * c;
+      p = g;
+      g = -this.m_mass * (this.m_u.x * (b.m_linearVelocity.x + -b.m_angularVelocity * c - (a.m_linearVelocity.x + -a.m_angularVelocity * h)) + this.m_u.y * (b.m_linearVelocity.y + b.m_angularVelocity * p - (a.m_linearVelocity.y + a.m_angularVelocity * f)) + this.m_bias + this.m_gamma * this.m_impulse);
+      this.m_impulse += g;
+      d = g * this.m_u.x;
+      g *= this.m_u.y;
       a.m_linearVelocity.x -= a.m_invMass * d;
-      a.m_linearVelocity.y -= a.m_invMass * m;
-      a.m_angularVelocity -= a.m_invI * (f * m - g * d);
+      a.m_linearVelocity.y -= a.m_invMass * g;
+      a.m_angularVelocity -= a.m_invI * (f * g - h * d);
       b.m_linearVelocity.x += b.m_invMass * d;
-      b.m_linearVelocity.y += b.m_invMass * m;
-      b.m_angularVelocity += b.m_invI * (h * m - c * d);
+      b.m_linearVelocity.y += b.m_invMass * g;
+      b.m_angularVelocity += b.m_invI * (p * g - c * d);
     };
-    y.prototype.SolvePositionConstraints = function () {
+    u.prototype.SolvePositionConstraints = function () {
       if (0 < this.m_frequencyHz) return !0;
       var e = this.m_bodyA,
         b = this.m_bodyB;
       var d = e.m_xf.R;
       var f = this.m_localAnchor1.x - e.m_sweep.localCenter.x,
-        g = this.m_localAnchor1.y - e.m_sweep.localCenter.y,
-        h = d.col1.x * f + d.col2.x * g;
-      g = d.col1.y * f + d.col2.y * g;
-      f = h;
+        h = this.m_localAnchor1.y - e.m_sweep.localCenter.y,
+        g = d.col1.x * f + d.col2.x * h;
+      h = d.col1.y * f + d.col2.y * h;
+      f = g;
       d = b.m_xf.R;
-      var n = this.m_localAnchor2.x - b.m_sweep.localCenter.x,
+      var m = this.m_localAnchor2.x - b.m_sweep.localCenter.x,
         c = this.m_localAnchor2.y - b.m_sweep.localCenter.y;
-      h = d.col1.x * n + d.col2.x * c;
-      c = d.col1.y * n + d.col2.y * c;
-      n = h;
-      h = b.m_sweep.c.x + n - e.m_sweep.c.x - f;
-      var l = b.m_sweep.c.y + c - e.m_sweep.c.y - g;
-      d = Math.sqrt(h * h + l * l);
-      h /= d;
-      l /= d;
+      g = d.col1.x * m + d.col2.x * c;
+      c = d.col1.y * m + d.col2.y * c;
+      m = g;
+      g = b.m_sweep.c.x + m - e.m_sweep.c.x - f;
+      var k = b.m_sweep.c.y + c - e.m_sweep.c.y - h;
+      d = Math.sqrt(g * g + k * k);
+      g /= d;
+      k /= d;
       d -= this.m_length;
-      d = m.Clamp(d, -a.b2_maxLinearCorrection, a.b2_maxLinearCorrection);
-      var u = -this.m_mass * d;
-      this.m_u.Set(h, l);
-      h = u * this.m_u.x;
-      l = u * this.m_u.y;
-      e.m_sweep.c.x -= e.m_invMass * h;
-      e.m_sweep.c.y -= e.m_invMass * l;
-      e.m_sweep.a -= e.m_invI * (f * l - g * h);
-      b.m_sweep.c.x += b.m_invMass * h;
-      b.m_sweep.c.y += b.m_invMass * l;
-      b.m_sweep.a += b.m_invI * (n * l - c * h);
+      d = p.Clamp(d, -a.b2_maxLinearCorrection, a.b2_maxLinearCorrection);
+      var v = -this.m_mass * d;
+      this.m_u.Set(g, k);
+      g = v * this.m_u.x;
+      k = v * this.m_u.y;
+      e.m_sweep.c.x -= e.m_invMass * g;
+      e.m_sweep.c.y -= e.m_invMass * k;
+      e.m_sweep.a -= e.m_invI * (f * k - h * g);
+      b.m_sweep.c.x += b.m_invMass * g;
+      b.m_sweep.c.y += b.m_invMass * k;
+      b.m_sweep.a += b.m_invI * (m * k - c * g);
       e.SynchronizeTransform();
       b.SynchronizeTransform();
-      return m.Abs(d) < a.b2_linearSlop;
+      return p.Abs(d) < a.b2_linearSlop;
     };
-    k.inherit(h, k.Dynamics.Joints.b2JointDef);
-    h.prototype.__super = k.Dynamics.Joints.b2JointDef.prototype;
-    h.b2DistanceJointDef = function () {
-      k.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
-      this.localAnchorA = new p();
-      this.localAnchorB = new p();
+    l.inherit(m, l.Dynamics.Joints.b2JointDef);
+    m.prototype.__super = l.Dynamics.Joints.b2JointDef.prototype;
+    m.b2DistanceJointDef = function () {
+      l.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
+      this.localAnchorA = new h();
+      this.localAnchorB = new h();
     };
-    h.prototype.b2DistanceJointDef = function () {
+    m.prototype.b2DistanceJointDef = function () {
       this.__super.b2JointDef.call(this);
       this.type = x.e_distanceJoint;
       this.length = 1;
       this.dampingRatio = this.frequencyHz = 0;
     };
-    h.prototype.Initialize = function (a, b, d, f) {
+    m.prototype.Initialize = function (a, b, d, f) {
       this.bodyA = a;
       this.bodyB = b;
       this.localAnchorA.SetV(this.bodyA.GetLocalPoint(d));
@@ -5458,14 +5458,14 @@ var _globalExport;
       this.length = Math.sqrt(a * a + d * d);
       this.dampingRatio = this.frequencyHz = 0;
     };
-    k.inherit(w, k.Dynamics.Joints.b2Joint);
-    w.prototype.__super = k.Dynamics.Joints.b2Joint.prototype;
+    l.inherit(w, l.Dynamics.Joints.b2Joint);
+    w.prototype.__super = l.Dynamics.Joints.b2Joint.prototype;
     w.b2FrictionJoint = function () {
-      k.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
-      this.m_localAnchorA = new p();
-      this.m_localAnchorB = new p();
+      l.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
+      this.m_localAnchorA = new h();
+      this.m_localAnchorB = new h();
       this.m_linearMass = new b();
-      this.m_linearImpulse = new p();
+      this.m_linearImpulse = new h();
     };
     w.prototype.GetAnchorA = function () {
       return this.m_bodyA.GetWorldPoint(this.m_localAnchorA);
@@ -5475,7 +5475,7 @@ var _globalExport;
     };
     w.prototype.GetReactionForce = function (a) {
       void 0 === a && (a = 0);
-      return new p(a * this.m_linearImpulse.x, a * this.m_linearImpulse.y);
+      return new h(a * this.m_linearImpulse.x, a * this.m_linearImpulse.y);
     };
     w.prototype.GetReactionTorque = function (a) {
       void 0 === a && (a = 0);
@@ -5510,38 +5510,38 @@ var _globalExport;
       var e = this.m_bodyA,
         d = this.m_bodyB;
       var f = e.m_xf.R;
-      var g = this.m_localAnchorA.x - e.m_sweep.localCenter.x,
-        m = this.m_localAnchorA.y - e.m_sweep.localCenter.y;
-      var h = f.col1.x * g + f.col2.x * m;
-      m = f.col1.y * g + f.col2.y * m;
-      g = h;
+      var h = this.m_localAnchorA.x - e.m_sweep.localCenter.x,
+        g = this.m_localAnchorA.y - e.m_sweep.localCenter.y;
+      var p = f.col1.x * h + f.col2.x * g;
+      g = f.col1.y * h + f.col2.y * g;
+      h = p;
       f = d.m_xf.R;
       var c = this.m_localAnchorB.x - d.m_sweep.localCenter.x,
-        l = this.m_localAnchorB.y - d.m_sweep.localCenter.y;
-      h = f.col1.x * c + f.col2.x * l;
-      l = f.col1.y * c + f.col2.y * l;
-      c = h;
+        k = this.m_localAnchorB.y - d.m_sweep.localCenter.y;
+      p = f.col1.x * c + f.col2.x * k;
+      k = f.col1.y * c + f.col2.y * k;
+      c = p;
       f = e.m_invMass;
-      h = d.m_invMass;
-      var u = e.m_invI,
+      p = d.m_invMass;
+      var m = e.m_invI,
         q = d.m_invI,
         n = new b();
-      n.col1.x = f + h;
+      n.col1.x = f + p;
       n.col2.x = 0;
       n.col1.y = 0;
-      n.col2.y = f + h;
-      n.col1.x += u * m * m;
-      n.col2.x += -u * g * m;
-      n.col1.y += -u * g * m;
-      n.col2.y += u * g * g;
-      n.col1.x += q * l * l;
-      n.col2.x += -q * c * l;
-      n.col1.y += -q * c * l;
+      n.col2.y = f + p;
+      n.col1.x += m * g * g;
+      n.col2.x += -m * h * g;
+      n.col1.y += -m * h * g;
+      n.col2.y += m * h * h;
+      n.col1.x += q * k * k;
+      n.col2.x += -q * c * k;
+      n.col1.y += -q * c * k;
       n.col2.y += q * c * c;
       n.GetInverse(this.m_linearMass);
-      this.m_angularMass = u + q;
+      this.m_angularMass = m + q;
       0 < this.m_angularMass && (this.m_angularMass = 1 / this.m_angularMass);
-      a.warmStarting ? (this.m_linearImpulse.x *= a.dtRatio, this.m_linearImpulse.y *= a.dtRatio, this.m_angularImpulse *= a.dtRatio, a = this.m_linearImpulse, e.m_linearVelocity.x -= f * a.x, e.m_linearVelocity.y -= f * a.y, e.m_angularVelocity -= u * (g * a.y - m * a.x + this.m_angularImpulse), d.m_linearVelocity.x += h * a.x, d.m_linearVelocity.y += h * a.y, d.m_angularVelocity += q * (c * a.y - l * a.x + this.m_angularImpulse)) : (this.m_linearImpulse.SetZero(), this.m_angularImpulse = 0);
+      a.warmStarting ? (this.m_linearImpulse.x *= a.dtRatio, this.m_linearImpulse.y *= a.dtRatio, this.m_angularImpulse *= a.dtRatio, a = this.m_linearImpulse, e.m_linearVelocity.x -= f * a.x, e.m_linearVelocity.y -= f * a.y, e.m_angularVelocity -= m * (h * a.y - g * a.x + this.m_angularImpulse), d.m_linearVelocity.x += p * a.x, d.m_linearVelocity.y += p * a.y, d.m_angularVelocity += q * (c * a.y - k * a.x + this.m_angularImpulse)) : (this.m_linearImpulse.SetZero(), this.m_angularImpulse = 0);
     };
     w.prototype.SolveVelocityConstraints = function (a) {
       var e = this.m_bodyA,
@@ -5549,54 +5549,54 @@ var _globalExport;
         f = e.m_linearVelocity,
         d = e.m_angularVelocity,
         g = b.m_linearVelocity,
-        h = b.m_angularVelocity,
+        n = b.m_angularVelocity,
         c = e.m_invMass,
-        l = b.m_invMass,
-        n = e.m_invI,
+        k = b.m_invMass,
+        m = e.m_invI,
         q = b.m_invI;
       var t = e.m_xf.R;
-      var w = this.m_localAnchorA.x - e.m_sweep.localCenter.x,
-        x = this.m_localAnchorA.y - e.m_sweep.localCenter.y;
-      var y = t.col1.x * w + t.col2.x * x;
-      x = t.col1.y * w + t.col2.y * x;
-      w = y;
+      var u = this.m_localAnchorA.x - e.m_sweep.localCenter.x,
+        w = this.m_localAnchorA.y - e.m_sweep.localCenter.y;
+      var x = t.col1.x * u + t.col2.x * w;
+      w = t.col1.y * u + t.col2.y * w;
+      u = x;
       t = b.m_xf.R;
-      var z = this.m_localAnchorB.x - b.m_sweep.localCenter.x,
+      var A = this.m_localAnchorB.x - b.m_sweep.localCenter.x,
         B = this.m_localAnchorB.y - b.m_sweep.localCenter.y;
-      y = t.col1.x * z + t.col2.x * B;
-      B = t.col1.y * z + t.col2.y * B;
-      z = y;
-      y = -this.m_angularMass * (h - d);
+      x = t.col1.x * A + t.col2.x * B;
+      B = t.col1.y * A + t.col2.y * B;
+      A = x;
+      x = -this.m_angularMass * (n - d);
       var C = this.m_angularImpulse;
       t = a.dt * this.m_maxTorque;
-      this.m_angularImpulse = m.Clamp(this.m_angularImpulse + y, -t, t);
-      y = this.m_angularImpulse - C;
-      d -= n * y;
-      h += q * y;
-      t = m.MulMV(this.m_linearMass, new p(-(g.x - h * B - f.x + d * x), -(g.y + h * z - f.y - d * w)));
-      y = this.m_linearImpulse.Copy();
+      this.m_angularImpulse = p.Clamp(this.m_angularImpulse + x, -t, t);
+      x = this.m_angularImpulse - C;
+      d -= m * x;
+      n += q * x;
+      t = p.MulMV(this.m_linearMass, new h(-(g.x - n * B - f.x + d * w), -(g.y + n * A - f.y - d * u)));
+      x = this.m_linearImpulse.Copy();
       this.m_linearImpulse.Add(t);
       t = a.dt * this.m_maxForce;
       this.m_linearImpulse.LengthSquared() > t * t && (this.m_linearImpulse.Normalize(), this.m_linearImpulse.Multiply(t));
-      t = m.SubtractVV(this.m_linearImpulse, y);
+      t = p.SubtractVV(this.m_linearImpulse, x);
       f.x -= c * t.x;
       f.y -= c * t.y;
-      d -= n * (w * t.y - x * t.x);
-      g.x += l * t.x;
-      g.y += l * t.y;
-      h += q * (z * t.y - B * t.x);
+      d -= m * (u * t.y - w * t.x);
+      g.x += k * t.x;
+      g.y += k * t.y;
+      n += q * (A * t.y - B * t.x);
       e.m_angularVelocity = d;
-      b.m_angularVelocity = h;
+      b.m_angularVelocity = n;
     };
     w.prototype.SolvePositionConstraints = function () {
       return !0;
     };
-    k.inherit(O, k.Dynamics.Joints.b2JointDef);
-    O.prototype.__super = k.Dynamics.Joints.b2JointDef.prototype;
+    l.inherit(O, l.Dynamics.Joints.b2JointDef);
+    O.prototype.__super = l.Dynamics.Joints.b2JointDef.prototype;
     O.b2FrictionJointDef = function () {
-      k.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
-      this.localAnchorA = new p();
-      this.localAnchorB = new p();
+      l.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
+      this.localAnchorA = new h();
+      this.localAnchorB = new h();
     };
     O.prototype.b2FrictionJointDef = function () {
       this.__super.b2JointDef.call(this);
@@ -5609,27 +5609,27 @@ var _globalExport;
       this.localAnchorA.SetV(this.bodyA.GetLocalPoint(d));
       this.localAnchorB.SetV(this.bodyB.GetLocalPoint(d));
     };
-    k.inherit(L, k.Dynamics.Joints.b2Joint);
-    L.prototype.__super = k.Dynamics.Joints.b2Joint.prototype;
-    L.b2GearJoint = function () {
-      k.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
-      this.m_groundAnchor1 = new p();
-      this.m_groundAnchor2 = new p();
-      this.m_localAnchor1 = new p();
-      this.m_localAnchor2 = new p();
-      this.m_J = new B();
+    l.inherit(K, l.Dynamics.Joints.b2Joint);
+    K.prototype.__super = l.Dynamics.Joints.b2Joint.prototype;
+    K.b2GearJoint = function () {
+      l.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
+      this.m_groundAnchor1 = new h();
+      this.m_groundAnchor2 = new h();
+      this.m_localAnchor1 = new h();
+      this.m_localAnchor2 = new h();
+      this.m_J = new A();
     };
-    L.prototype.GetAnchorA = function () {
+    K.prototype.GetAnchorA = function () {
       return this.m_bodyA.GetWorldPoint(this.m_localAnchor1);
     };
-    L.prototype.GetAnchorB = function () {
+    K.prototype.GetAnchorB = function () {
       return this.m_bodyB.GetWorldPoint(this.m_localAnchor2);
     };
-    L.prototype.GetReactionForce = function (a) {
+    K.prototype.GetReactionForce = function (a) {
       void 0 === a && (a = 0);
-      return new p(a * this.m_impulse * this.m_J.linearB.x, a * this.m_impulse * this.m_J.linearB.y);
+      return new h(a * this.m_impulse * this.m_J.linearB.x, a * this.m_impulse * this.m_J.linearB.y);
     };
-    L.prototype.GetReactionTorque = function (a) {
+    K.prototype.GetReactionTorque = function (a) {
       void 0 === a && (a = 0);
       var e = this.m_bodyB.m_xf.R,
         b = this.m_localAnchor1.x - this.m_bodyB.m_sweep.localCenter.x,
@@ -5638,55 +5638,55 @@ var _globalExport;
       f = e.col1.y * b + e.col2.y * f;
       return a * (this.m_impulse * this.m_J.angularB - d * this.m_impulse * this.m_J.linearB.y + f * this.m_impulse * this.m_J.linearB.x);
     };
-    L.prototype.GetRatio = function () {
+    K.prototype.GetRatio = function () {
       return this.m_ratio;
     };
-    L.prototype.SetRatio = function (a) {
+    K.prototype.SetRatio = function (a) {
       void 0 === a && (a = 0);
       this.m_ratio = a;
     };
-    L.prototype.b2GearJoint = function (a) {
+    K.prototype.b2GearJoint = function (a) {
       this.__super.b2Joint.call(this, a);
       var e = parseInt(a.joint1.m_type),
         b = parseInt(a.joint2.m_type);
       this.m_prismatic2 = this.m_revolute2 = this.m_prismatic1 = this.m_revolute1 = null;
       this.m_ground1 = a.joint1.GetBodyA();
       this.m_bodyA = a.joint1.GetBodyB();
-      e == x.e_revoluteJoint ? (this.m_revolute1 = a.joint1 instanceof I ? a.joint1 : null, this.m_groundAnchor1.SetV(this.m_revolute1.m_localAnchor1), this.m_localAnchor1.SetV(this.m_revolute1.m_localAnchor2), e = this.m_revolute1.GetJointAngle()) : (this.m_prismatic1 = a.joint1 instanceof H ? a.joint1 : null, this.m_groundAnchor1.SetV(this.m_prismatic1.m_localAnchor1), this.m_localAnchor1.SetV(this.m_prismatic1.m_localAnchor2), e = this.m_prismatic1.GetJointTranslation());
+      e == x.e_revoluteJoint ? (this.m_revolute1 = a.joint1 instanceof I ? a.joint1 : null, this.m_groundAnchor1.SetV(this.m_revolute1.m_localAnchor1), this.m_localAnchor1.SetV(this.m_revolute1.m_localAnchor2), e = this.m_revolute1.GetJointAngle()) : (this.m_prismatic1 = a.joint1 instanceof C ? a.joint1 : null, this.m_groundAnchor1.SetV(this.m_prismatic1.m_localAnchor1), this.m_localAnchor1.SetV(this.m_prismatic1.m_localAnchor2), e = this.m_prismatic1.GetJointTranslation());
       this.m_ground2 = a.joint2.GetBodyA();
       this.m_bodyB = a.joint2.GetBodyB();
-      b == x.e_revoluteJoint ? (this.m_revolute2 = a.joint2 instanceof I ? a.joint2 : null, this.m_groundAnchor2.SetV(this.m_revolute2.m_localAnchor1), this.m_localAnchor2.SetV(this.m_revolute2.m_localAnchor2), b = this.m_revolute2.GetJointAngle()) : (this.m_prismatic2 = a.joint2 instanceof H ? a.joint2 : null, this.m_groundAnchor2.SetV(this.m_prismatic2.m_localAnchor1), this.m_localAnchor2.SetV(this.m_prismatic2.m_localAnchor2), b = this.m_prismatic2.GetJointTranslation());
+      b == x.e_revoluteJoint ? (this.m_revolute2 = a.joint2 instanceof I ? a.joint2 : null, this.m_groundAnchor2.SetV(this.m_revolute2.m_localAnchor1), this.m_localAnchor2.SetV(this.m_revolute2.m_localAnchor2), b = this.m_revolute2.GetJointAngle()) : (this.m_prismatic2 = a.joint2 instanceof C ? a.joint2 : null, this.m_groundAnchor2.SetV(this.m_prismatic2.m_localAnchor1), this.m_localAnchor2.SetV(this.m_prismatic2.m_localAnchor2), b = this.m_prismatic2.GetJointTranslation());
       this.m_ratio = a.ratio;
       this.m_constant = e + this.m_ratio * b;
       this.m_impulse = 0;
     };
-    L.prototype.InitVelocityConstraints = function (a) {
+    K.prototype.InitVelocityConstraints = function (a) {
       var e = this.m_ground1,
         b = this.m_ground2,
         f = this.m_bodyA,
         d = this.m_bodyB,
-        g = 0;
+        h = 0;
       this.m_J.SetZero();
-      if (this.m_revolute1) this.m_J.angularA = -1, g += f.m_invI;else {
-        var m = e.m_xf.R;
+      if (this.m_revolute1) this.m_J.angularA = -1, h += f.m_invI;else {
+        var g = e.m_xf.R;
         var c = this.m_prismatic1.m_localXAxis1;
-        e = m.col1.x * c.x + m.col2.x * c.y;
-        c = m.col1.y * c.x + m.col2.y * c.y;
-        m = f.m_xf.R;
-        var l = this.m_localAnchor1.x - f.m_sweep.localCenter.x;
-        var h = this.m_localAnchor1.y - f.m_sweep.localCenter.y;
-        var q = m.col1.x * l + m.col2.x * h;
-        h = m.col1.y * l + m.col2.y * h;
-        m = q * c - h * e;
+        e = g.col1.x * c.x + g.col2.x * c.y;
+        c = g.col1.y * c.x + g.col2.y * c.y;
+        g = f.m_xf.R;
+        var k = this.m_localAnchor1.x - f.m_sweep.localCenter.x;
+        var p = this.m_localAnchor1.y - f.m_sweep.localCenter.y;
+        var q = g.col1.x * k + g.col2.x * p;
+        p = g.col1.y * k + g.col2.y * p;
+        g = q * c - p * e;
         this.m_J.linearA.Set(-e, -c);
-        this.m_J.angularA = -m;
-        g += f.m_invMass + f.m_invI * m * m;
+        this.m_J.angularA = -g;
+        h += f.m_invMass + f.m_invI * g * g;
       }
-      this.m_revolute2 ? (this.m_J.angularB = -this.m_ratio, g += this.m_ratio * this.m_ratio * d.m_invI) : (m = b.m_xf.R, c = this.m_prismatic2.m_localXAxis1, e = m.col1.x * c.x + m.col2.x * c.y, c = m.col1.y * c.x + m.col2.y * c.y, m = d.m_xf.R, l = this.m_localAnchor2.x - d.m_sweep.localCenter.x, h = this.m_localAnchor2.y - d.m_sweep.localCenter.y, q = m.col1.x * l + m.col2.x * h, h = m.col1.y * l + m.col2.y * h, m = q * c - h * e, this.m_J.linearB.Set(-this.m_ratio * e, -this.m_ratio * c), this.m_J.angularB = -this.m_ratio * m, g += this.m_ratio * this.m_ratio * (d.m_invMass + d.m_invI * m * m));
-      this.m_mass = 0 < g ? 1 / g : 0;
+      this.m_revolute2 ? (this.m_J.angularB = -this.m_ratio, h += this.m_ratio * this.m_ratio * d.m_invI) : (g = b.m_xf.R, c = this.m_prismatic2.m_localXAxis1, e = g.col1.x * c.x + g.col2.x * c.y, c = g.col1.y * c.x + g.col2.y * c.y, g = d.m_xf.R, k = this.m_localAnchor2.x - d.m_sweep.localCenter.x, p = this.m_localAnchor2.y - d.m_sweep.localCenter.y, q = g.col1.x * k + g.col2.x * p, p = g.col1.y * k + g.col2.y * p, g = q * c - p * e, this.m_J.linearB.Set(-this.m_ratio * e, -this.m_ratio * c), this.m_J.angularB = -this.m_ratio * g, h += this.m_ratio * this.m_ratio * (d.m_invMass + d.m_invI * g * g));
+      this.m_mass = 0 < h ? 1 / h : 0;
       a.warmStarting ? (f.m_linearVelocity.x += f.m_invMass * this.m_impulse * this.m_J.linearA.x, f.m_linearVelocity.y += f.m_invMass * this.m_impulse * this.m_J.linearA.y, f.m_angularVelocity += f.m_invI * this.m_impulse * this.m_J.angularA, d.m_linearVelocity.x += d.m_invMass * this.m_impulse * this.m_J.linearB.x, d.m_linearVelocity.y += d.m_invMass * this.m_impulse * this.m_J.linearB.y, d.m_angularVelocity += d.m_invI * this.m_impulse * this.m_J.angularB) : this.m_impulse = 0;
     };
-    L.prototype.SolveVelocityConstraints = function () {
+    K.prototype.SolveVelocityConstraints = function () {
       var a = this.m_bodyA,
         b = this.m_bodyB,
         d = this.m_J.Compute(a.m_linearVelocity, a.m_angularVelocity, b.m_linearVelocity, b.m_angularVelocity);
@@ -5699,7 +5699,7 @@ var _globalExport;
       b.m_linearVelocity.y += b.m_invMass * d * this.m_J.linearB.y;
       b.m_angularVelocity += b.m_invI * d * this.m_J.angularB;
     };
-    L.prototype.SolvePositionConstraints = function () {
+    K.prototype.SolvePositionConstraints = function () {
       var e = this.m_bodyA,
         b = this.m_bodyB;
       var d = this.m_revolute1 ? this.m_revolute1.GetJointAngle() : this.m_prismatic1.GetJointTranslation();
@@ -5715,28 +5715,28 @@ var _globalExport;
       b.SynchronizeTransform();
       return 0 < a.b2_linearSlop;
     };
-    k.inherit(z, k.Dynamics.Joints.b2JointDef);
-    z.prototype.__super = k.Dynamics.Joints.b2JointDef.prototype;
-    z.b2GearJointDef = function () {
-      k.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
+    l.inherit(G, l.Dynamics.Joints.b2JointDef);
+    G.prototype.__super = l.Dynamics.Joints.b2JointDef.prototype;
+    G.b2GearJointDef = function () {
+      l.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
     };
-    z.prototype.b2GearJointDef = function () {
+    G.prototype.b2GearJointDef = function () {
       this.__super.b2JointDef.call(this);
       this.type = x.e_gearJoint;
       this.joint2 = this.joint1 = null;
       this.ratio = 1;
     };
-    B.b2Jacobian = function () {
-      this.linearA = new p();
-      this.linearB = new p();
+    A.b2Jacobian = function () {
+      this.linearA = new h();
+      this.linearB = new h();
     };
-    B.prototype.SetZero = function () {
+    A.prototype.SetZero = function () {
       this.linearA.SetZero();
       this.angularA = 0;
       this.linearB.SetZero();
       this.angularB = 0;
     };
-    B.prototype.Set = function (a, b, d, f) {
+    A.prototype.Set = function (a, b, d, f) {
       void 0 === b && (b = 0);
       void 0 === f && (f = 0);
       this.linearA.SetV(a);
@@ -5744,7 +5744,7 @@ var _globalExport;
       this.linearB.SetV(d);
       this.angularB = f;
     };
-    B.prototype.Compute = function (a, b, d, f) {
+    A.prototype.Compute = function (a, b, d, f) {
       void 0 === b && (b = 0);
       void 0 === f && (f = 0);
       return this.linearA.x * a.x + this.linearA.y * a.y + this.angularA * b + (this.linearB.x * d.x + this.linearB.y * d.y) + this.angularB * f;
@@ -5752,8 +5752,8 @@ var _globalExport;
     x.b2Joint = function () {
       this.m_edgeA = new T();
       this.m_edgeB = new T();
-      this.m_localCenterA = new p();
-      this.m_localCenterB = new p();
+      this.m_localCenterA = new h();
+      this.m_localCenterB = new h();
     };
     x.prototype.GetType = function () {
       return this.m_type;
@@ -5792,22 +5792,22 @@ var _globalExport;
       var e = null;
       switch (a.type) {
         case x.e_distanceJoint:
-          e = new y(a instanceof h ? a : null);
+          e = new u(a instanceof m ? a : null);
           break;
         case x.e_mouseJoint:
-          e = new G(a instanceof J ? a : null);
+          e = new H(a instanceof J ? a : null);
           break;
         case x.e_prismaticJoint:
-          e = new H(a instanceof Q ? a : null);
+          e = new C(a instanceof Q ? a : null);
           break;
         case x.e_revoluteJoint:
-          e = new I(a instanceof M ? a : null);
+          e = new I(a instanceof L ? a : null);
           break;
         case x.e_pulleyJoint:
-          e = new C(a instanceof V ? a : null);
+          e = new B(a instanceof V ? a : null);
           break;
         case x.e_gearJoint:
-          e = new L(a instanceof z ? a : null);
+          e = new K(a instanceof G ? a : null);
           break;
         case x.e_lineJoint:
           e = new d(a instanceof P ? a : null);
@@ -5837,21 +5837,21 @@ var _globalExport;
     x.prototype.SolvePositionConstraints = function () {
       return !1;
     };
-    k.postDefs.push(function () {
-      k.Dynamics.Joints.b2Joint.e_unknownJoint = 0;
-      k.Dynamics.Joints.b2Joint.e_revoluteJoint = 1;
-      k.Dynamics.Joints.b2Joint.e_prismaticJoint = 2;
-      k.Dynamics.Joints.b2Joint.e_distanceJoint = 3;
-      k.Dynamics.Joints.b2Joint.e_pulleyJoint = 4;
-      k.Dynamics.Joints.b2Joint.e_mouseJoint = 5;
-      k.Dynamics.Joints.b2Joint.e_gearJoint = 6;
-      k.Dynamics.Joints.b2Joint.e_lineJoint = 7;
-      k.Dynamics.Joints.b2Joint.e_weldJoint = 8;
-      k.Dynamics.Joints.b2Joint.e_frictionJoint = 9;
-      k.Dynamics.Joints.b2Joint.e_inactiveLimit = 0;
-      k.Dynamics.Joints.b2Joint.e_atLowerLimit = 1;
-      k.Dynamics.Joints.b2Joint.e_atUpperLimit = 2;
-      k.Dynamics.Joints.b2Joint.e_equalLimits = 3;
+    l.postDefs.push(function () {
+      l.Dynamics.Joints.b2Joint.e_unknownJoint = 0;
+      l.Dynamics.Joints.b2Joint.e_revoluteJoint = 1;
+      l.Dynamics.Joints.b2Joint.e_prismaticJoint = 2;
+      l.Dynamics.Joints.b2Joint.e_distanceJoint = 3;
+      l.Dynamics.Joints.b2Joint.e_pulleyJoint = 4;
+      l.Dynamics.Joints.b2Joint.e_mouseJoint = 5;
+      l.Dynamics.Joints.b2Joint.e_gearJoint = 6;
+      l.Dynamics.Joints.b2Joint.e_lineJoint = 7;
+      l.Dynamics.Joints.b2Joint.e_weldJoint = 8;
+      l.Dynamics.Joints.b2Joint.e_frictionJoint = 9;
+      l.Dynamics.Joints.b2Joint.e_inactiveLimit = 0;
+      l.Dynamics.Joints.b2Joint.e_atLowerLimit = 1;
+      l.Dynamics.Joints.b2Joint.e_atUpperLimit = 2;
+      l.Dynamics.Joints.b2Joint.e_equalLimits = 3;
     });
     S.b2JointDef = function () {};
     S.prototype.b2JointDef = function () {
@@ -5860,18 +5860,18 @@ var _globalExport;
       this.collideConnected = !1;
     };
     T.b2JointEdge = function () {};
-    k.inherit(d, k.Dynamics.Joints.b2Joint);
-    d.prototype.__super = k.Dynamics.Joints.b2Joint.prototype;
+    l.inherit(d, l.Dynamics.Joints.b2Joint);
+    d.prototype.__super = l.Dynamics.Joints.b2Joint.prototype;
     d.b2LineJoint = function () {
-      k.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
-      this.m_localAnchor1 = new p();
-      this.m_localAnchor2 = new p();
-      this.m_localXAxis1 = new p();
-      this.m_localYAxis1 = new p();
-      this.m_axis = new p();
-      this.m_perp = new p();
+      l.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
+      this.m_localAnchor1 = new h();
+      this.m_localAnchor2 = new h();
+      this.m_localXAxis1 = new h();
+      this.m_localYAxis1 = new h();
+      this.m_axis = new h();
+      this.m_perp = new h();
       this.m_K = new b();
-      this.m_impulse = new p();
+      this.m_impulse = new h();
     };
     d.prototype.GetAnchorA = function () {
       return this.m_bodyA.GetWorldPoint(this.m_localAnchor1);
@@ -5881,7 +5881,7 @@ var _globalExport;
     };
     d.prototype.GetReactionForce = function (a) {
       void 0 === a && (a = 0);
-      return new p(a * (this.m_impulse.x * this.m_perp.x + (this.m_motorImpulse + this.m_impulse.y) * this.m_axis.x), a * (this.m_impulse.x * this.m_perp.y + (this.m_motorImpulse + this.m_impulse.y) * this.m_axis.y));
+      return new h(a * (this.m_impulse.x * this.m_perp.x + (this.m_motorImpulse + this.m_impulse.y) * this.m_axis.x), a * (this.m_impulse.x * this.m_perp.y + (this.m_motorImpulse + this.m_impulse.y) * this.m_axis.y));
     };
     d.prototype.GetReactionTorque = function (a) {
       void 0 === a && (a = 0);
@@ -5903,23 +5903,23 @@ var _globalExport;
       var d = a.m_xf.R;
       var f = this.m_localAnchor1.x - a.m_sweep.localCenter.x,
         g = this.m_localAnchor1.y - a.m_sweep.localCenter.y,
-        m = d.col1.x * f + d.col2.x * g;
+        h = d.col1.x * f + d.col2.x * g;
       g = d.col1.y * f + d.col2.y * g;
-      f = m;
+      f = h;
       d = b.m_xf.R;
-      var h = this.m_localAnchor2.x - b.m_sweep.localCenter.x,
+      var p = this.m_localAnchor2.x - b.m_sweep.localCenter.x,
         c = this.m_localAnchor2.y - b.m_sweep.localCenter.y;
-      m = d.col1.x * h + d.col2.x * c;
-      c = d.col1.y * h + d.col2.y * c;
-      h = m;
-      d = b.m_sweep.c.x + h - (a.m_sweep.c.x + f);
-      m = b.m_sweep.c.y + c - (a.m_sweep.c.y + g);
-      var l = a.GetWorldVector(this.m_localXAxis1),
+      h = d.col1.x * p + d.col2.x * c;
+      c = d.col1.y * p + d.col2.y * c;
+      p = h;
+      d = b.m_sweep.c.x + p - (a.m_sweep.c.x + f);
+      h = b.m_sweep.c.y + c - (a.m_sweep.c.y + g);
+      var k = a.GetWorldVector(this.m_localXAxis1),
         n = a.m_linearVelocity,
         q = b.m_linearVelocity;
       a = a.m_angularVelocity;
       b = b.m_angularVelocity;
-      return d * -a * l.y + m * a * l.x + (l.x * (q.x + -b * c - n.x - -a * g) + l.y * (q.y + b * h - n.y - a * f));
+      return d * -a * k.y + h * a * k.x + (k.x * (q.x + -b * c - n.x - -a * g) + k.y * (q.y + b * p - n.y - a * f));
     };
     d.prototype.IsLimitEnabled = function () {
       return this.m_enableLimit;
@@ -5991,151 +5991,151 @@ var _globalExport;
       this.m_axis.SetZero();
       this.m_perp.SetZero();
     };
-    d.prototype.InitVelocityConstraints = function (e) {
-      var b = this.m_bodyA,
+    d.prototype.InitVelocityConstraints = function (b) {
+      var e = this.m_bodyA,
         d = this.m_bodyB;
-      this.m_localCenterA.SetV(b.GetLocalCenter());
+      this.m_localCenterA.SetV(e.GetLocalCenter());
       this.m_localCenterB.SetV(d.GetLocalCenter());
-      var f = b.GetTransform();
+      var f = e.GetTransform();
       d.GetTransform();
-      var g = b.m_xf.R;
+      var g = e.m_xf.R;
       var h = this.m_localAnchor1.x - this.m_localCenterA.x,
         n = this.m_localAnchor1.y - this.m_localCenterA.y;
       var c = g.col1.x * h + g.col2.x * n;
       n = g.col1.y * h + g.col2.y * n;
       h = c;
       g = d.m_xf.R;
-      var l = this.m_localAnchor2.x - this.m_localCenterB.x,
-        p = this.m_localAnchor2.y - this.m_localCenterB.y;
-      c = g.col1.x * l + g.col2.x * p;
-      p = g.col1.y * l + g.col2.y * p;
-      l = c;
-      g = d.m_sweep.c.x + l - b.m_sweep.c.x - h;
-      c = d.m_sweep.c.y + p - b.m_sweep.c.y - n;
-      this.m_invMassA = b.m_invMass;
+      var k = this.m_localAnchor2.x - this.m_localCenterB.x,
+        m = this.m_localAnchor2.y - this.m_localCenterB.y;
+      c = g.col1.x * k + g.col2.x * m;
+      m = g.col1.y * k + g.col2.y * m;
+      k = c;
+      g = d.m_sweep.c.x + k - e.m_sweep.c.x - h;
+      c = d.m_sweep.c.y + m - e.m_sweep.c.y - n;
+      this.m_invMassA = e.m_invMass;
       this.m_invMassB = d.m_invMass;
-      this.m_invIA = b.m_invI;
+      this.m_invIA = e.m_invI;
       this.m_invIB = d.m_invI;
-      this.m_axis.SetV(m.MulMV(f.R, this.m_localXAxis1));
+      this.m_axis.SetV(p.MulMV(f.R, this.m_localXAxis1));
       this.m_a1 = (g + h) * this.m_axis.y - (c + n) * this.m_axis.x;
-      this.m_a2 = l * this.m_axis.y - p * this.m_axis.x;
+      this.m_a2 = k * this.m_axis.y - m * this.m_axis.x;
       this.m_motorMass = this.m_invMassA + this.m_invMassB + this.m_invIA * this.m_a1 * this.m_a1 + this.m_invIB * this.m_a2 * this.m_a2;
       this.m_motorMass = this.m_motorMass > Number.MIN_VALUE ? 1 / this.m_motorMass : 0;
-      this.m_perp.SetV(m.MulMV(f.R, this.m_localYAxis1));
+      this.m_perp.SetV(p.MulMV(f.R, this.m_localYAxis1));
       this.m_s1 = (g + h) * this.m_perp.y - (c + n) * this.m_perp.x;
-      this.m_s2 = l * this.m_perp.y - p * this.m_perp.x;
+      this.m_s2 = k * this.m_perp.y - m * this.m_perp.x;
       f = this.m_invMassA;
       h = this.m_invMassB;
       n = this.m_invIA;
-      l = this.m_invIB;
-      this.m_K.col1.x = f + h + n * this.m_s1 * this.m_s1 + l * this.m_s2 * this.m_s2;
-      this.m_K.col1.y = n * this.m_s1 * this.m_a1 + l * this.m_s2 * this.m_a2;
+      k = this.m_invIB;
+      this.m_K.col1.x = f + h + n * this.m_s1 * this.m_s1 + k * this.m_s2 * this.m_s2;
+      this.m_K.col1.y = n * this.m_s1 * this.m_a1 + k * this.m_s2 * this.m_a2;
       this.m_K.col2.x = this.m_K.col1.y;
-      this.m_K.col2.y = f + h + n * this.m_a1 * this.m_a1 + l * this.m_a2 * this.m_a2;
-      this.m_enableLimit ? (g = this.m_axis.x * g + this.m_axis.y * c, m.Abs(this.m_upperTranslation - this.m_lowerTranslation) < 2 * a.b2_linearSlop ? this.m_limitState = x.e_equalLimits : g <= this.m_lowerTranslation ? this.m_limitState != x.e_atLowerLimit && (this.m_limitState = x.e_atLowerLimit, this.m_impulse.y = 0) : g >= this.m_upperTranslation ? this.m_limitState != x.e_atUpperLimit && (this.m_limitState = x.e_atUpperLimit, this.m_impulse.y = 0) : (this.m_limitState = x.e_inactiveLimit, this.m_impulse.y = 0)) : this.m_limitState = x.e_inactiveLimit;
+      this.m_K.col2.y = f + h + n * this.m_a1 * this.m_a1 + k * this.m_a2 * this.m_a2;
+      this.m_enableLimit ? (g = this.m_axis.x * g + this.m_axis.y * c, p.Abs(this.m_upperTranslation - this.m_lowerTranslation) < 2 * a.b2_linearSlop ? this.m_limitState = x.e_equalLimits : g <= this.m_lowerTranslation ? this.m_limitState != x.e_atLowerLimit && (this.m_limitState = x.e_atLowerLimit, this.m_impulse.y = 0) : g >= this.m_upperTranslation ? this.m_limitState != x.e_atUpperLimit && (this.m_limitState = x.e_atUpperLimit, this.m_impulse.y = 0) : (this.m_limitState = x.e_inactiveLimit, this.m_impulse.y = 0)) : this.m_limitState = x.e_inactiveLimit;
       0 == this.m_enableMotor && (this.m_motorImpulse = 0);
-      e.warmStarting ? (this.m_impulse.x *= e.dtRatio, this.m_impulse.y *= e.dtRatio, this.m_motorImpulse *= e.dtRatio, e = this.m_impulse.x * this.m_perp.x + (this.m_motorImpulse + this.m_impulse.y) * this.m_axis.x, g = this.m_impulse.x * this.m_perp.y + (this.m_motorImpulse + this.m_impulse.y) * this.m_axis.y, c = this.m_impulse.x * this.m_s1 + (this.m_motorImpulse + this.m_impulse.y) * this.m_a1, f = this.m_impulse.x * this.m_s2 + (this.m_motorImpulse + this.m_impulse.y) * this.m_a2, b.m_linearVelocity.x -= this.m_invMassA * e, b.m_linearVelocity.y -= this.m_invMassA * g, b.m_angularVelocity -= this.m_invIA * c, d.m_linearVelocity.x += this.m_invMassB * e, d.m_linearVelocity.y += this.m_invMassB * g, d.m_angularVelocity += this.m_invIB * f) : (this.m_impulse.SetZero(), this.m_motorImpulse = 0);
+      b.warmStarting ? (this.m_impulse.x *= b.dtRatio, this.m_impulse.y *= b.dtRatio, this.m_motorImpulse *= b.dtRatio, b = this.m_impulse.x * this.m_perp.x + (this.m_motorImpulse + this.m_impulse.y) * this.m_axis.x, g = this.m_impulse.x * this.m_perp.y + (this.m_motorImpulse + this.m_impulse.y) * this.m_axis.y, c = this.m_impulse.x * this.m_s1 + (this.m_motorImpulse + this.m_impulse.y) * this.m_a1, f = this.m_impulse.x * this.m_s2 + (this.m_motorImpulse + this.m_impulse.y) * this.m_a2, e.m_linearVelocity.x -= this.m_invMassA * b, e.m_linearVelocity.y -= this.m_invMassA * g, e.m_angularVelocity -= this.m_invIA * c, d.m_linearVelocity.x += this.m_invMassB * b, d.m_linearVelocity.y += this.m_invMassB * g, d.m_angularVelocity += this.m_invIB * f) : (this.m_impulse.SetZero(), this.m_motorImpulse = 0);
     };
     d.prototype.SolveVelocityConstraints = function (a) {
-      var e = this.m_bodyA,
-        b = this.m_bodyB,
-        f = e.m_linearVelocity,
-        d = e.m_angularVelocity,
-        g = b.m_linearVelocity,
-        h = b.m_angularVelocity;
+      var b = this.m_bodyA,
+        e = this.m_bodyB,
+        f = b.m_linearVelocity,
+        d = b.m_angularVelocity,
+        g = e.m_linearVelocity,
+        n = e.m_angularVelocity;
       if (this.m_enableMotor && this.m_limitState != x.e_equalLimits) {
-        var c = this.m_motorMass * (this.m_motorSpeed - (this.m_axis.x * (g.x - f.x) + this.m_axis.y * (g.y - f.y) + this.m_a2 * h - this.m_a1 * d));
-        var l = this.m_motorImpulse;
+        var c = this.m_motorMass * (this.m_motorSpeed - (this.m_axis.x * (g.x - f.x) + this.m_axis.y * (g.y - f.y) + this.m_a2 * n - this.m_a1 * d));
+        var k = this.m_motorImpulse;
         a = a.dt * this.m_maxMotorForce;
-        this.m_motorImpulse = m.Clamp(this.m_motorImpulse + c, -a, a);
-        c = this.m_motorImpulse - l;
-        l = c * this.m_axis.x;
+        this.m_motorImpulse = p.Clamp(this.m_motorImpulse + c, -a, a);
+        c = this.m_motorImpulse - k;
+        k = c * this.m_axis.x;
         a = c * this.m_axis.y;
-        var n = c * this.m_a1;
+        var m = c * this.m_a1;
         c *= this.m_a2;
-        f.x -= this.m_invMassA * l;
+        f.x -= this.m_invMassA * k;
         f.y -= this.m_invMassA * a;
-        d -= this.m_invIA * n;
-        g.x += this.m_invMassB * l;
+        d -= this.m_invIA * m;
+        g.x += this.m_invMassB * k;
         g.y += this.m_invMassB * a;
-        h += this.m_invIB * c;
+        n += this.m_invIB * c;
       }
-      a = this.m_perp.x * (g.x - f.x) + this.m_perp.y * (g.y - f.y) + this.m_s2 * h - this.m_s1 * d;
-      this.m_enableLimit && this.m_limitState != x.e_inactiveLimit ? (n = this.m_axis.x * (g.x - f.x) + this.m_axis.y * (g.y - f.y) + this.m_a2 * h - this.m_a1 * d, l = this.m_impulse.Copy(), c = this.m_K.Solve(new p(), -a, -n), this.m_impulse.Add(c), this.m_limitState == x.e_atLowerLimit ? this.m_impulse.y = m.Max(this.m_impulse.y, 0) : this.m_limitState == x.e_atUpperLimit && (this.m_impulse.y = m.Min(this.m_impulse.y, 0)), a = -a - (this.m_impulse.y - l.y) * this.m_K.col2.x, this.m_impulse.x = 0 != this.m_K.col1.x ? a / this.m_K.col1.x + l.x : l.x, c.x = this.m_impulse.x - l.x, c.y = this.m_impulse.y - l.y, l = c.x * this.m_perp.x + c.y * this.m_axis.x, a = c.x * this.m_perp.y + c.y * this.m_axis.y, n = c.x * this.m_s1 + c.y * this.m_a1, c = c.x * this.m_s2 + c.y * this.m_a2) : (c = 0 != this.m_K.col1.x ? -a / this.m_K.col1.x : 0, this.m_impulse.x += c, l = c * this.m_perp.x, a = c * this.m_perp.y, n = c * this.m_s1, c *= this.m_s2);
-      f.x -= this.m_invMassA * l;
+      a = this.m_perp.x * (g.x - f.x) + this.m_perp.y * (g.y - f.y) + this.m_s2 * n - this.m_s1 * d;
+      this.m_enableLimit && this.m_limitState != x.e_inactiveLimit ? (m = this.m_axis.x * (g.x - f.x) + this.m_axis.y * (g.y - f.y) + this.m_a2 * n - this.m_a1 * d, k = this.m_impulse.Copy(), c = this.m_K.Solve(new h(), -a, -m), this.m_impulse.Add(c), this.m_limitState == x.e_atLowerLimit ? this.m_impulse.y = p.Max(this.m_impulse.y, 0) : this.m_limitState == x.e_atUpperLimit && (this.m_impulse.y = p.Min(this.m_impulse.y, 0)), a = -a - (this.m_impulse.y - k.y) * this.m_K.col2.x, this.m_impulse.x = 0 != this.m_K.col1.x ? a / this.m_K.col1.x + k.x : k.x, c.x = this.m_impulse.x - k.x, c.y = this.m_impulse.y - k.y, k = c.x * this.m_perp.x + c.y * this.m_axis.x, a = c.x * this.m_perp.y + c.y * this.m_axis.y, m = c.x * this.m_s1 + c.y * this.m_a1, c = c.x * this.m_s2 + c.y * this.m_a2) : (c = 0 != this.m_K.col1.x ? -a / this.m_K.col1.x : 0, this.m_impulse.x += c, k = c * this.m_perp.x, a = c * this.m_perp.y, m = c * this.m_s1, c *= this.m_s2);
+      f.x -= this.m_invMassA * k;
       f.y -= this.m_invMassA * a;
-      d -= this.m_invIA * n;
-      g.x += this.m_invMassB * l;
+      d -= this.m_invIA * m;
+      g.x += this.m_invMassB * k;
       g.y += this.m_invMassB * a;
-      h += this.m_invIB * c;
-      e.m_linearVelocity.SetV(f);
-      e.m_angularVelocity = d;
-      b.m_linearVelocity.SetV(g);
-      b.m_angularVelocity = h;
+      n += this.m_invIB * c;
+      b.m_linearVelocity.SetV(f);
+      b.m_angularVelocity = d;
+      e.m_linearVelocity.SetV(g);
+      e.m_angularVelocity = n;
     };
     d.prototype.SolvePositionConstraints = function () {
       var e = this.m_bodyA,
         d = this.m_bodyB,
         g = e.m_sweep.c,
         f = e.m_sweep.a,
-        h = d.m_sweep.c,
-        n = d.m_sweep.a,
-        w = 0;
+        n = d.m_sweep.c,
+        m = d.m_sweep.a,
+        u = 0;
       var c = !1;
-      var l = 0,
-        u = b.FromAngle(f);
-      var q = b.FromAngle(n);
-      var t = u;
-      var x = this.m_localAnchor1.x - this.m_localCenterA.x;
-      var y = this.m_localAnchor1.y - this.m_localCenterA.y;
-      var z = t.col1.x * x + t.col2.x * y;
-      y = t.col1.y * x + t.col2.y * y;
-      x = z;
+      var k = 0,
+        v = b.FromAngle(f);
+      var q = b.FromAngle(m);
+      var t = v;
+      var w = this.m_localAnchor1.x - this.m_localCenterA.x;
+      var x = this.m_localAnchor1.y - this.m_localCenterA.y;
+      var A = t.col1.x * w + t.col2.x * x;
+      x = t.col1.y * w + t.col2.y * x;
+      w = A;
       t = q;
       q = this.m_localAnchor2.x - this.m_localCenterB.x;
       var B = this.m_localAnchor2.y - this.m_localCenterB.y;
-      z = t.col1.x * q + t.col2.x * B;
+      A = t.col1.x * q + t.col2.x * B;
       B = t.col1.y * q + t.col2.y * B;
-      q = z;
-      t = h.x + q - g.x - x;
-      z = h.y + B - g.y - y;
+      q = A;
+      t = n.x + q - g.x - w;
+      A = n.y + B - g.y - x;
       if (this.m_enableLimit) {
-        this.m_axis = m.MulMV(u, this.m_localXAxis1);
-        this.m_a1 = (t + x) * this.m_axis.y - (z + y) * this.m_axis.x;
+        this.m_axis = p.MulMV(v, this.m_localXAxis1);
+        this.m_a1 = (t + w) * this.m_axis.y - (A + x) * this.m_axis.x;
         this.m_a2 = q * this.m_axis.y - B * this.m_axis.x;
-        var C = this.m_axis.x * t + this.m_axis.y * z;
-        m.Abs(this.m_upperTranslation - this.m_lowerTranslation) < 2 * a.b2_linearSlop ? (l = m.Clamp(C, -a.b2_maxLinearCorrection, a.b2_maxLinearCorrection), w = m.Abs(C), c = !0) : C <= this.m_lowerTranslation ? (l = m.Clamp(C - this.m_lowerTranslation + a.b2_linearSlop, -a.b2_maxLinearCorrection, 0), w = this.m_lowerTranslation - C, c = !0) : C >= this.m_upperTranslation && (l = m.Clamp(C - this.m_upperTranslation + a.b2_linearSlop, 0, a.b2_maxLinearCorrection), w = C - this.m_upperTranslation, c = !0);
+        var C = this.m_axis.x * t + this.m_axis.y * A;
+        p.Abs(this.m_upperTranslation - this.m_lowerTranslation) < 2 * a.b2_linearSlop ? (k = p.Clamp(C, -a.b2_maxLinearCorrection, a.b2_maxLinearCorrection), u = p.Abs(C), c = !0) : C <= this.m_lowerTranslation ? (k = p.Clamp(C - this.m_lowerTranslation + a.b2_linearSlop, -a.b2_maxLinearCorrection, 0), u = this.m_lowerTranslation - C, c = !0) : C >= this.m_upperTranslation && (k = p.Clamp(C - this.m_upperTranslation + a.b2_linearSlop, 0, a.b2_maxLinearCorrection), u = C - this.m_upperTranslation, c = !0);
       }
-      this.m_perp = m.MulMV(u, this.m_localYAxis1);
-      this.m_s1 = (t + x) * this.m_perp.y - (z + y) * this.m_perp.x;
+      this.m_perp = p.MulMV(v, this.m_localYAxis1);
+      this.m_s1 = (t + w) * this.m_perp.y - (A + x) * this.m_perp.x;
       this.m_s2 = q * this.m_perp.y - B * this.m_perp.x;
-      u = new p();
-      x = this.m_perp.x * t + this.m_perp.y * z;
-      w = m.Max(w, m.Abs(x));
-      c ? (c = this.m_invMassA, y = this.m_invMassB, q = this.m_invIA, B = this.m_invIB, this.m_K.col1.x = c + y + q * this.m_s1 * this.m_s1 + B * this.m_s2 * this.m_s2, this.m_K.col1.y = q * this.m_s1 * this.m_a1 + B * this.m_s2 * this.m_a2, this.m_K.col2.x = this.m_K.col1.y, this.m_K.col2.y = c + y + q * this.m_a1 * this.m_a1 + B * this.m_a2 * this.m_a2, this.m_K.Solve(u, -x, -l)) : (c = this.m_invMassA, y = this.m_invMassB, q = this.m_invIA, B = this.m_invIB, l = c + y + q * this.m_s1 * this.m_s1 + B * this.m_s2 * this.m_s2, u.x = 0 != l ? -x / l : 0, u.y = 0);
-      l = u.x * this.m_perp.x + u.y * this.m_axis.x;
-      c = u.x * this.m_perp.y + u.y * this.m_axis.y;
-      x = u.x * this.m_s1 + u.y * this.m_a1;
-      u = u.x * this.m_s2 + u.y * this.m_a2;
-      g.x -= this.m_invMassA * l;
+      v = new h();
+      w = this.m_perp.x * t + this.m_perp.y * A;
+      u = p.Max(u, p.Abs(w));
+      c ? (c = this.m_invMassA, x = this.m_invMassB, q = this.m_invIA, B = this.m_invIB, this.m_K.col1.x = c + x + q * this.m_s1 * this.m_s1 + B * this.m_s2 * this.m_s2, this.m_K.col1.y = q * this.m_s1 * this.m_a1 + B * this.m_s2 * this.m_a2, this.m_K.col2.x = this.m_K.col1.y, this.m_K.col2.y = c + x + q * this.m_a1 * this.m_a1 + B * this.m_a2 * this.m_a2, this.m_K.Solve(v, -w, -k)) : (c = this.m_invMassA, x = this.m_invMassB, q = this.m_invIA, B = this.m_invIB, k = c + x + q * this.m_s1 * this.m_s1 + B * this.m_s2 * this.m_s2, v.x = 0 != k ? -w / k : 0, v.y = 0);
+      k = v.x * this.m_perp.x + v.y * this.m_axis.x;
+      c = v.x * this.m_perp.y + v.y * this.m_axis.y;
+      w = v.x * this.m_s1 + v.y * this.m_a1;
+      v = v.x * this.m_s2 + v.y * this.m_a2;
+      g.x -= this.m_invMassA * k;
       g.y -= this.m_invMassA * c;
-      f -= this.m_invIA * x;
-      h.x += this.m_invMassB * l;
-      h.y += this.m_invMassB * c;
-      n += this.m_invIB * u;
+      f -= this.m_invIA * w;
+      n.x += this.m_invMassB * k;
+      n.y += this.m_invMassB * c;
+      m += this.m_invIB * v;
       e.m_sweep.a = f;
-      d.m_sweep.a = n;
+      d.m_sweep.a = m;
       e.SynchronizeTransform();
       d.SynchronizeTransform();
-      return w <= a.b2_linearSlop && 0 <= a.b2_angularSlop;
+      return u <= a.b2_linearSlop && 0 <= a.b2_angularSlop;
     };
-    k.inherit(P, k.Dynamics.Joints.b2JointDef);
-    P.prototype.__super = k.Dynamics.Joints.b2JointDef.prototype;
+    l.inherit(P, l.Dynamics.Joints.b2JointDef);
+    P.prototype.__super = l.Dynamics.Joints.b2JointDef.prototype;
     P.b2LineJointDef = function () {
-      k.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
-      this.localAnchorA = new p();
-      this.localAnchorB = new p();
-      this.localAxisA = new p();
+      l.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
+      this.localAnchorA = new h();
+      this.localAnchorB = new h();
+      this.localAxisA = new h();
     };
     P.prototype.b2LineJointDef = function () {
       this.__super.b2JointDef.call(this);
@@ -6153,61 +6153,61 @@ var _globalExport;
       this.localAnchorB = this.bodyB.GetLocalPoint(d);
       this.localAxisA = this.bodyA.GetLocalVector(f);
     };
-    k.inherit(G, k.Dynamics.Joints.b2Joint);
-    G.prototype.__super = k.Dynamics.Joints.b2Joint.prototype;
-    G.b2MouseJoint = function () {
-      k.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
+    l.inherit(H, l.Dynamics.Joints.b2Joint);
+    H.prototype.__super = l.Dynamics.Joints.b2Joint.prototype;
+    H.b2MouseJoint = function () {
+      l.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
       this.K = new b();
       this.K1 = new b();
       this.K2 = new b();
-      this.m_localAnchor = new p();
-      this.m_target = new p();
-      this.m_impulse = new p();
+      this.m_localAnchor = new h();
+      this.m_target = new h();
+      this.m_impulse = new h();
       this.m_mass = new b();
-      this.m_C = new p();
+      this.m_C = new h();
     };
-    G.prototype.GetAnchorA = function () {
+    H.prototype.GetAnchorA = function () {
       return this.m_target;
     };
-    G.prototype.GetAnchorB = function () {
+    H.prototype.GetAnchorB = function () {
       return this.m_bodyB.GetWorldPoint(this.m_localAnchor);
     };
-    G.prototype.GetReactionForce = function (a) {
+    H.prototype.GetReactionForce = function (a) {
       void 0 === a && (a = 0);
-      return new p(a * this.m_impulse.x, a * this.m_impulse.y);
+      return new h(a * this.m_impulse.x, a * this.m_impulse.y);
     };
-    G.prototype.GetReactionTorque = function () {
+    H.prototype.GetReactionTorque = function () {
       return 0;
     };
-    G.prototype.GetTarget = function () {
+    H.prototype.GetTarget = function () {
       return this.m_target;
     };
-    G.prototype.SetTarget = function (a) {
+    H.prototype.SetTarget = function (a) {
       0 == this.m_bodyB.IsAwake() && this.m_bodyB.SetAwake(!0);
       this.m_target = a;
     };
-    G.prototype.GetMaxForce = function () {
+    H.prototype.GetMaxForce = function () {
       return this.m_maxForce;
     };
-    G.prototype.SetMaxForce = function (a) {
+    H.prototype.SetMaxForce = function (a) {
       void 0 === a && (a = 0);
       this.m_maxForce = a;
     };
-    G.prototype.GetFrequency = function () {
+    H.prototype.GetFrequency = function () {
       return this.m_frequencyHz;
     };
-    G.prototype.SetFrequency = function (a) {
+    H.prototype.SetFrequency = function (a) {
       void 0 === a && (a = 0);
       this.m_frequencyHz = a;
     };
-    G.prototype.GetDampingRatio = function () {
+    H.prototype.GetDampingRatio = function () {
       return this.m_dampingRatio;
     };
-    G.prototype.SetDampingRatio = function (a) {
+    H.prototype.SetDampingRatio = function (a) {
       void 0 === a && (a = 0);
       this.m_dampingRatio = a;
     };
-    G.prototype.b2MouseJoint = function (a) {
+    H.prototype.b2MouseJoint = function (a) {
       this.__super.b2Joint.call(this, a);
       this.m_target.SetV(a.target);
       var b = this.m_target.x - this.m_bodyB.m_xf.position.x,
@@ -6221,7 +6221,7 @@ var _globalExport;
       this.m_dampingRatio = a.dampingRatio;
       this.m_gamma = this.m_beta = 0;
     };
-    G.prototype.InitVelocityConstraints = function (a) {
+    H.prototype.InitVelocityConstraints = function (a) {
       var b = this.m_bodyB,
         e = b.GetMass(),
         f = 2 * Math.PI * this.m_frequencyHz,
@@ -6259,41 +6259,41 @@ var _globalExport;
       b.m_linearVelocity.y += d * this.m_impulse.y;
       b.m_angularVelocity += g * (e * this.m_impulse.y - f * this.m_impulse.x);
     };
-    G.prototype.SolveVelocityConstraints = function (a) {
+    H.prototype.SolveVelocityConstraints = function (a) {
       var b = this.m_bodyB;
       var e = b.m_xf.R;
       var d = this.m_localAnchor.x - b.m_sweep.localCenter.x,
         g = this.m_localAnchor.y - b.m_sweep.localCenter.y;
-      var m = e.col1.x * d + e.col2.x * g;
+      var h = e.col1.x * d + e.col2.x * g;
       g = e.col1.y * d + e.col2.y * g;
-      d = m;
-      m = b.m_linearVelocity.x + -b.m_angularVelocity * g;
-      var h = b.m_linearVelocity.y + b.m_angularVelocity * d;
+      d = h;
+      h = b.m_linearVelocity.x + -b.m_angularVelocity * g;
+      var p = b.m_linearVelocity.y + b.m_angularVelocity * d;
       e = this.m_mass;
-      m = m + this.m_beta * this.m_C.x + this.m_gamma * this.m_impulse.x;
-      var c = h + this.m_beta * this.m_C.y + this.m_gamma * this.m_impulse.y;
-      h = -(e.col1.x * m + e.col2.x * c);
-      c = -(e.col1.y * m + e.col2.y * c);
+      h = h + this.m_beta * this.m_C.x + this.m_gamma * this.m_impulse.x;
+      var c = p + this.m_beta * this.m_C.y + this.m_gamma * this.m_impulse.y;
+      p = -(e.col1.x * h + e.col2.x * c);
+      c = -(e.col1.y * h + e.col2.y * c);
       e = this.m_impulse.x;
-      m = this.m_impulse.y;
-      this.m_impulse.x += h;
+      h = this.m_impulse.y;
+      this.m_impulse.x += p;
       this.m_impulse.y += c;
       a = a.dt * this.m_maxForce;
       this.m_impulse.LengthSquared() > a * a && this.m_impulse.Multiply(a / this.m_impulse.Length());
-      h = this.m_impulse.x - e;
-      c = this.m_impulse.y - m;
-      b.m_linearVelocity.x += b.m_invMass * h;
+      p = this.m_impulse.x - e;
+      c = this.m_impulse.y - h;
+      b.m_linearVelocity.x += b.m_invMass * p;
       b.m_linearVelocity.y += b.m_invMass * c;
-      b.m_angularVelocity += b.m_invI * (d * c - g * h);
+      b.m_angularVelocity += b.m_invI * (d * c - g * p);
     };
-    G.prototype.SolvePositionConstraints = function () {
+    H.prototype.SolvePositionConstraints = function () {
       return !0;
     };
-    k.inherit(J, k.Dynamics.Joints.b2JointDef);
-    J.prototype.__super = k.Dynamics.Joints.b2JointDef.prototype;
+    l.inherit(J, l.Dynamics.Joints.b2JointDef);
+    J.prototype.__super = l.Dynamics.Joints.b2JointDef.prototype;
     J.b2MouseJointDef = function () {
-      k.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
-      this.target = new p();
+      l.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
+      this.target = new h();
     };
     J.prototype.b2MouseJointDef = function () {
       this.__super.b2JointDef.call(this);
@@ -6302,34 +6302,34 @@ var _globalExport;
       this.frequencyHz = 5;
       this.dampingRatio = .7;
     };
-    k.inherit(H, k.Dynamics.Joints.b2Joint);
-    H.prototype.__super = k.Dynamics.Joints.b2Joint.prototype;
-    H.b2PrismaticJoint = function () {
-      k.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
-      this.m_localAnchor1 = new p();
-      this.m_localAnchor2 = new p();
-      this.m_localXAxis1 = new p();
-      this.m_localYAxis1 = new p();
-      this.m_axis = new p();
-      this.m_perp = new p();
+    l.inherit(C, l.Dynamics.Joints.b2Joint);
+    C.prototype.__super = l.Dynamics.Joints.b2Joint.prototype;
+    C.b2PrismaticJoint = function () {
+      l.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
+      this.m_localAnchor1 = new h();
+      this.m_localAnchor2 = new h();
+      this.m_localXAxis1 = new h();
+      this.m_localYAxis1 = new h();
+      this.m_axis = new h();
+      this.m_perp = new h();
       this.m_K = new n();
       this.m_impulse = new g();
     };
-    H.prototype.GetAnchorA = function () {
+    C.prototype.GetAnchorA = function () {
       return this.m_bodyA.GetWorldPoint(this.m_localAnchor1);
     };
-    H.prototype.GetAnchorB = function () {
+    C.prototype.GetAnchorB = function () {
       return this.m_bodyB.GetWorldPoint(this.m_localAnchor2);
     };
-    H.prototype.GetReactionForce = function (a) {
+    C.prototype.GetReactionForce = function (a) {
       void 0 === a && (a = 0);
-      return new p(a * (this.m_impulse.x * this.m_perp.x + (this.m_motorImpulse + this.m_impulse.z) * this.m_axis.x), a * (this.m_impulse.x * this.m_perp.y + (this.m_motorImpulse + this.m_impulse.z) * this.m_axis.y));
+      return new h(a * (this.m_impulse.x * this.m_perp.x + (this.m_motorImpulse + this.m_impulse.z) * this.m_axis.x), a * (this.m_impulse.x * this.m_perp.y + (this.m_motorImpulse + this.m_impulse.z) * this.m_axis.y));
     };
-    H.prototype.GetReactionTorque = function (a) {
+    C.prototype.GetReactionTorque = function (a) {
       void 0 === a && (a = 0);
       return a * this.m_impulse.y;
     };
-    H.prototype.GetJointTranslation = function () {
+    C.prototype.GetJointTranslation = function () {
       var a = this.m_bodyA,
         b = this.m_bodyB,
         d = a.GetWorldPoint(this.m_localAnchor1),
@@ -6339,45 +6339,45 @@ var _globalExport;
       a = a.GetWorldVector(this.m_localXAxis1);
       return a.x * b + a.y * d;
     };
-    H.prototype.GetJointSpeed = function () {
+    C.prototype.GetJointSpeed = function () {
       var a = this.m_bodyA,
         b = this.m_bodyB;
       var d = a.m_xf.R;
       var f = this.m_localAnchor1.x - a.m_sweep.localCenter.x,
         g = this.m_localAnchor1.y - a.m_sweep.localCenter.y,
-        m = d.col1.x * f + d.col2.x * g;
+        h = d.col1.x * f + d.col2.x * g;
       g = d.col1.y * f + d.col2.y * g;
-      f = m;
+      f = h;
       d = b.m_xf.R;
-      var h = this.m_localAnchor2.x - b.m_sweep.localCenter.x,
+      var p = this.m_localAnchor2.x - b.m_sweep.localCenter.x,
         c = this.m_localAnchor2.y - b.m_sweep.localCenter.y;
-      m = d.col1.x * h + d.col2.x * c;
-      c = d.col1.y * h + d.col2.y * c;
-      h = m;
-      d = b.m_sweep.c.x + h - (a.m_sweep.c.x + f);
-      m = b.m_sweep.c.y + c - (a.m_sweep.c.y + g);
-      var l = a.GetWorldVector(this.m_localXAxis1),
+      h = d.col1.x * p + d.col2.x * c;
+      c = d.col1.y * p + d.col2.y * c;
+      p = h;
+      d = b.m_sweep.c.x + p - (a.m_sweep.c.x + f);
+      h = b.m_sweep.c.y + c - (a.m_sweep.c.y + g);
+      var k = a.GetWorldVector(this.m_localXAxis1),
         n = a.m_linearVelocity,
-        q = b.m_linearVelocity;
+        m = b.m_linearVelocity;
       a = a.m_angularVelocity;
       b = b.m_angularVelocity;
-      return d * -a * l.y + m * a * l.x + (l.x * (q.x + -b * c - n.x - -a * g) + l.y * (q.y + b * h - n.y - a * f));
+      return d * -a * k.y + h * a * k.x + (k.x * (m.x + -b * c - n.x - -a * g) + k.y * (m.y + b * p - n.y - a * f));
     };
-    H.prototype.IsLimitEnabled = function () {
+    C.prototype.IsLimitEnabled = function () {
       return this.m_enableLimit;
     };
-    H.prototype.EnableLimit = function (a) {
+    C.prototype.EnableLimit = function (a) {
       this.m_bodyA.SetAwake(!0);
       this.m_bodyB.SetAwake(!0);
       this.m_enableLimit = a;
     };
-    H.prototype.GetLowerLimit = function () {
+    C.prototype.GetLowerLimit = function () {
       return this.m_lowerTranslation;
     };
-    H.prototype.GetUpperLimit = function () {
+    C.prototype.GetUpperLimit = function () {
       return this.m_upperTranslation;
     };
-    H.prototype.SetLimits = function (a, b) {
+    C.prototype.SetLimits = function (a, b) {
       void 0 === a && (a = 0);
       void 0 === b && (b = 0);
       this.m_bodyA.SetAwake(!0);
@@ -6385,33 +6385,33 @@ var _globalExport;
       this.m_lowerTranslation = a;
       this.m_upperTranslation = b;
     };
-    H.prototype.IsMotorEnabled = function () {
+    C.prototype.IsMotorEnabled = function () {
       return this.m_enableMotor;
     };
-    H.prototype.EnableMotor = function (a) {
+    C.prototype.EnableMotor = function (a) {
       this.m_bodyA.SetAwake(!0);
       this.m_bodyB.SetAwake(!0);
       this.m_enableMotor = a;
     };
-    H.prototype.SetMotorSpeed = function (a) {
+    C.prototype.SetMotorSpeed = function (a) {
       void 0 === a && (a = 0);
       this.m_bodyA.SetAwake(!0);
       this.m_bodyB.SetAwake(!0);
       this.m_motorSpeed = a;
     };
-    H.prototype.GetMotorSpeed = function () {
+    C.prototype.GetMotorSpeed = function () {
       return this.m_motorSpeed;
     };
-    H.prototype.SetMaxMotorForce = function (a) {
+    C.prototype.SetMaxMotorForce = function (a) {
       void 0 === a && (a = 0);
       this.m_bodyA.SetAwake(!0);
       this.m_bodyB.SetAwake(!0);
       this.m_maxMotorForce = a;
     };
-    H.prototype.GetMotorForce = function () {
+    C.prototype.GetMotorForce = function () {
       return this.m_motorImpulse;
     };
-    H.prototype.b2PrismaticJoint = function (a) {
+    C.prototype.b2PrismaticJoint = function (a) {
       this.__super.b2Joint.call(this, a);
       this.m_localAnchor1.SetV(a.localAnchorA);
       this.m_localAnchor2.SetV(a.localAnchorB);
@@ -6431,7 +6431,7 @@ var _globalExport;
       this.m_axis.SetZero();
       this.m_perp.SetZero();
     };
-    H.prototype.InitVelocityConstraints = function (b) {
+    C.prototype.InitVelocityConstraints = function (b) {
       var e = this.m_bodyA,
         d = this.m_bodyB;
       this.m_localCenterA.SetV(e.GetLocalCenter());
@@ -6445,145 +6445,145 @@ var _globalExport;
       n = g.col1.y * h + g.col2.y * n;
       h = c;
       g = d.m_xf.R;
-      var l = this.m_localAnchor2.x - this.m_localCenterB.x,
-        p = this.m_localAnchor2.y - this.m_localCenterB.y;
-      c = g.col1.x * l + g.col2.x * p;
-      p = g.col1.y * l + g.col2.y * p;
-      l = c;
-      g = d.m_sweep.c.x + l - e.m_sweep.c.x - h;
-      c = d.m_sweep.c.y + p - e.m_sweep.c.y - n;
+      var k = this.m_localAnchor2.x - this.m_localCenterB.x,
+        m = this.m_localAnchor2.y - this.m_localCenterB.y;
+      c = g.col1.x * k + g.col2.x * m;
+      m = g.col1.y * k + g.col2.y * m;
+      k = c;
+      g = d.m_sweep.c.x + k - e.m_sweep.c.x - h;
+      c = d.m_sweep.c.y + m - e.m_sweep.c.y - n;
       this.m_invMassA = e.m_invMass;
       this.m_invMassB = d.m_invMass;
       this.m_invIA = e.m_invI;
       this.m_invIB = d.m_invI;
-      this.m_axis.SetV(m.MulMV(f.R, this.m_localXAxis1));
+      this.m_axis.SetV(p.MulMV(f.R, this.m_localXAxis1));
       this.m_a1 = (g + h) * this.m_axis.y - (c + n) * this.m_axis.x;
-      this.m_a2 = l * this.m_axis.y - p * this.m_axis.x;
+      this.m_a2 = k * this.m_axis.y - m * this.m_axis.x;
       this.m_motorMass = this.m_invMassA + this.m_invMassB + this.m_invIA * this.m_a1 * this.m_a1 + this.m_invIB * this.m_a2 * this.m_a2;
       this.m_motorMass > Number.MIN_VALUE && (this.m_motorMass = 1 / this.m_motorMass);
-      this.m_perp.SetV(m.MulMV(f.R, this.m_localYAxis1));
+      this.m_perp.SetV(p.MulMV(f.R, this.m_localYAxis1));
       this.m_s1 = (g + h) * this.m_perp.y - (c + n) * this.m_perp.x;
-      this.m_s2 = l * this.m_perp.y - p * this.m_perp.x;
+      this.m_s2 = k * this.m_perp.y - m * this.m_perp.x;
       f = this.m_invMassA;
       h = this.m_invMassB;
       n = this.m_invIA;
-      l = this.m_invIB;
-      this.m_K.col1.x = f + h + n * this.m_s1 * this.m_s1 + l * this.m_s2 * this.m_s2;
-      this.m_K.col1.y = n * this.m_s1 + l * this.m_s2;
-      this.m_K.col1.z = n * this.m_s1 * this.m_a1 + l * this.m_s2 * this.m_a2;
+      k = this.m_invIB;
+      this.m_K.col1.x = f + h + n * this.m_s1 * this.m_s1 + k * this.m_s2 * this.m_s2;
+      this.m_K.col1.y = n * this.m_s1 + k * this.m_s2;
+      this.m_K.col1.z = n * this.m_s1 * this.m_a1 + k * this.m_s2 * this.m_a2;
       this.m_K.col2.x = this.m_K.col1.y;
-      this.m_K.col2.y = n + l;
-      this.m_K.col2.z = n * this.m_a1 + l * this.m_a2;
+      this.m_K.col2.y = n + k;
+      this.m_K.col2.z = n * this.m_a1 + k * this.m_a2;
       this.m_K.col3.x = this.m_K.col1.z;
       this.m_K.col3.y = this.m_K.col2.z;
-      this.m_K.col3.z = f + h + n * this.m_a1 * this.m_a1 + l * this.m_a2 * this.m_a2;
-      this.m_enableLimit ? (g = this.m_axis.x * g + this.m_axis.y * c, m.Abs(this.m_upperTranslation - this.m_lowerTranslation) < 2 * a.b2_linearSlop ? this.m_limitState = x.e_equalLimits : g <= this.m_lowerTranslation ? this.m_limitState != x.e_atLowerLimit && (this.m_limitState = x.e_atLowerLimit, this.m_impulse.z = 0) : g >= this.m_upperTranslation ? this.m_limitState != x.e_atUpperLimit && (this.m_limitState = x.e_atUpperLimit, this.m_impulse.z = 0) : (this.m_limitState = x.e_inactiveLimit, this.m_impulse.z = 0)) : this.m_limitState = x.e_inactiveLimit;
+      this.m_K.col3.z = f + h + n * this.m_a1 * this.m_a1 + k * this.m_a2 * this.m_a2;
+      this.m_enableLimit ? (g = this.m_axis.x * g + this.m_axis.y * c, p.Abs(this.m_upperTranslation - this.m_lowerTranslation) < 2 * a.b2_linearSlop ? this.m_limitState = x.e_equalLimits : g <= this.m_lowerTranslation ? this.m_limitState != x.e_atLowerLimit && (this.m_limitState = x.e_atLowerLimit, this.m_impulse.z = 0) : g >= this.m_upperTranslation ? this.m_limitState != x.e_atUpperLimit && (this.m_limitState = x.e_atUpperLimit, this.m_impulse.z = 0) : (this.m_limitState = x.e_inactiveLimit, this.m_impulse.z = 0)) : this.m_limitState = x.e_inactiveLimit;
       0 == this.m_enableMotor && (this.m_motorImpulse = 0);
       b.warmStarting ? (this.m_impulse.x *= b.dtRatio, this.m_impulse.y *= b.dtRatio, this.m_motorImpulse *= b.dtRatio, b = this.m_impulse.x * this.m_perp.x + (this.m_motorImpulse + this.m_impulse.z) * this.m_axis.x, g = this.m_impulse.x * this.m_perp.y + (this.m_motorImpulse + this.m_impulse.z) * this.m_axis.y, c = this.m_impulse.x * this.m_s1 + this.m_impulse.y + (this.m_motorImpulse + this.m_impulse.z) * this.m_a1, f = this.m_impulse.x * this.m_s2 + this.m_impulse.y + (this.m_motorImpulse + this.m_impulse.z) * this.m_a2, e.m_linearVelocity.x -= this.m_invMassA * b, e.m_linearVelocity.y -= this.m_invMassA * g, e.m_angularVelocity -= this.m_invIA * c, d.m_linearVelocity.x += this.m_invMassB * b, d.m_linearVelocity.y += this.m_invMassB * g, d.m_angularVelocity += this.m_invIB * f) : (this.m_impulse.SetZero(), this.m_motorImpulse = 0);
     };
-    H.prototype.SolveVelocityConstraints = function (a) {
+    C.prototype.SolveVelocityConstraints = function (a) {
       var b = this.m_bodyA,
         e = this.m_bodyB,
         d = b.m_linearVelocity,
-        h = b.m_angularVelocity,
-        n = e.m_linearVelocity,
-        w = e.m_angularVelocity;
+        n = b.m_angularVelocity,
+        m = e.m_linearVelocity,
+        u = e.m_angularVelocity;
       if (this.m_enableMotor && this.m_limitState != x.e_equalLimits) {
-        var c = this.m_motorMass * (this.m_motorSpeed - (this.m_axis.x * (n.x - d.x) + this.m_axis.y * (n.y - d.y) + this.m_a2 * w - this.m_a1 * h));
-        var l = this.m_motorImpulse;
+        var c = this.m_motorMass * (this.m_motorSpeed - (this.m_axis.x * (m.x - d.x) + this.m_axis.y * (m.y - d.y) + this.m_a2 * u - this.m_a1 * n));
+        var k = this.m_motorImpulse;
         a = a.dt * this.m_maxMotorForce;
-        this.m_motorImpulse = m.Clamp(this.m_motorImpulse + c, -a, a);
-        c = this.m_motorImpulse - l;
-        l = c * this.m_axis.x;
+        this.m_motorImpulse = p.Clamp(this.m_motorImpulse + c, -a, a);
+        c = this.m_motorImpulse - k;
+        k = c * this.m_axis.x;
         a = c * this.m_axis.y;
-        var u = c * this.m_a1;
+        var v = c * this.m_a1;
         c *= this.m_a2;
-        d.x -= this.m_invMassA * l;
+        d.x -= this.m_invMassA * k;
         d.y -= this.m_invMassA * a;
-        h -= this.m_invIA * u;
-        n.x += this.m_invMassB * l;
-        n.y += this.m_invMassB * a;
-        w += this.m_invIB * c;
+        n -= this.m_invIA * v;
+        m.x += this.m_invMassB * k;
+        m.y += this.m_invMassB * a;
+        u += this.m_invIB * c;
       }
-      u = this.m_perp.x * (n.x - d.x) + this.m_perp.y * (n.y - d.y) + this.m_s2 * w - this.m_s1 * h;
-      a = w - h;
-      this.m_enableLimit && this.m_limitState != x.e_inactiveLimit ? (c = this.m_axis.x * (n.x - d.x) + this.m_axis.y * (n.y - d.y) + this.m_a2 * w - this.m_a1 * h, l = this.m_impulse.Copy(), c = this.m_K.Solve33(new g(), -u, -a, -c), this.m_impulse.Add(c), this.m_limitState == x.e_atLowerLimit ? this.m_impulse.z = m.Max(this.m_impulse.z, 0) : this.m_limitState == x.e_atUpperLimit && (this.m_impulse.z = m.Min(this.m_impulse.z, 0)), u = -u - (this.m_impulse.z - l.z) * this.m_K.col3.x, a = -a - (this.m_impulse.z - l.z) * this.m_K.col3.y, a = this.m_K.Solve22(new p(), u, a), a.x += l.x, a.y += l.y, this.m_impulse.x = a.x, this.m_impulse.y = a.y, c.x = this.m_impulse.x - l.x, c.y = this.m_impulse.y - l.y, c.z = this.m_impulse.z - l.z, l = c.x * this.m_perp.x + c.z * this.m_axis.x, a = c.x * this.m_perp.y + c.z * this.m_axis.y, u = c.x * this.m_s1 + c.y + c.z * this.m_a1, c = c.x * this.m_s2 + c.y + c.z * this.m_a2) : (c = this.m_K.Solve22(new p(), -u, -a), this.m_impulse.x += c.x, this.m_impulse.y += c.y, l = c.x * this.m_perp.x, a = c.x * this.m_perp.y, u = c.x * this.m_s1 + c.y, c = c.x * this.m_s2 + c.y);
-      d.x -= this.m_invMassA * l;
+      v = this.m_perp.x * (m.x - d.x) + this.m_perp.y * (m.y - d.y) + this.m_s2 * u - this.m_s1 * n;
+      a = u - n;
+      this.m_enableLimit && this.m_limitState != x.e_inactiveLimit ? (c = this.m_axis.x * (m.x - d.x) + this.m_axis.y * (m.y - d.y) + this.m_a2 * u - this.m_a1 * n, k = this.m_impulse.Copy(), c = this.m_K.Solve33(new g(), -v, -a, -c), this.m_impulse.Add(c), this.m_limitState == x.e_atLowerLimit ? this.m_impulse.z = p.Max(this.m_impulse.z, 0) : this.m_limitState == x.e_atUpperLimit && (this.m_impulse.z = p.Min(this.m_impulse.z, 0)), v = -v - (this.m_impulse.z - k.z) * this.m_K.col3.x, a = -a - (this.m_impulse.z - k.z) * this.m_K.col3.y, a = this.m_K.Solve22(new h(), v, a), a.x += k.x, a.y += k.y, this.m_impulse.x = a.x, this.m_impulse.y = a.y, c.x = this.m_impulse.x - k.x, c.y = this.m_impulse.y - k.y, c.z = this.m_impulse.z - k.z, k = c.x * this.m_perp.x + c.z * this.m_axis.x, a = c.x * this.m_perp.y + c.z * this.m_axis.y, v = c.x * this.m_s1 + c.y + c.z * this.m_a1, c = c.x * this.m_s2 + c.y + c.z * this.m_a2) : (c = this.m_K.Solve22(new h(), -v, -a), this.m_impulse.x += c.x, this.m_impulse.y += c.y, k = c.x * this.m_perp.x, a = c.x * this.m_perp.y, v = c.x * this.m_s1 + c.y, c = c.x * this.m_s2 + c.y);
+      d.x -= this.m_invMassA * k;
       d.y -= this.m_invMassA * a;
-      h -= this.m_invIA * u;
-      n.x += this.m_invMassB * l;
-      n.y += this.m_invMassB * a;
-      w += this.m_invIB * c;
+      n -= this.m_invIA * v;
+      m.x += this.m_invMassB * k;
+      m.y += this.m_invMassB * a;
+      u += this.m_invIB * c;
       b.m_linearVelocity.SetV(d);
-      b.m_angularVelocity = h;
-      e.m_linearVelocity.SetV(n);
-      e.m_angularVelocity = w;
+      b.m_angularVelocity = n;
+      e.m_linearVelocity.SetV(m);
+      e.m_angularVelocity = u;
     };
-    H.prototype.SolvePositionConstraints = function () {
+    C.prototype.SolvePositionConstraints = function () {
       var e = this.m_bodyA,
         d = this.m_bodyB,
-        h = e.m_sweep.c,
+        n = e.m_sweep.c,
         f = e.m_sweep.a,
-        n = d.m_sweep.c,
-        A = d.m_sweep.a,
-        w = 0;
+        m = d.m_sweep.c,
+        z = d.m_sweep.a,
+        u = 0;
       var c = !1;
-      var l = 0,
-        u = b.FromAngle(f),
-        q = b.FromAngle(A);
-      var t = u;
-      var x = this.m_localAnchor1.x - this.m_localCenterA.x;
-      var y = this.m_localAnchor1.y - this.m_localCenterA.y;
-      var z = t.col1.x * x + t.col2.x * y;
-      y = t.col1.y * x + t.col2.y * y;
-      x = z;
+      var k = 0,
+        v = b.FromAngle(f),
+        q = b.FromAngle(z);
+      var t = v;
+      var w = this.m_localAnchor1.x - this.m_localCenterA.x;
+      var x = this.m_localAnchor1.y - this.m_localCenterA.y;
+      var A = t.col1.x * w + t.col2.x * x;
+      x = t.col1.y * w + t.col2.y * x;
+      w = A;
       t = q;
       q = this.m_localAnchor2.x - this.m_localCenterB.x;
       var B = this.m_localAnchor2.y - this.m_localCenterB.y;
-      z = t.col1.x * q + t.col2.x * B;
+      A = t.col1.x * q + t.col2.x * B;
       B = t.col1.y * q + t.col2.y * B;
-      q = z;
-      t = n.x + q - h.x - x;
-      z = n.y + B - h.y - y;
+      q = A;
+      t = m.x + q - n.x - w;
+      A = m.y + B - n.y - x;
       if (this.m_enableLimit) {
-        this.m_axis = m.MulMV(u, this.m_localXAxis1);
-        this.m_a1 = (t + x) * this.m_axis.y - (z + y) * this.m_axis.x;
+        this.m_axis = p.MulMV(v, this.m_localXAxis1);
+        this.m_a1 = (t + w) * this.m_axis.y - (A + x) * this.m_axis.x;
         this.m_a2 = q * this.m_axis.y - B * this.m_axis.x;
-        var C = this.m_axis.x * t + this.m_axis.y * z;
-        m.Abs(this.m_upperTranslation - this.m_lowerTranslation) < 2 * a.b2_linearSlop ? (l = m.Clamp(C, -a.b2_maxLinearCorrection, a.b2_maxLinearCorrection), w = m.Abs(C), c = !0) : C <= this.m_lowerTranslation ? (l = m.Clamp(C - this.m_lowerTranslation + a.b2_linearSlop, -a.b2_maxLinearCorrection, 0), w = this.m_lowerTranslation - C, c = !0) : C >= this.m_upperTranslation && (l = m.Clamp(C - this.m_upperTranslation + a.b2_linearSlop, 0, a.b2_maxLinearCorrection), w = C - this.m_upperTranslation, c = !0);
+        var C = this.m_axis.x * t + this.m_axis.y * A;
+        p.Abs(this.m_upperTranslation - this.m_lowerTranslation) < 2 * a.b2_linearSlop ? (k = p.Clamp(C, -a.b2_maxLinearCorrection, a.b2_maxLinearCorrection), u = p.Abs(C), c = !0) : C <= this.m_lowerTranslation ? (k = p.Clamp(C - this.m_lowerTranslation + a.b2_linearSlop, -a.b2_maxLinearCorrection, 0), u = this.m_lowerTranslation - C, c = !0) : C >= this.m_upperTranslation && (k = p.Clamp(C - this.m_upperTranslation + a.b2_linearSlop, 0, a.b2_maxLinearCorrection), u = C - this.m_upperTranslation, c = !0);
       }
-      this.m_perp = m.MulMV(u, this.m_localYAxis1);
-      this.m_s1 = (t + x) * this.m_perp.y - (z + y) * this.m_perp.x;
+      this.m_perp = p.MulMV(v, this.m_localYAxis1);
+      this.m_s1 = (t + w) * this.m_perp.y - (A + x) * this.m_perp.x;
       this.m_s2 = q * this.m_perp.y - B * this.m_perp.x;
-      u = new g();
-      y = this.m_perp.x * t + this.m_perp.y * z;
-      q = A - f - this.m_refAngle;
-      w = m.Max(w, m.Abs(y));
-      x = m.Abs(q);
-      c ? (c = this.m_invMassA, B = this.m_invMassB, t = this.m_invIA, z = this.m_invIB, this.m_K.col1.x = c + B + t * this.m_s1 * this.m_s1 + z * this.m_s2 * this.m_s2, this.m_K.col1.y = t * this.m_s1 + z * this.m_s2, this.m_K.col1.z = t * this.m_s1 * this.m_a1 + z * this.m_s2 * this.m_a2, this.m_K.col2.x = this.m_K.col1.y, this.m_K.col2.y = t + z, this.m_K.col2.z = t * this.m_a1 + z * this.m_a2, this.m_K.col3.x = this.m_K.col1.z, this.m_K.col3.y = this.m_K.col2.z, this.m_K.col3.z = c + B + t * this.m_a1 * this.m_a1 + z * this.m_a2 * this.m_a2, this.m_K.Solve33(u, -y, -q, -l)) : (c = this.m_invMassA, B = this.m_invMassB, t = this.m_invIA, z = this.m_invIB, l = t * this.m_s1 + z * this.m_s2, C = t + z, this.m_K.col1.Set(c + B + t * this.m_s1 * this.m_s1 + z * this.m_s2 * this.m_s2, l, 0), this.m_K.col2.Set(l, C, 0), l = this.m_K.Solve22(new p(), -y, -q), u.x = l.x, u.y = l.y, u.z = 0);
-      l = u.x * this.m_perp.x + u.z * this.m_axis.x;
-      c = u.x * this.m_perp.y + u.z * this.m_axis.y;
-      y = u.x * this.m_s1 + u.y + u.z * this.m_a1;
-      u = u.x * this.m_s2 + u.y + u.z * this.m_a2;
-      h.x -= this.m_invMassA * l;
-      h.y -= this.m_invMassA * c;
-      f -= this.m_invIA * y;
-      n.x += this.m_invMassB * l;
-      n.y += this.m_invMassB * c;
-      A += this.m_invIB * u;
+      v = new g();
+      x = this.m_perp.x * t + this.m_perp.y * A;
+      q = z - f - this.m_refAngle;
+      u = p.Max(u, p.Abs(x));
+      w = p.Abs(q);
+      c ? (c = this.m_invMassA, B = this.m_invMassB, t = this.m_invIA, A = this.m_invIB, this.m_K.col1.x = c + B + t * this.m_s1 * this.m_s1 + A * this.m_s2 * this.m_s2, this.m_K.col1.y = t * this.m_s1 + A * this.m_s2, this.m_K.col1.z = t * this.m_s1 * this.m_a1 + A * this.m_s2 * this.m_a2, this.m_K.col2.x = this.m_K.col1.y, this.m_K.col2.y = t + A, this.m_K.col2.z = t * this.m_a1 + A * this.m_a2, this.m_K.col3.x = this.m_K.col1.z, this.m_K.col3.y = this.m_K.col2.z, this.m_K.col3.z = c + B + t * this.m_a1 * this.m_a1 + A * this.m_a2 * this.m_a2, this.m_K.Solve33(v, -x, -q, -k)) : (c = this.m_invMassA, B = this.m_invMassB, t = this.m_invIA, A = this.m_invIB, k = t * this.m_s1 + A * this.m_s2, C = t + A, this.m_K.col1.Set(c + B + t * this.m_s1 * this.m_s1 + A * this.m_s2 * this.m_s2, k, 0), this.m_K.col2.Set(k, C, 0), k = this.m_K.Solve22(new h(), -x, -q), v.x = k.x, v.y = k.y, v.z = 0);
+      k = v.x * this.m_perp.x + v.z * this.m_axis.x;
+      c = v.x * this.m_perp.y + v.z * this.m_axis.y;
+      x = v.x * this.m_s1 + v.y + v.z * this.m_a1;
+      v = v.x * this.m_s2 + v.y + v.z * this.m_a2;
+      n.x -= this.m_invMassA * k;
+      n.y -= this.m_invMassA * c;
+      f -= this.m_invIA * x;
+      m.x += this.m_invMassB * k;
+      m.y += this.m_invMassB * c;
+      z += this.m_invIB * v;
       e.m_sweep.a = f;
-      d.m_sweep.a = A;
+      d.m_sweep.a = z;
       e.SynchronizeTransform();
       d.SynchronizeTransform();
-      return w <= a.b2_linearSlop && x <= a.b2_angularSlop;
+      return u <= a.b2_linearSlop && w <= a.b2_angularSlop;
     };
-    k.inherit(Q, k.Dynamics.Joints.b2JointDef);
-    Q.prototype.__super = k.Dynamics.Joints.b2JointDef.prototype;
+    l.inherit(Q, l.Dynamics.Joints.b2JointDef);
+    Q.prototype.__super = l.Dynamics.Joints.b2JointDef.prototype;
     Q.b2PrismaticJointDef = function () {
-      k.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
-      this.localAnchorA = new p();
-      this.localAnchorB = new p();
-      this.localAxisA = new p();
+      l.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
+      this.localAnchorA = new h();
+      this.localAnchorB = new h();
+      this.localAxisA = new h();
     };
     Q.prototype.b2PrismaticJointDef = function () {
       this.__super.b2JointDef.call(this);
@@ -6603,56 +6603,56 @@ var _globalExport;
       this.localAxisA = this.bodyA.GetLocalVector(f);
       this.referenceAngle = this.bodyB.GetAngle() - this.bodyA.GetAngle();
     };
-    k.inherit(C, k.Dynamics.Joints.b2Joint);
-    C.prototype.__super = k.Dynamics.Joints.b2Joint.prototype;
-    C.b2PulleyJoint = function () {
-      k.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
-      this.m_groundAnchor1 = new p();
-      this.m_groundAnchor2 = new p();
-      this.m_localAnchor1 = new p();
-      this.m_localAnchor2 = new p();
-      this.m_u1 = new p();
-      this.m_u2 = new p();
+    l.inherit(B, l.Dynamics.Joints.b2Joint);
+    B.prototype.__super = l.Dynamics.Joints.b2Joint.prototype;
+    B.b2PulleyJoint = function () {
+      l.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
+      this.m_groundAnchor1 = new h();
+      this.m_groundAnchor2 = new h();
+      this.m_localAnchor1 = new h();
+      this.m_localAnchor2 = new h();
+      this.m_u1 = new h();
+      this.m_u2 = new h();
     };
-    C.prototype.GetAnchorA = function () {
+    B.prototype.GetAnchorA = function () {
       return this.m_bodyA.GetWorldPoint(this.m_localAnchor1);
     };
-    C.prototype.GetAnchorB = function () {
+    B.prototype.GetAnchorB = function () {
       return this.m_bodyB.GetWorldPoint(this.m_localAnchor2);
     };
-    C.prototype.GetReactionForce = function (a) {
+    B.prototype.GetReactionForce = function (a) {
       void 0 === a && (a = 0);
-      return new p(a * this.m_impulse * this.m_u2.x, a * this.m_impulse * this.m_u2.y);
+      return new h(a * this.m_impulse * this.m_u2.x, a * this.m_impulse * this.m_u2.y);
     };
-    C.prototype.GetReactionTorque = function () {
+    B.prototype.GetReactionTorque = function () {
       return 0;
     };
-    C.prototype.GetGroundAnchorA = function () {
+    B.prototype.GetGroundAnchorA = function () {
       var a = this.m_ground.m_xf.position.Copy();
       a.Add(this.m_groundAnchor1);
       return a;
     };
-    C.prototype.GetGroundAnchorB = function () {
+    B.prototype.GetGroundAnchorB = function () {
       var a = this.m_ground.m_xf.position.Copy();
       a.Add(this.m_groundAnchor2);
       return a;
     };
-    C.prototype.GetLength1 = function () {
+    B.prototype.GetLength1 = function () {
       var a = this.m_bodyA.GetWorldPoint(this.m_localAnchor1),
         b = a.x - (this.m_ground.m_xf.position.x + this.m_groundAnchor1.x);
       a = a.y - (this.m_ground.m_xf.position.y + this.m_groundAnchor1.y);
       return Math.sqrt(b * b + a * a);
     };
-    C.prototype.GetLength2 = function () {
+    B.prototype.GetLength2 = function () {
       var a = this.m_bodyB.GetWorldPoint(this.m_localAnchor2),
         b = a.x - (this.m_ground.m_xf.position.x + this.m_groundAnchor2.x);
       a = a.y - (this.m_ground.m_xf.position.y + this.m_groundAnchor2.y);
       return Math.sqrt(b * b + a * a);
     };
-    C.prototype.GetRatio = function () {
+    B.prototype.GetRatio = function () {
       return this.m_ratio;
     };
-    C.prototype.b2PulleyJoint = function (a) {
+    B.prototype.b2PulleyJoint = function (a) {
       this.__super.b2Joint.call(this, a);
       this.m_ground = this.m_bodyA.m_world.m_groundBody;
       this.m_groundAnchor1.x = a.groundAnchorA.x - this.m_ground.m_xf.position.x;
@@ -6663,49 +6663,49 @@ var _globalExport;
       this.m_localAnchor2.SetV(a.localAnchorB);
       this.m_ratio = a.ratio;
       this.m_constant = a.lengthA + this.m_ratio * a.lengthB;
-      this.m_maxLength1 = m.Min(a.maxLengthA, this.m_constant - this.m_ratio * C.b2_minPulleyLength);
-      this.m_maxLength2 = m.Min(a.maxLengthB, (this.m_constant - C.b2_minPulleyLength) / this.m_ratio);
+      this.m_maxLength1 = p.Min(a.maxLengthA, this.m_constant - this.m_ratio * B.b2_minPulleyLength);
+      this.m_maxLength2 = p.Min(a.maxLengthB, (this.m_constant - B.b2_minPulleyLength) / this.m_ratio);
       this.m_limitImpulse2 = this.m_limitImpulse1 = this.m_impulse = 0;
     };
-    C.prototype.InitVelocityConstraints = function (b) {
+    B.prototype.InitVelocityConstraints = function (b) {
       var e = this.m_bodyA,
         d = this.m_bodyB;
       var f = e.m_xf.R;
       var g = this.m_localAnchor1.x - e.m_sweep.localCenter.x,
-        m = this.m_localAnchor1.y - e.m_sweep.localCenter.y,
-        h = f.col1.x * g + f.col2.x * m;
-      m = f.col1.y * g + f.col2.y * m;
-      g = h;
+        h = this.m_localAnchor1.y - e.m_sweep.localCenter.y,
+        n = f.col1.x * g + f.col2.x * h;
+      h = f.col1.y * g + f.col2.y * h;
+      g = n;
       f = d.m_xf.R;
       var c = this.m_localAnchor2.x - d.m_sweep.localCenter.x,
-        l = this.m_localAnchor2.y - d.m_sweep.localCenter.y;
-      h = f.col1.x * c + f.col2.x * l;
-      l = f.col1.y * c + f.col2.y * l;
-      c = h;
+        k = this.m_localAnchor2.y - d.m_sweep.localCenter.y;
+      n = f.col1.x * c + f.col2.x * k;
+      k = f.col1.y * c + f.col2.y * k;
+      c = n;
       f = d.m_sweep.c.x + c;
-      h = d.m_sweep.c.y + l;
-      var n = this.m_ground.m_xf.position.x + this.m_groundAnchor2.x,
-        q = this.m_ground.m_xf.position.y + this.m_groundAnchor2.y;
-      this.m_u1.Set(e.m_sweep.c.x + g - (this.m_ground.m_xf.position.x + this.m_groundAnchor1.x), e.m_sweep.c.y + m - (this.m_ground.m_xf.position.y + this.m_groundAnchor1.y));
-      this.m_u2.Set(f - n, h - q);
+      n = d.m_sweep.c.y + k;
+      var p = this.m_ground.m_xf.position.x + this.m_groundAnchor2.x,
+        m = this.m_ground.m_xf.position.y + this.m_groundAnchor2.y;
+      this.m_u1.Set(e.m_sweep.c.x + g - (this.m_ground.m_xf.position.x + this.m_groundAnchor1.x), e.m_sweep.c.y + h - (this.m_ground.m_xf.position.y + this.m_groundAnchor1.y));
+      this.m_u2.Set(f - p, n - m);
       f = this.m_u1.Length();
-      h = this.m_u2.Length();
+      n = this.m_u2.Length();
       f > a.b2_linearSlop ? this.m_u1.Multiply(1 / f) : this.m_u1.SetZero();
-      h > a.b2_linearSlop ? this.m_u2.Multiply(1 / h) : this.m_u2.SetZero();
-      0 < this.m_constant - f - this.m_ratio * h ? (this.m_state = x.e_inactiveLimit, this.m_impulse = 0) : this.m_state = x.e_atUpperLimit;
+      n > a.b2_linearSlop ? this.m_u2.Multiply(1 / n) : this.m_u2.SetZero();
+      0 < this.m_constant - f - this.m_ratio * n ? (this.m_state = x.e_inactiveLimit, this.m_impulse = 0) : this.m_state = x.e_atUpperLimit;
       f < this.m_maxLength1 ? (this.m_limitState1 = x.e_inactiveLimit, this.m_limitImpulse1 = 0) : this.m_limitState1 = x.e_atUpperLimit;
-      h < this.m_maxLength2 ? (this.m_limitState2 = x.e_inactiveLimit, this.m_limitImpulse2 = 0) : this.m_limitState2 = x.e_atUpperLimit;
-      f = g * this.m_u1.y - m * this.m_u1.x;
-      h = c * this.m_u2.y - l * this.m_u2.x;
+      n < this.m_maxLength2 ? (this.m_limitState2 = x.e_inactiveLimit, this.m_limitImpulse2 = 0) : this.m_limitState2 = x.e_atUpperLimit;
+      f = g * this.m_u1.y - h * this.m_u1.x;
+      n = c * this.m_u2.y - k * this.m_u2.x;
       this.m_limitMass1 = e.m_invMass + e.m_invI * f * f;
-      this.m_limitMass2 = d.m_invMass + d.m_invI * h * h;
+      this.m_limitMass2 = d.m_invMass + d.m_invI * n * n;
       this.m_pulleyMass = this.m_limitMass1 + this.m_ratio * this.m_ratio * this.m_limitMass2;
       this.m_limitMass1 = 1 / this.m_limitMass1;
       this.m_limitMass2 = 1 / this.m_limitMass2;
       this.m_pulleyMass = 1 / this.m_pulleyMass;
-      b.warmStarting ? (this.m_impulse *= b.dtRatio, this.m_limitImpulse1 *= b.dtRatio, this.m_limitImpulse2 *= b.dtRatio, b = (-this.m_impulse - this.m_limitImpulse1) * this.m_u1.x, f = (-this.m_impulse - this.m_limitImpulse1) * this.m_u1.y, h = (-this.m_ratio * this.m_impulse - this.m_limitImpulse2) * this.m_u2.x, n = (-this.m_ratio * this.m_impulse - this.m_limitImpulse2) * this.m_u2.y, e.m_linearVelocity.x += e.m_invMass * b, e.m_linearVelocity.y += e.m_invMass * f, e.m_angularVelocity += e.m_invI * (g * f - m * b), d.m_linearVelocity.x += d.m_invMass * h, d.m_linearVelocity.y += d.m_invMass * n, d.m_angularVelocity += d.m_invI * (c * n - l * h)) : this.m_limitImpulse2 = this.m_limitImpulse1 = this.m_impulse = 0;
+      b.warmStarting ? (this.m_impulse *= b.dtRatio, this.m_limitImpulse1 *= b.dtRatio, this.m_limitImpulse2 *= b.dtRatio, b = (-this.m_impulse - this.m_limitImpulse1) * this.m_u1.x, f = (-this.m_impulse - this.m_limitImpulse1) * this.m_u1.y, n = (-this.m_ratio * this.m_impulse - this.m_limitImpulse2) * this.m_u2.x, p = (-this.m_ratio * this.m_impulse - this.m_limitImpulse2) * this.m_u2.y, e.m_linearVelocity.x += e.m_invMass * b, e.m_linearVelocity.y += e.m_invMass * f, e.m_angularVelocity += e.m_invI * (g * f - h * b), d.m_linearVelocity.x += d.m_invMass * n, d.m_linearVelocity.y += d.m_invMass * p, d.m_angularVelocity += d.m_invI * (c * p - k * n)) : this.m_limitImpulse2 = this.m_limitImpulse1 = this.m_impulse = 0;
     };
-    C.prototype.SolveVelocityConstraints = function () {
+    B.prototype.SolveVelocityConstraints = function () {
       var a = this.m_bodyA,
         b = this.m_bodyB;
       var d = a.m_xf.R;
@@ -6723,90 +6723,90 @@ var _globalExport;
       if (this.m_state == x.e_atUpperLimit) {
         d = a.m_linearVelocity.x + -a.m_angularVelocity * g;
         h = a.m_linearVelocity.y + a.m_angularVelocity * f;
-        var l = b.m_linearVelocity.x + -b.m_angularVelocity * c;
-        var p = b.m_linearVelocity.y + b.m_angularVelocity * n;
-        d = -(this.m_u1.x * d + this.m_u1.y * h) - this.m_ratio * (this.m_u2.x * l + this.m_u2.y * p);
-        p = this.m_pulleyMass * -d;
+        var k = b.m_linearVelocity.x + -b.m_angularVelocity * c;
+        var m = b.m_linearVelocity.y + b.m_angularVelocity * n;
+        d = -(this.m_u1.x * d + this.m_u1.y * h) - this.m_ratio * (this.m_u2.x * k + this.m_u2.y * m);
+        m = this.m_pulleyMass * -d;
         d = this.m_impulse;
-        this.m_impulse = m.Max(0, this.m_impulse + p);
-        p = this.m_impulse - d;
-        d = -p * this.m_u1.x;
-        h = -p * this.m_u1.y;
-        l = -this.m_ratio * p * this.m_u2.x;
-        p = -this.m_ratio * p * this.m_u2.y;
+        this.m_impulse = p.Max(0, this.m_impulse + m);
+        m = this.m_impulse - d;
+        d = -m * this.m_u1.x;
+        h = -m * this.m_u1.y;
+        k = -this.m_ratio * m * this.m_u2.x;
+        m = -this.m_ratio * m * this.m_u2.y;
         a.m_linearVelocity.x += a.m_invMass * d;
         a.m_linearVelocity.y += a.m_invMass * h;
         a.m_angularVelocity += a.m_invI * (f * h - g * d);
-        b.m_linearVelocity.x += b.m_invMass * l;
-        b.m_linearVelocity.y += b.m_invMass * p;
-        b.m_angularVelocity += b.m_invI * (n * p - c * l);
+        b.m_linearVelocity.x += b.m_invMass * k;
+        b.m_linearVelocity.y += b.m_invMass * m;
+        b.m_angularVelocity += b.m_invI * (n * m - c * k);
       }
-      this.m_limitState1 == x.e_atUpperLimit && (d = a.m_linearVelocity.x + -a.m_angularVelocity * g, h = a.m_linearVelocity.y + a.m_angularVelocity * f, d = -(this.m_u1.x * d + this.m_u1.y * h), p = -this.m_limitMass1 * d, d = this.m_limitImpulse1, this.m_limitImpulse1 = m.Max(0, this.m_limitImpulse1 + p), p = this.m_limitImpulse1 - d, d = -p * this.m_u1.x, h = -p * this.m_u1.y, a.m_linearVelocity.x += a.m_invMass * d, a.m_linearVelocity.y += a.m_invMass * h, a.m_angularVelocity += a.m_invI * (f * h - g * d));
-      this.m_limitState2 == x.e_atUpperLimit && (l = b.m_linearVelocity.x + -b.m_angularVelocity * c, p = b.m_linearVelocity.y + b.m_angularVelocity * n, d = -(this.m_u2.x * l + this.m_u2.y * p), p = -this.m_limitMass2 * d, d = this.m_limitImpulse2, this.m_limitImpulse2 = m.Max(0, this.m_limitImpulse2 + p), p = this.m_limitImpulse2 - d, l = -p * this.m_u2.x, p = -p * this.m_u2.y, b.m_linearVelocity.x += b.m_invMass * l, b.m_linearVelocity.y += b.m_invMass * p, b.m_angularVelocity += b.m_invI * (n * p - c * l));
+      this.m_limitState1 == x.e_atUpperLimit && (d = a.m_linearVelocity.x + -a.m_angularVelocity * g, h = a.m_linearVelocity.y + a.m_angularVelocity * f, d = -(this.m_u1.x * d + this.m_u1.y * h), m = -this.m_limitMass1 * d, d = this.m_limitImpulse1, this.m_limitImpulse1 = p.Max(0, this.m_limitImpulse1 + m), m = this.m_limitImpulse1 - d, d = -m * this.m_u1.x, h = -m * this.m_u1.y, a.m_linearVelocity.x += a.m_invMass * d, a.m_linearVelocity.y += a.m_invMass * h, a.m_angularVelocity += a.m_invI * (f * h - g * d));
+      this.m_limitState2 == x.e_atUpperLimit && (k = b.m_linearVelocity.x + -b.m_angularVelocity * c, m = b.m_linearVelocity.y + b.m_angularVelocity * n, d = -(this.m_u2.x * k + this.m_u2.y * m), m = -this.m_limitMass2 * d, d = this.m_limitImpulse2, this.m_limitImpulse2 = p.Max(0, this.m_limitImpulse2 + m), m = this.m_limitImpulse2 - d, k = -m * this.m_u2.x, m = -m * this.m_u2.y, b.m_linearVelocity.x += b.m_invMass * k, b.m_linearVelocity.y += b.m_invMass * m, b.m_angularVelocity += b.m_invI * (n * m - c * k));
     };
-    C.prototype.SolvePositionConstraints = function () {
+    B.prototype.SolvePositionConstraints = function () {
       var b = this.m_bodyA,
         d = this.m_bodyB,
         g = this.m_ground.m_xf.position.x + this.m_groundAnchor1.x,
         f = this.m_ground.m_xf.position.y + this.m_groundAnchor1.y,
         h = this.m_ground.m_xf.position.x + this.m_groundAnchor2.x,
         n = this.m_ground.m_xf.position.y + this.m_groundAnchor2.y,
-        p = 0;
+        m = 0;
       if (this.m_state == x.e_atUpperLimit) {
         var c = b.m_xf.R;
-        var l = this.m_localAnchor1.x - b.m_sweep.localCenter.x;
-        var u = this.m_localAnchor1.y - b.m_sweep.localCenter.y;
-        var q = c.col1.x * l + c.col2.x * u;
-        u = c.col1.y * l + c.col2.y * u;
-        l = q;
+        var k = this.m_localAnchor1.x - b.m_sweep.localCenter.x;
+        var v = this.m_localAnchor1.y - b.m_sweep.localCenter.y;
+        var q = c.col1.x * k + c.col2.x * v;
+        v = c.col1.y * k + c.col2.y * v;
+        k = q;
         c = d.m_xf.R;
         var t = this.m_localAnchor2.x - d.m_sweep.localCenter.x;
-        var w = this.m_localAnchor2.y - d.m_sweep.localCenter.y;
-        q = c.col1.x * t + c.col2.x * w;
-        w = c.col1.y * t + c.col2.y * w;
+        var u = this.m_localAnchor2.y - d.m_sweep.localCenter.y;
+        q = c.col1.x * t + c.col2.x * u;
+        u = c.col1.y * t + c.col2.y * u;
         t = q;
-        c = b.m_sweep.c.x + l;
-        q = b.m_sweep.c.y + u;
-        var y = d.m_sweep.c.x + t;
-        var z = d.m_sweep.c.y + w;
+        c = b.m_sweep.c.x + k;
+        q = b.m_sweep.c.y + v;
+        var w = d.m_sweep.c.x + t;
+        var A = d.m_sweep.c.y + u;
         this.m_u1.Set(c - g, q - f);
-        this.m_u2.Set(y - h, z - n);
+        this.m_u2.Set(w - h, A - n);
         c = this.m_u1.Length();
         q = this.m_u2.Length();
         c > a.b2_linearSlop ? this.m_u1.Multiply(1 / c) : this.m_u1.SetZero();
         q > a.b2_linearSlop ? this.m_u2.Multiply(1 / q) : this.m_u2.SetZero();
         c = this.m_constant - c - this.m_ratio * q;
-        p = m.Max(p, -c);
-        c = m.Clamp(c + a.b2_linearSlop, -a.b2_maxLinearCorrection, 0);
-        z = -this.m_pulleyMass * c;
-        c = -z * this.m_u1.x;
-        q = -z * this.m_u1.y;
-        y = -this.m_ratio * z * this.m_u2.x;
-        z = -this.m_ratio * z * this.m_u2.y;
+        m = p.Max(m, -c);
+        c = p.Clamp(c + a.b2_linearSlop, -a.b2_maxLinearCorrection, 0);
+        A = -this.m_pulleyMass * c;
+        c = -A * this.m_u1.x;
+        q = -A * this.m_u1.y;
+        w = -this.m_ratio * A * this.m_u2.x;
+        A = -this.m_ratio * A * this.m_u2.y;
         b.m_sweep.c.x += b.m_invMass * c;
         b.m_sweep.c.y += b.m_invMass * q;
-        b.m_sweep.a += b.m_invI * (l * q - u * c);
-        d.m_sweep.c.x += d.m_invMass * y;
-        d.m_sweep.c.y += d.m_invMass * z;
-        d.m_sweep.a += d.m_invI * (t * z - w * y);
+        b.m_sweep.a += b.m_invI * (k * q - v * c);
+        d.m_sweep.c.x += d.m_invMass * w;
+        d.m_sweep.c.y += d.m_invMass * A;
+        d.m_sweep.a += d.m_invI * (t * A - u * w);
         b.SynchronizeTransform();
         d.SynchronizeTransform();
       }
-      this.m_limitState1 == x.e_atUpperLimit && (c = b.m_xf.R, l = this.m_localAnchor1.x - b.m_sweep.localCenter.x, u = this.m_localAnchor1.y - b.m_sweep.localCenter.y, q = c.col1.x * l + c.col2.x * u, u = c.col1.y * l + c.col2.y * u, l = q, c = b.m_sweep.c.x + l, q = b.m_sweep.c.y + u, this.m_u1.Set(c - g, q - f), c = this.m_u1.Length(), c > a.b2_linearSlop ? (this.m_u1.x *= 1 / c, this.m_u1.y *= 1 / c) : this.m_u1.SetZero(), c = this.m_maxLength1 - c, p = m.Max(p, -c), c = m.Clamp(c + a.b2_linearSlop, -a.b2_maxLinearCorrection, 0), z = -this.m_limitMass1 * c, c = -z * this.m_u1.x, q = -z * this.m_u1.y, b.m_sweep.c.x += b.m_invMass * c, b.m_sweep.c.y += b.m_invMass * q, b.m_sweep.a += b.m_invI * (l * q - u * c), b.SynchronizeTransform());
-      this.m_limitState2 == x.e_atUpperLimit && (c = d.m_xf.R, t = this.m_localAnchor2.x - d.m_sweep.localCenter.x, w = this.m_localAnchor2.y - d.m_sweep.localCenter.y, q = c.col1.x * t + c.col2.x * w, w = c.col1.y * t + c.col2.y * w, t = q, y = d.m_sweep.c.x + t, z = d.m_sweep.c.y + w, this.m_u2.Set(y - h, z - n), q = this.m_u2.Length(), q > a.b2_linearSlop ? (this.m_u2.x *= 1 / q, this.m_u2.y *= 1 / q) : this.m_u2.SetZero(), c = this.m_maxLength2 - q, p = m.Max(p, -c), c = m.Clamp(c + a.b2_linearSlop, -a.b2_maxLinearCorrection, 0), z = -this.m_limitMass2 * c, y = -z * this.m_u2.x, z = -z * this.m_u2.y, d.m_sweep.c.x += d.m_invMass * y, d.m_sweep.c.y += d.m_invMass * z, d.m_sweep.a += d.m_invI * (t * z - w * y), d.SynchronizeTransform());
-      return p < a.b2_linearSlop;
+      this.m_limitState1 == x.e_atUpperLimit && (c = b.m_xf.R, k = this.m_localAnchor1.x - b.m_sweep.localCenter.x, v = this.m_localAnchor1.y - b.m_sweep.localCenter.y, q = c.col1.x * k + c.col2.x * v, v = c.col1.y * k + c.col2.y * v, k = q, c = b.m_sweep.c.x + k, q = b.m_sweep.c.y + v, this.m_u1.Set(c - g, q - f), c = this.m_u1.Length(), c > a.b2_linearSlop ? (this.m_u1.x *= 1 / c, this.m_u1.y *= 1 / c) : this.m_u1.SetZero(), c = this.m_maxLength1 - c, m = p.Max(m, -c), c = p.Clamp(c + a.b2_linearSlop, -a.b2_maxLinearCorrection, 0), A = -this.m_limitMass1 * c, c = -A * this.m_u1.x, q = -A * this.m_u1.y, b.m_sweep.c.x += b.m_invMass * c, b.m_sweep.c.y += b.m_invMass * q, b.m_sweep.a += b.m_invI * (k * q - v * c), b.SynchronizeTransform());
+      this.m_limitState2 == x.e_atUpperLimit && (c = d.m_xf.R, t = this.m_localAnchor2.x - d.m_sweep.localCenter.x, u = this.m_localAnchor2.y - d.m_sweep.localCenter.y, q = c.col1.x * t + c.col2.x * u, u = c.col1.y * t + c.col2.y * u, t = q, w = d.m_sweep.c.x + t, A = d.m_sweep.c.y + u, this.m_u2.Set(w - h, A - n), q = this.m_u2.Length(), q > a.b2_linearSlop ? (this.m_u2.x *= 1 / q, this.m_u2.y *= 1 / q) : this.m_u2.SetZero(), c = this.m_maxLength2 - q, m = p.Max(m, -c), c = p.Clamp(c + a.b2_linearSlop, -a.b2_maxLinearCorrection, 0), A = -this.m_limitMass2 * c, w = -A * this.m_u2.x, A = -A * this.m_u2.y, d.m_sweep.c.x += d.m_invMass * w, d.m_sweep.c.y += d.m_invMass * A, d.m_sweep.a += d.m_invI * (t * A - u * w), d.SynchronizeTransform());
+      return m < a.b2_linearSlop;
     };
-    k.postDefs.push(function () {
-      k.Dynamics.Joints.b2PulleyJoint.b2_minPulleyLength = 2;
+    l.postDefs.push(function () {
+      l.Dynamics.Joints.b2PulleyJoint.b2_minPulleyLength = 2;
     });
-    k.inherit(V, k.Dynamics.Joints.b2JointDef);
-    V.prototype.__super = k.Dynamics.Joints.b2JointDef.prototype;
+    l.inherit(V, l.Dynamics.Joints.b2JointDef);
+    V.prototype.__super = l.Dynamics.Joints.b2JointDef.prototype;
     V.b2PulleyJointDef = function () {
-      k.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
-      this.groundAnchorA = new p();
-      this.groundAnchorB = new p();
-      this.localAnchorA = new p();
-      this.localAnchorB = new p();
+      l.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
+      this.groundAnchorA = new h();
+      this.groundAnchorB = new h();
+      this.localAnchorA = new h();
+      this.localAnchorB = new h();
     };
     V.prototype.b2PulleyJointDef = function () {
       this.__super.b2JointDef.call(this);
@@ -6819,38 +6819,38 @@ var _globalExport;
       this.ratio = 1;
       this.collideConnected = !0;
     };
-    V.prototype.Initialize = function (a, b, d, f, g, m, h) {
-      void 0 === h && (h = 0);
+    V.prototype.Initialize = function (a, b, d, f, g, h, n) {
+      void 0 === n && (n = 0);
       this.bodyA = a;
       this.bodyB = b;
       this.groundAnchorA.SetV(d);
       this.groundAnchorB.SetV(f);
       this.localAnchorA = this.bodyA.GetLocalPoint(g);
-      this.localAnchorB = this.bodyB.GetLocalPoint(m);
+      this.localAnchorB = this.bodyB.GetLocalPoint(h);
       a = g.x - d.x;
       d = g.y - d.y;
       this.lengthA = Math.sqrt(a * a + d * d);
-      d = m.x - f.x;
-      f = m.y - f.y;
+      d = h.x - f.x;
+      f = h.y - f.y;
       this.lengthB = Math.sqrt(d * d + f * f);
-      this.ratio = h;
-      h = this.lengthA + this.ratio * this.lengthB;
-      this.maxLengthA = h - this.ratio * C.b2_minPulleyLength;
-      this.maxLengthB = (h - C.b2_minPulleyLength) / this.ratio;
+      this.ratio = n;
+      n = this.lengthA + this.ratio * this.lengthB;
+      this.maxLengthA = n - this.ratio * B.b2_minPulleyLength;
+      this.maxLengthB = (n - B.b2_minPulleyLength) / this.ratio;
     };
-    k.inherit(I, k.Dynamics.Joints.b2Joint);
-    I.prototype.__super = k.Dynamics.Joints.b2Joint.prototype;
+    l.inherit(I, l.Dynamics.Joints.b2Joint);
+    I.prototype.__super = l.Dynamics.Joints.b2Joint.prototype;
     I.b2RevoluteJoint = function () {
-      k.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
+      l.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
       this.K = new b();
       this.K1 = new b();
       this.K2 = new b();
       this.K3 = new b();
       this.impulse3 = new g();
-      this.impulse2 = new p();
-      this.reduced = new p();
-      this.m_localAnchor1 = new p();
-      this.m_localAnchor2 = new p();
+      this.impulse2 = new h();
+      this.reduced = new h();
+      this.m_localAnchor1 = new h();
+      this.m_localAnchor2 = new h();
       this.m_impulse = new g();
       this.m_mass = new n();
     };
@@ -6862,7 +6862,7 @@ var _globalExport;
     };
     I.prototype.GetReactionForce = function (a) {
       void 0 === a && (a = 0);
-      return new p(a * this.m_impulse.x, a * this.m_impulse.y);
+      return new h(a * this.m_impulse.x, a * this.m_impulse.y);
     };
     I.prototype.GetReactionTorque = function (a) {
       void 0 === a && (a = 0);
@@ -6942,30 +6942,30 @@ var _globalExport;
       g = n;
       f = d.m_xf.R;
       var c = this.m_localAnchor2.x - d.m_sweep.localCenter.x,
-        l = this.m_localAnchor2.y - d.m_sweep.localCenter.y;
-      n = f.col1.x * c + f.col2.x * l;
-      l = f.col1.y * c + f.col2.y * l;
+        k = this.m_localAnchor2.y - d.m_sweep.localCenter.y;
+      n = f.col1.x * c + f.col2.x * k;
+      k = f.col1.y * c + f.col2.y * k;
       c = n;
       f = e.m_invMass;
       n = d.m_invMass;
-      var p = e.m_invI,
+      var m = e.m_invI,
         q = d.m_invI;
-      this.m_mass.col1.x = f + n + h * h * p + l * l * q;
-      this.m_mass.col2.x = -h * g * p - l * c * q;
-      this.m_mass.col3.x = -h * p - l * q;
+      this.m_mass.col1.x = f + n + h * h * m + k * k * q;
+      this.m_mass.col2.x = -h * g * m - k * c * q;
+      this.m_mass.col3.x = -h * m - k * q;
       this.m_mass.col1.y = this.m_mass.col2.x;
-      this.m_mass.col2.y = f + n + g * g * p + c * c * q;
-      this.m_mass.col3.y = g * p + c * q;
+      this.m_mass.col2.y = f + n + g * g * m + c * c * q;
+      this.m_mass.col3.y = g * m + c * q;
       this.m_mass.col1.z = this.m_mass.col3.x;
       this.m_mass.col2.z = this.m_mass.col3.y;
-      this.m_mass.col3.z = p + q;
-      this.m_motorMass = 1 / (p + q);
+      this.m_mass.col3.z = m + q;
+      this.m_motorMass = 1 / (m + q);
       0 == this.m_enableMotor && (this.m_motorImpulse = 0);
       if (this.m_enableLimit) {
         var t = d.m_sweep.a - e.m_sweep.a - this.m_referenceAngle;
-        m.Abs(this.m_upperAngle - this.m_lowerAngle) < 2 * a.b2_angularSlop ? this.m_limitState = x.e_equalLimits : t <= this.m_lowerAngle ? (this.m_limitState != x.e_atLowerLimit && (this.m_impulse.z = 0), this.m_limitState = x.e_atLowerLimit) : t >= this.m_upperAngle ? (this.m_limitState != x.e_atUpperLimit && (this.m_impulse.z = 0), this.m_limitState = x.e_atUpperLimit) : (this.m_limitState = x.e_inactiveLimit, this.m_impulse.z = 0);
+        p.Abs(this.m_upperAngle - this.m_lowerAngle) < 2 * a.b2_angularSlop ? this.m_limitState = x.e_equalLimits : t <= this.m_lowerAngle ? (this.m_limitState != x.e_atLowerLimit && (this.m_impulse.z = 0), this.m_limitState = x.e_atLowerLimit) : t >= this.m_upperAngle ? (this.m_limitState != x.e_atUpperLimit && (this.m_impulse.z = 0), this.m_limitState = x.e_atUpperLimit) : (this.m_limitState = x.e_inactiveLimit, this.m_impulse.z = 0);
       } else this.m_limitState = x.e_inactiveLimit;
-      b.warmStarting ? (this.m_impulse.x *= b.dtRatio, this.m_impulse.y *= b.dtRatio, this.m_motorImpulse *= b.dtRatio, b = this.m_impulse.x, t = this.m_impulse.y, e.m_linearVelocity.x -= f * b, e.m_linearVelocity.y -= f * t, e.m_angularVelocity -= p * (g * t - h * b + this.m_motorImpulse + this.m_impulse.z), d.m_linearVelocity.x += n * b, d.m_linearVelocity.y += n * t, d.m_angularVelocity += q * (c * t - l * b + this.m_motorImpulse + this.m_impulse.z)) : (this.m_impulse.SetZero(), this.m_motorImpulse = 0);
+      b.warmStarting ? (this.m_impulse.x *= b.dtRatio, this.m_impulse.y *= b.dtRatio, this.m_motorImpulse *= b.dtRatio, b = this.m_impulse.x, t = this.m_impulse.y, e.m_linearVelocity.x -= f * b, e.m_linearVelocity.y -= f * t, e.m_angularVelocity -= m * (g * t - h * b + this.m_motorImpulse + this.m_impulse.z), d.m_linearVelocity.x += n * b, d.m_linearVelocity.y += n * t, d.m_angularVelocity += q * (c * t - k * b + this.m_motorImpulse + this.m_impulse.z)) : (this.m_impulse.SetZero(), this.m_motorImpulse = 0);
     };
     I.prototype.SolveVelocityConstraints = function (a) {
       var b = this.m_bodyA,
@@ -6975,42 +6975,42 @@ var _globalExport;
         h = e.m_linearVelocity,
         n = e.m_angularVelocity,
         c = b.m_invMass,
-        l = e.m_invMass,
-        p = b.m_invI,
+        k = e.m_invMass,
+        m = b.m_invI,
         q = e.m_invI;
       if (this.m_enableMotor && this.m_limitState != x.e_equalLimits) {
         var t = this.m_motorMass * -(n - g - this.m_motorSpeed);
-        var w = this.m_motorImpulse;
+        var u = this.m_motorImpulse;
         a = a.dt * this.m_maxMotorTorque;
-        this.m_motorImpulse = m.Clamp(this.m_motorImpulse + t, -a, a);
-        t = this.m_motorImpulse - w;
-        g -= p * t;
+        this.m_motorImpulse = p.Clamp(this.m_motorImpulse + t, -a, a);
+        t = this.m_motorImpulse - u;
+        g -= m * t;
         n += q * t;
       }
       if (this.m_enableLimit && this.m_limitState != x.e_inactiveLimit) {
-        var y = b.m_xf.R;
+        var w = b.m_xf.R;
         t = this.m_localAnchor1.x - b.m_sweep.localCenter.x;
-        w = this.m_localAnchor1.y - b.m_sweep.localCenter.y;
-        var z = y.col1.x * t + y.col2.x * w;
-        w = y.col1.y * t + y.col2.y * w;
-        t = z;
-        y = e.m_xf.R;
+        u = this.m_localAnchor1.y - b.m_sweep.localCenter.y;
+        var A = w.col1.x * t + w.col2.x * u;
+        u = w.col1.y * t + w.col2.y * u;
+        t = A;
+        w = e.m_xf.R;
         a = this.m_localAnchor2.x - e.m_sweep.localCenter.x;
         var B = this.m_localAnchor2.y - e.m_sweep.localCenter.y;
-        z = y.col1.x * a + y.col2.x * B;
-        B = y.col1.y * a + y.col2.y * B;
-        a = z;
-        z = h.x + -n * B - d.x - -g * w;
+        A = w.col1.x * a + w.col2.x * B;
+        B = w.col1.y * a + w.col2.y * B;
+        a = A;
+        A = h.x + -n * B - d.x - -g * u;
         var C = h.y + n * a - d.y - g * t;
-        this.m_mass.Solve33(this.impulse3, -z, -C, -(n - g));
-        this.m_limitState == x.e_equalLimits ? this.m_impulse.Add(this.impulse3) : this.m_limitState == x.e_atLowerLimit ? (y = this.m_impulse.z + this.impulse3.z, 0 > y && (this.m_mass.Solve22(this.reduced, -z, -C), this.impulse3.x = this.reduced.x, this.impulse3.y = this.reduced.y, this.impulse3.z = -this.m_impulse.z, this.m_impulse.x += this.reduced.x, this.m_impulse.y += this.reduced.y, this.m_impulse.z = 0)) : this.m_limitState == x.e_atUpperLimit && (y = this.m_impulse.z + this.impulse3.z, 0 < y && (this.m_mass.Solve22(this.reduced, -z, -C), this.impulse3.x = this.reduced.x, this.impulse3.y = this.reduced.y, this.impulse3.z = -this.m_impulse.z, this.m_impulse.x += this.reduced.x, this.m_impulse.y += this.reduced.y, this.m_impulse.z = 0));
+        this.m_mass.Solve33(this.impulse3, -A, -C, -(n - g));
+        this.m_limitState == x.e_equalLimits ? this.m_impulse.Add(this.impulse3) : this.m_limitState == x.e_atLowerLimit ? (w = this.m_impulse.z + this.impulse3.z, 0 > w && (this.m_mass.Solve22(this.reduced, -A, -C), this.impulse3.x = this.reduced.x, this.impulse3.y = this.reduced.y, this.impulse3.z = -this.m_impulse.z, this.m_impulse.x += this.reduced.x, this.m_impulse.y += this.reduced.y, this.m_impulse.z = 0)) : this.m_limitState == x.e_atUpperLimit && (w = this.m_impulse.z + this.impulse3.z, 0 < w && (this.m_mass.Solve22(this.reduced, -A, -C), this.impulse3.x = this.reduced.x, this.impulse3.y = this.reduced.y, this.impulse3.z = -this.m_impulse.z, this.m_impulse.x += this.reduced.x, this.m_impulse.y += this.reduced.y, this.m_impulse.z = 0));
         d.x -= c * this.impulse3.x;
         d.y -= c * this.impulse3.y;
-        g -= p * (t * this.impulse3.y - w * this.impulse3.x + this.impulse3.z);
-        h.x += l * this.impulse3.x;
-        h.y += l * this.impulse3.y;
+        g -= m * (t * this.impulse3.y - u * this.impulse3.x + this.impulse3.z);
+        h.x += k * this.impulse3.x;
+        h.y += k * this.impulse3.y;
         n += q * (a * this.impulse3.y - B * this.impulse3.x + this.impulse3.z);
-      } else y = b.m_xf.R, t = this.m_localAnchor1.x - b.m_sweep.localCenter.x, w = this.m_localAnchor1.y - b.m_sweep.localCenter.y, z = y.col1.x * t + y.col2.x * w, w = y.col1.y * t + y.col2.y * w, t = z, y = e.m_xf.R, a = this.m_localAnchor2.x - e.m_sweep.localCenter.x, B = this.m_localAnchor2.y - e.m_sweep.localCenter.y, z = y.col1.x * a + y.col2.x * B, B = y.col1.y * a + y.col2.y * B, a = z, this.m_mass.Solve22(this.impulse2, -(h.x + -n * B - d.x - -g * w), -(h.y + n * a - d.y - g * t)), this.m_impulse.x += this.impulse2.x, this.m_impulse.y += this.impulse2.y, d.x -= c * this.impulse2.x, d.y -= c * this.impulse2.y, g -= p * (t * this.impulse2.y - w * this.impulse2.x), h.x += l * this.impulse2.x, h.y += l * this.impulse2.y, n += q * (a * this.impulse2.y - B * this.impulse2.x);
+      } else w = b.m_xf.R, t = this.m_localAnchor1.x - b.m_sweep.localCenter.x, u = this.m_localAnchor1.y - b.m_sweep.localCenter.y, A = w.col1.x * t + w.col2.x * u, u = w.col1.y * t + w.col2.y * u, t = A, w = e.m_xf.R, a = this.m_localAnchor2.x - e.m_sweep.localCenter.x, B = this.m_localAnchor2.y - e.m_sweep.localCenter.y, A = w.col1.x * a + w.col2.x * B, B = w.col1.y * a + w.col2.y * B, a = A, this.m_mass.Solve22(this.impulse2, -(h.x + -n * B - d.x - -g * u), -(h.y + n * a - d.y - g * t)), this.m_impulse.x += this.impulse2.x, this.m_impulse.y += this.impulse2.y, d.x -= c * this.impulse2.x, d.y -= c * this.impulse2.y, g -= m * (t * this.impulse2.y - u * this.impulse2.x), h.x += k * this.impulse2.x, h.y += k * this.impulse2.y, n += q * (a * this.impulse2.y - B * this.impulse2.x);
       b.m_linearVelocity.SetV(d);
       b.m_angularVelocity = g;
       e.m_linearVelocity.SetV(h);
@@ -7023,7 +7023,7 @@ var _globalExport;
       if (this.m_enableLimit && this.m_limitState != x.e_inactiveLimit) {
         var f = d.m_sweep.a - b.m_sweep.a - this.m_referenceAngle;
         var h = 0;
-        this.m_limitState == x.e_equalLimits ? (f = m.Clamp(f - this.m_lowerAngle, -a.b2_maxAngularCorrection, a.b2_maxAngularCorrection), h = -this.m_motorMass * f, g = m.Abs(f)) : this.m_limitState == x.e_atLowerLimit ? (f -= this.m_lowerAngle, g = -f, f = m.Clamp(f + a.b2_angularSlop, -a.b2_maxAngularCorrection, 0), h = -this.m_motorMass * f) : this.m_limitState == x.e_atUpperLimit && (g = f -= this.m_upperAngle, f = m.Clamp(f - a.b2_angularSlop, 0, a.b2_maxAngularCorrection), h = -this.m_motorMass * f);
+        this.m_limitState == x.e_equalLimits ? (f = p.Clamp(f - this.m_lowerAngle, -a.b2_maxAngularCorrection, a.b2_maxAngularCorrection), h = -this.m_motorMass * f, g = p.Abs(f)) : this.m_limitState == x.e_atLowerLimit ? (f -= this.m_lowerAngle, g = -f, f = p.Clamp(f + a.b2_angularSlop, -a.b2_maxAngularCorrection, 0), h = -this.m_motorMass * f) : this.m_limitState == x.e_atUpperLimit && (g = f -= this.m_upperAngle, f = p.Clamp(f - a.b2_angularSlop, 0, a.b2_maxAngularCorrection), h = -this.m_motorMass * f);
         b.m_sweep.a -= b.m_invI * h;
         d.m_sweep.a += d.m_invI * h;
         b.SynchronizeTransform();
@@ -7032,64 +7032,64 @@ var _globalExport;
       var n = b.m_xf.R;
       h = this.m_localAnchor1.x - b.m_sweep.localCenter.x;
       f = this.m_localAnchor1.y - b.m_sweep.localCenter.y;
-      var p = n.col1.x * h + n.col2.x * f;
+      var m = n.col1.x * h + n.col2.x * f;
       f = n.col1.y * h + n.col2.y * f;
-      h = p;
+      h = m;
       n = d.m_xf.R;
       var c = this.m_localAnchor2.x - d.m_sweep.localCenter.x,
-        l = this.m_localAnchor2.y - d.m_sweep.localCenter.y;
-      p = n.col1.x * c + n.col2.x * l;
-      l = n.col1.y * c + n.col2.y * l;
-      c = p;
-      var u = d.m_sweep.c.x + c - b.m_sweep.c.x - h;
-      var q = d.m_sweep.c.y + l - b.m_sweep.c.y - f;
-      var t = u * u + q * q;
+        k = this.m_localAnchor2.y - d.m_sweep.localCenter.y;
+      m = n.col1.x * c + n.col2.x * k;
+      k = n.col1.y * c + n.col2.y * k;
+      c = m;
+      var v = d.m_sweep.c.x + c - b.m_sweep.c.x - h;
+      var q = d.m_sweep.c.y + k - b.m_sweep.c.y - f;
+      var t = v * v + q * q;
       n = Math.sqrt(t);
-      p = b.m_invMass;
-      var w = d.m_invMass,
-        y = b.m_invI,
-        z = d.m_invI,
+      m = b.m_invMass;
+      var u = d.m_invMass,
+        w = b.m_invI,
+        A = d.m_invI,
         B = 10 * a.b2_linearSlop;
-      t > B * B && (t = 1 / (p + w), u = t * -u, q = t * -q, b.m_sweep.c.x -= .5 * p * u, b.m_sweep.c.y -= .5 * p * q, d.m_sweep.c.x += .5 * w * u, d.m_sweep.c.y += .5 * w * q, u = d.m_sweep.c.x + c - b.m_sweep.c.x - h, q = d.m_sweep.c.y + l - b.m_sweep.c.y - f);
-      this.K1.col1.x = p + w;
+      t > B * B && (t = 1 / (m + u), v = t * -v, q = t * -q, b.m_sweep.c.x -= .5 * m * v, b.m_sweep.c.y -= .5 * m * q, d.m_sweep.c.x += .5 * u * v, d.m_sweep.c.y += .5 * u * q, v = d.m_sweep.c.x + c - b.m_sweep.c.x - h, q = d.m_sweep.c.y + k - b.m_sweep.c.y - f);
+      this.K1.col1.x = m + u;
       this.K1.col2.x = 0;
       this.K1.col1.y = 0;
-      this.K1.col2.y = p + w;
-      this.K2.col1.x = y * f * f;
-      this.K2.col2.x = -y * h * f;
-      this.K2.col1.y = -y * h * f;
-      this.K2.col2.y = y * h * h;
-      this.K3.col1.x = z * l * l;
-      this.K3.col2.x = -z * c * l;
-      this.K3.col1.y = -z * c * l;
-      this.K3.col2.y = z * c * c;
+      this.K1.col2.y = m + u;
+      this.K2.col1.x = w * f * f;
+      this.K2.col2.x = -w * h * f;
+      this.K2.col1.y = -w * h * f;
+      this.K2.col2.y = w * h * h;
+      this.K3.col1.x = A * k * k;
+      this.K3.col2.x = -A * c * k;
+      this.K3.col1.y = -A * c * k;
+      this.K3.col2.y = A * c * c;
       this.K.SetM(this.K1);
       this.K.AddM(this.K2);
       this.K.AddM(this.K3);
-      this.K.Solve(I.tImpulse, -u, -q);
-      u = I.tImpulse.x;
+      this.K.Solve(I.tImpulse, -v, -q);
+      v = I.tImpulse.x;
       q = I.tImpulse.y;
-      b.m_sweep.c.x -= b.m_invMass * u;
+      b.m_sweep.c.x -= b.m_invMass * v;
       b.m_sweep.c.y -= b.m_invMass * q;
-      b.m_sweep.a -= b.m_invI * (h * q - f * u);
-      d.m_sweep.c.x += d.m_invMass * u;
+      b.m_sweep.a -= b.m_invI * (h * q - f * v);
+      d.m_sweep.c.x += d.m_invMass * v;
       d.m_sweep.c.y += d.m_invMass * q;
-      d.m_sweep.a += d.m_invI * (c * q - l * u);
+      d.m_sweep.a += d.m_invI * (c * q - k * v);
       b.SynchronizeTransform();
       d.SynchronizeTransform();
       return n <= a.b2_linearSlop && g <= a.b2_angularSlop;
     };
-    k.postDefs.push(function () {
-      k.Dynamics.Joints.b2RevoluteJoint.tImpulse = new p();
+    l.postDefs.push(function () {
+      l.Dynamics.Joints.b2RevoluteJoint.tImpulse = new h();
     });
-    k.inherit(M, k.Dynamics.Joints.b2JointDef);
-    M.prototype.__super = k.Dynamics.Joints.b2JointDef.prototype;
-    M.b2RevoluteJointDef = function () {
-      k.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
-      this.localAnchorA = new p();
-      this.localAnchorB = new p();
+    l.inherit(L, l.Dynamics.Joints.b2JointDef);
+    L.prototype.__super = l.Dynamics.Joints.b2JointDef.prototype;
+    L.b2RevoluteJointDef = function () {
+      l.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
+      this.localAnchorA = new h();
+      this.localAnchorB = new h();
     };
-    M.prototype.b2RevoluteJointDef = function () {
+    L.prototype.b2RevoluteJointDef = function () {
       this.__super.b2JointDef.call(this);
       this.type = x.e_revoluteJoint;
       this.localAnchorA.Set(0, 0);
@@ -7097,19 +7097,19 @@ var _globalExport;
       this.motorSpeed = this.maxMotorTorque = this.upperAngle = this.lowerAngle = this.referenceAngle = 0;
       this.enableMotor = this.enableLimit = !1;
     };
-    M.prototype.Initialize = function (a, b, d) {
+    L.prototype.Initialize = function (a, b, d) {
       this.bodyA = a;
       this.bodyB = b;
       this.localAnchorA = this.bodyA.GetLocalPoint(d);
       this.localAnchorB = this.bodyB.GetLocalPoint(d);
       this.referenceAngle = this.bodyB.GetAngle() - this.bodyA.GetAngle();
     };
-    k.inherit(W, k.Dynamics.Joints.b2Joint);
-    W.prototype.__super = k.Dynamics.Joints.b2Joint.prototype;
+    l.inherit(W, l.Dynamics.Joints.b2Joint);
+    W.prototype.__super = l.Dynamics.Joints.b2Joint.prototype;
     W.b2WeldJoint = function () {
-      k.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
-      this.m_localAnchorA = new p();
-      this.m_localAnchorB = new p();
+      l.Dynamics.Joints.b2Joint.b2Joint.apply(this, arguments);
+      this.m_localAnchorA = new h();
+      this.m_localAnchorB = new h();
       this.m_impulse = new g();
       this.m_mass = new n();
     };
@@ -7121,7 +7121,7 @@ var _globalExport;
     };
     W.prototype.GetReactionForce = function (a) {
       void 0 === a && (a = 0);
-      return new p(a * this.m_impulse.x, a * this.m_impulse.y);
+      return new h(a * this.m_impulse.x, a * this.m_impulse.y);
     };
     W.prototype.GetReactionTorque = function (a) {
       void 0 === a && (a = 0);
@@ -7137,71 +7137,71 @@ var _globalExport;
     };
     W.prototype.InitVelocityConstraints = function (a) {
       var b = this.m_bodyA,
-        d = this.m_bodyB;
-      var e = b.m_xf.R;
+        e = this.m_bodyB;
+      var d = b.m_xf.R;
       var g = this.m_localAnchorA.x - b.m_sweep.localCenter.x,
-        m = this.m_localAnchorA.y - b.m_sweep.localCenter.y;
-      var h = e.col1.x * g + e.col2.x * m;
-      m = e.col1.y * g + e.col2.y * m;
-      g = h;
-      e = d.m_xf.R;
-      var c = this.m_localAnchorB.x - d.m_sweep.localCenter.x,
-        l = this.m_localAnchorB.y - d.m_sweep.localCenter.y;
-      h = e.col1.x * c + e.col2.x * l;
-      l = e.col1.y * c + e.col2.y * l;
-      c = h;
-      e = b.m_invMass;
-      h = d.m_invMass;
-      var n = b.m_invI,
-        p = d.m_invI;
-      this.m_mass.col1.x = e + h + m * m * n + l * l * p;
-      this.m_mass.col2.x = -m * g * n - l * c * p;
-      this.m_mass.col3.x = -m * n - l * p;
+        h = this.m_localAnchorA.y - b.m_sweep.localCenter.y;
+      var n = d.col1.x * g + d.col2.x * h;
+      h = d.col1.y * g + d.col2.y * h;
+      g = n;
+      d = e.m_xf.R;
+      var c = this.m_localAnchorB.x - e.m_sweep.localCenter.x,
+        k = this.m_localAnchorB.y - e.m_sweep.localCenter.y;
+      n = d.col1.x * c + d.col2.x * k;
+      k = d.col1.y * c + d.col2.y * k;
+      c = n;
+      d = b.m_invMass;
+      n = e.m_invMass;
+      var m = b.m_invI,
+        p = e.m_invI;
+      this.m_mass.col1.x = d + n + h * h * m + k * k * p;
+      this.m_mass.col2.x = -h * g * m - k * c * p;
+      this.m_mass.col3.x = -h * m - k * p;
       this.m_mass.col1.y = this.m_mass.col2.x;
-      this.m_mass.col2.y = e + h + g * g * n + c * c * p;
-      this.m_mass.col3.y = g * n + c * p;
+      this.m_mass.col2.y = d + n + g * g * m + c * c * p;
+      this.m_mass.col3.y = g * m + c * p;
       this.m_mass.col1.z = this.m_mass.col3.x;
       this.m_mass.col2.z = this.m_mass.col3.y;
-      this.m_mass.col3.z = n + p;
-      a.warmStarting ? (this.m_impulse.x *= a.dtRatio, this.m_impulse.y *= a.dtRatio, this.m_impulse.z *= a.dtRatio, b.m_linearVelocity.x -= e * this.m_impulse.x, b.m_linearVelocity.y -= e * this.m_impulse.y, b.m_angularVelocity -= n * (g * this.m_impulse.y - m * this.m_impulse.x + this.m_impulse.z), d.m_linearVelocity.x += h * this.m_impulse.x, d.m_linearVelocity.y += h * this.m_impulse.y, d.m_angularVelocity += p * (c * this.m_impulse.y - l * this.m_impulse.x + this.m_impulse.z)) : this.m_impulse.SetZero();
+      this.m_mass.col3.z = m + p;
+      a.warmStarting ? (this.m_impulse.x *= a.dtRatio, this.m_impulse.y *= a.dtRatio, this.m_impulse.z *= a.dtRatio, b.m_linearVelocity.x -= d * this.m_impulse.x, b.m_linearVelocity.y -= d * this.m_impulse.y, b.m_angularVelocity -= m * (g * this.m_impulse.y - h * this.m_impulse.x + this.m_impulse.z), e.m_linearVelocity.x += n * this.m_impulse.x, e.m_linearVelocity.y += n * this.m_impulse.y, e.m_angularVelocity += p * (c * this.m_impulse.y - k * this.m_impulse.x + this.m_impulse.z)) : this.m_impulse.SetZero();
     };
     W.prototype.SolveVelocityConstraints = function () {
       var a = this.m_bodyA,
         b = this.m_bodyB,
         d = a.m_linearVelocity,
         f = a.m_angularVelocity,
-        m = b.m_linearVelocity,
-        h = b.m_angularVelocity,
-        n = a.m_invMass,
+        h = b.m_linearVelocity,
+        n = b.m_angularVelocity,
+        m = a.m_invMass,
         c = b.m_invMass,
-        l = a.m_invI,
+        k = a.m_invI,
         p = b.m_invI;
       var q = a.m_xf.R;
       var t = this.m_localAnchorA.x - a.m_sweep.localCenter.x,
-        w = this.m_localAnchorA.y - a.m_sweep.localCenter.y;
-      var y = q.col1.x * t + q.col2.x * w;
-      w = q.col1.y * t + q.col2.y * w;
-      t = y;
+        u = this.m_localAnchorA.y - a.m_sweep.localCenter.y;
+      var w = q.col1.x * t + q.col2.x * u;
+      u = q.col1.y * t + q.col2.y * u;
+      t = w;
       q = b.m_xf.R;
       var x = this.m_localAnchorB.x - b.m_sweep.localCenter.x,
-        z = this.m_localAnchorB.y - b.m_sweep.localCenter.y;
-      y = q.col1.x * x + q.col2.x * z;
-      z = q.col1.y * x + q.col2.y * z;
-      x = y;
-      q = m.x - h * z - d.x + f * w;
-      y = m.y + h * x - d.y - f * t;
-      var B = h - f,
+        A = this.m_localAnchorB.y - b.m_sweep.localCenter.y;
+      w = q.col1.x * x + q.col2.x * A;
+      A = q.col1.y * x + q.col2.y * A;
+      x = w;
+      q = h.x - n * A - d.x + f * u;
+      w = h.y + n * x - d.y - f * t;
+      var B = n - f,
         C = new g();
-      this.m_mass.Solve33(C, -q, -y, -B);
+      this.m_mass.Solve33(C, -q, -w, -B);
       this.m_impulse.Add(C);
-      d.x -= n * C.x;
-      d.y -= n * C.y;
-      f -= l * (t * C.y - w * C.x + C.z);
-      m.x += c * C.x;
-      m.y += c * C.y;
-      h += p * (x * C.y - z * C.x + C.z);
+      d.x -= m * C.x;
+      d.y -= m * C.y;
+      f -= k * (t * C.y - u * C.x + C.z);
+      h.x += c * C.x;
+      h.y += c * C.y;
+      n += p * (x * C.y - A * C.x + C.z);
       a.m_angularVelocity = f;
-      b.m_angularVelocity = h;
+      b.m_angularVelocity = n;
     };
     W.prototype.SolvePositionConstraints = function () {
       var b = this.m_bodyA,
@@ -7209,53 +7209,53 @@ var _globalExport;
       var h = b.m_xf.R;
       var f = this.m_localAnchorA.x - b.m_sweep.localCenter.x,
         n = this.m_localAnchorA.y - b.m_sweep.localCenter.y;
-      var p = h.col1.x * f + h.col2.x * n;
+      var m = h.col1.x * f + h.col2.x * n;
       n = h.col1.y * f + h.col2.y * n;
-      f = p;
+      f = m;
       h = d.m_xf.R;
-      var w = this.m_localAnchorB.x - d.m_sweep.localCenter.x,
+      var u = this.m_localAnchorB.x - d.m_sweep.localCenter.x,
         c = this.m_localAnchorB.y - d.m_sweep.localCenter.y;
-      p = h.col1.x * w + h.col2.x * c;
-      c = h.col1.y * w + h.col2.y * c;
-      w = p;
+      m = h.col1.x * u + h.col2.x * c;
+      c = h.col1.y * u + h.col2.y * c;
+      u = m;
       h = b.m_invMass;
-      p = d.m_invMass;
-      var l = b.m_invI,
-        u = d.m_invI,
-        q = d.m_sweep.c.x + w - b.m_sweep.c.x - f,
+      m = d.m_invMass;
+      var k = b.m_invI,
+        v = d.m_invI,
+        q = d.m_sweep.c.x + u - b.m_sweep.c.x - f,
         t = d.m_sweep.c.y + c - b.m_sweep.c.y - n,
-        y = d.m_sweep.a - b.m_sweep.a - this.m_referenceAngle,
+        w = d.m_sweep.a - b.m_sweep.a - this.m_referenceAngle,
         x = 10 * a.b2_linearSlop,
-        z = Math.sqrt(q * q + t * t),
-        B = m.Abs(y);
-      z > x && (l *= 1, u *= 1);
-      this.m_mass.col1.x = h + p + n * n * l + c * c * u;
-      this.m_mass.col2.x = -n * f * l - c * w * u;
-      this.m_mass.col3.x = -n * l - c * u;
+        A = Math.sqrt(q * q + t * t),
+        B = p.Abs(w);
+      A > x && (k *= 1, v *= 1);
+      this.m_mass.col1.x = h + m + n * n * k + c * c * v;
+      this.m_mass.col2.x = -n * f * k - c * u * v;
+      this.m_mass.col3.x = -n * k - c * v;
       this.m_mass.col1.y = this.m_mass.col2.x;
-      this.m_mass.col2.y = h + p + f * f * l + w * w * u;
-      this.m_mass.col3.y = f * l + w * u;
+      this.m_mass.col2.y = h + m + f * f * k + u * u * v;
+      this.m_mass.col3.y = f * k + u * v;
       this.m_mass.col1.z = this.m_mass.col3.x;
       this.m_mass.col2.z = this.m_mass.col3.y;
-      this.m_mass.col3.z = l + u;
+      this.m_mass.col3.z = k + v;
       x = new g();
-      this.m_mass.Solve33(x, -q, -t, -y);
+      this.m_mass.Solve33(x, -q, -t, -w);
       b.m_sweep.c.x -= h * x.x;
       b.m_sweep.c.y -= h * x.y;
-      b.m_sweep.a -= l * (f * x.y - n * x.x + x.z);
-      d.m_sweep.c.x += p * x.x;
-      d.m_sweep.c.y += p * x.y;
-      d.m_sweep.a += u * (w * x.y - c * x.x + x.z);
+      b.m_sweep.a -= k * (f * x.y - n * x.x + x.z);
+      d.m_sweep.c.x += m * x.x;
+      d.m_sweep.c.y += m * x.y;
+      d.m_sweep.a += v * (u * x.y - c * x.x + x.z);
       b.SynchronizeTransform();
       d.SynchronizeTransform();
-      return z <= a.b2_linearSlop && B <= a.b2_angularSlop;
+      return A <= a.b2_linearSlop && B <= a.b2_angularSlop;
     };
-    k.inherit(R, k.Dynamics.Joints.b2JointDef);
-    R.prototype.__super = k.Dynamics.Joints.b2JointDef.prototype;
+    l.inherit(R, l.Dynamics.Joints.b2JointDef);
+    R.prototype.__super = l.Dynamics.Joints.b2JointDef.prototype;
     R.b2WeldJointDef = function () {
-      k.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
-      this.localAnchorA = new p();
-      this.localAnchorB = new p();
+      l.Dynamics.Joints.b2JointDef.b2JointDef.apply(this, arguments);
+      this.localAnchorA = new h();
+      this.localAnchorB = new h();
     };
     R.prototype.b2WeldJointDef = function () {
       this.__super.b2JointDef.call(this);
@@ -7271,7 +7271,7 @@ var _globalExport;
     };
   })();
   (function () {
-    var a = k.Dynamics.b2DebugDraw;
+    var a = l.Dynamics.b2DebugDraw;
     a.b2DebugDraw = function () {
       this.m_xformScale = this.m_fillAlpha = this.m_alpha = this.m_lineThickness = this.m_drawScale = 1;
       var a = this;
@@ -7346,67 +7346,67 @@ var _globalExport;
     a.prototype.GetXFormScale = function () {
       return this.m_xformScale;
     };
-    a.prototype.DrawPolygon = function (a, n, m) {
+    a.prototype.DrawPolygon = function (a, n, p) {
       if (n) {
         var b = this.m_ctx,
           g = this.m_drawScale;
         b.beginPath();
-        b.strokeStyle = this._color(m.color, this.m_alpha);
+        b.strokeStyle = this._color(p.color, this.m_alpha);
         b.moveTo(a[0].x * g, a[0].y * g);
-        for (m = 1; m < n; m++) b.lineTo(a[m].x * g, a[m].y * g);
+        for (p = 1; p < n; p++) b.lineTo(a[p].x * g, a[p].y * g);
         b.lineTo(a[0].x * g, a[0].y * g);
         b.closePath();
         b.stroke();
       }
     };
-    a.prototype.DrawSolidPolygon = function (a, n, m) {
+    a.prototype.DrawSolidPolygon = function (a, n, p) {
       if (n) {
         var b = this.m_ctx,
           g = this.m_drawScale;
         b.beginPath();
-        b.strokeStyle = this._color(m.color, this.m_alpha);
-        b.fillStyle = this._color(m.color, this.m_fillAlpha);
+        b.strokeStyle = this._color(p.color, this.m_alpha);
+        b.fillStyle = this._color(p.color, this.m_fillAlpha);
         b.moveTo(a[0].x * g, a[0].y * g);
-        for (m = 1; m < n; m++) b.lineTo(a[m].x * g, a[m].y * g);
+        for (p = 1; p < n; p++) b.lineTo(a[p].x * g, a[p].y * g);
         b.lineTo(a[0].x * g, a[0].y * g);
         b.closePath();
         b.fill();
         b.stroke();
       }
     };
-    a.prototype.DrawCircle = function (a, n, m) {
+    a.prototype.DrawCircle = function (a, n, p) {
       if (n) {
         var b = this.m_ctx,
           g = this.m_drawScale;
         b.beginPath();
-        b.strokeStyle = this._color(m.color, this.m_alpha);
+        b.strokeStyle = this._color(p.color, this.m_alpha);
         b.arc(a.x * g, a.y * g, n * g, 0, 2 * Math.PI, !0);
         b.closePath();
         b.stroke();
       }
     };
-    a.prototype.DrawSolidCircle = function (a, n, m, p) {
+    a.prototype.DrawSolidCircle = function (a, n, p, h) {
       if (n) {
         var b = this.m_ctx,
-          y = this.m_drawScale,
-          h = a.x * y,
-          w = a.y * y;
+          u = this.m_drawScale,
+          m = a.x * u,
+          w = a.y * u;
         b.moveTo(0, 0);
         b.beginPath();
-        b.strokeStyle = this._color(p.color, this.m_alpha);
-        b.fillStyle = this._color(p.color, this.m_fillAlpha);
-        b.arc(h, w, n * y, 0, 2 * Math.PI, !0);
-        b.moveTo(h, w);
-        b.lineTo((a.x + m.x * n) * y, (a.y + m.y * n) * y);
+        b.strokeStyle = this._color(h.color, this.m_alpha);
+        b.fillStyle = this._color(h.color, this.m_fillAlpha);
+        b.arc(m, w, n * u, 0, 2 * Math.PI, !0);
+        b.moveTo(m, w);
+        b.lineTo((a.x + p.x * n) * u, (a.y + p.y * n) * u);
         b.closePath();
         b.fill();
         b.stroke();
       }
     };
-    a.prototype.DrawSegment = function (a, n, m) {
+    a.prototype.DrawSegment = function (a, n, p) {
       var b = this.m_ctx,
         g = this.m_drawScale;
-      b.strokeStyle = this._color(m.color, this.m_alpha);
+      b.strokeStyle = this._color(p.color, this.m_alpha);
       b.beginPath();
       b.moveTo(a.x * g, a.y * g);
       b.lineTo(n.x * g, n.y * g);
@@ -7415,34 +7415,34 @@ var _globalExport;
     };
     a.prototype.DrawTransform = function (a) {
       var b = this.m_ctx,
-        m = this.m_drawScale;
+        p = this.m_drawScale;
       b.beginPath();
       b.strokeStyle = this._color(16711680, this.m_alpha);
-      b.moveTo(a.position.x * m, a.position.y * m);
-      b.lineTo((a.position.x + this.m_xformScale * a.R.col1.x) * m, (a.position.y + this.m_xformScale * a.R.col1.y) * m);
+      b.moveTo(a.position.x * p, a.position.y * p);
+      b.lineTo((a.position.x + this.m_xformScale * a.R.col1.x) * p, (a.position.y + this.m_xformScale * a.R.col1.y) * p);
       b.strokeStyle = this._color(65280, this.m_alpha);
-      b.moveTo(a.position.x * m, a.position.y * m);
-      b.lineTo((a.position.x + this.m_xformScale * a.R.col2.x) * m, (a.position.y + this.m_xformScale * a.R.col2.y) * m);
+      b.moveTo(a.position.x * p, a.position.y * p);
+      b.lineTo((a.position.x + this.m_xformScale * a.R.col2.x) * p, (a.position.y + this.m_xformScale * a.R.col2.y) * p);
       b.closePath();
       b.stroke();
     };
   })();
   var aa;
-  for (aa = 0; aa < k.postDefs.length; ++aa) k.postDefs[aa]();
-  delete k.postDefs;
+  for (aa = 0; aa < l.postDefs.length; ++aa) l.postDefs[aa]();
+  delete l.postDefs;
   var U = {};
-  U.Vec2 = k.Common.Math.b2Vec2;
-  U.Transform = k.Common.Math.b2Transform;
-  U.Math = k.Common.Math.b2Math;
-  U.BodyDef = k.Dynamics.b2BodyDef;
-  U.Body = k.Dynamics.b2Body;
-  U.FixtureDef = k.Dynamics.b2FixtureDef;
-  U.Fixture = k.Dynamics.b2Fixture;
-  U.World = k.Dynamics.b2World;
-  U.MassData = k.Collision.Shapes.b2MassData;
-  U.PolygonShape = k.Collision.Shapes.b2PolygonShape;
-  U.CircleShape = k.Collision.Shapes.b2CircleShape;
-  U.DebugDraw = k.Dynamics.b2DebugDraw;
+  U.Vec2 = l.Common.Math.b2Vec2;
+  U.Transform = l.Common.Math.b2Transform;
+  U.Math = l.Common.Math.b2Math;
+  U.BodyDef = l.Dynamics.b2BodyDef;
+  U.Body = l.Dynamics.b2Body;
+  U.FixtureDef = l.Dynamics.b2FixtureDef;
+  U.Fixture = l.Dynamics.b2Fixture;
+  U.World = l.Dynamics.b2World;
+  U.MassData = l.Collision.Shapes.b2MassData;
+  U.PolygonShape = l.Collision.Shapes.b2PolygonShape;
+  U.CircleShape = l.Collision.Shapes.b2CircleShape;
+  U.DebugDraw = l.Dynamics.b2DebugDraw;
   var X = {
       shared: {}
     },
@@ -7520,7 +7520,7 @@ var _globalExport;
       }
     }
     return {
-      animWithClass: function (a, n, m) {
+      animWithClass: function (a, n, p) {
         a.length || (a = [a]);
         a = Array.prototype.slice.call(a);
         a.forEach(a => {
@@ -7529,7 +7529,7 @@ var _globalExport;
             a.classList.remove(n);
             a.removeEventListener("animationend", b);
             a.removeEventListener("transitionend", b);
-            m && (m(), m = null);
+            p && (p(), p = null);
           };
           a.addEventListener("animationend", b);
           a.addEventListener("transitionend", b);
@@ -7540,28 +7540,28 @@ var _globalExport;
       },
       computedTransform: function (a) {
         const b = window.getComputedStyle(a);
-        let m;
+        let p;
         ["", "-webkit-", "-moz-", "-ms-", "-o-"].some(a => {
           a = b.getPropertyValue(a + "transform");
           if (!a) return !1;
-          m = a;
+          p = a;
           return !0;
         });
-        if ("none" === m) return {
+        if ("none" === p) return {
           x: 0,
           y: 0,
           rotate: 0
         };
-        let p;
+        let h;
         try {
-          p = m.split("(")[1].split(")")[0].split(",").map(a => +a);
+          h = p.split("(")[1].split(")")[0].split(",").map(a => +a);
         } catch (g) {
           throw new TypeError("Couldn't split transform, expected matrix(...)");
         }
         return {
-          x: p[4],
-          y: p[5],
-          rotate: 180 / Math.PI * Math.atan2(p[1], p[0])
+          x: h[4],
+          y: h[5],
+          rotate: 180 / Math.PI * Math.atan2(h[1], h[0])
         };
       },
       onWebAnimationFinished: function (a, n) {
@@ -7617,23 +7617,23 @@ var _globalExport;
     this.numberElem.text("" + a).addClass("show");
     window.santaApp.fire("sound-trigger", "level_transition_close");
   };
-  function ca(a, b, n, m) {
-    function p() {
-      g || (g = !0, a.removeEventListener(b, p), m && m());
+  function ca(a, b, n, p) {
+    function h() {
+      g || (g = !0, a.removeEventListener(b, h), p && p());
     }
     a = X.shared.utils.unwrapElement(a);
     var g = !1;
-    a.addEventListener(b, p);
-    window.setTimeout(p, 1E3 * n);
+    a.addEventListener(b, h);
+    window.setTimeout(h, 1E3 * n);
   }
   X.shared.pools = function () {
     const a = [];
     return {
       mixin(b, n) {
-        function m(a) {
+        function p(a) {
           n.fixed || 0 !== b.pool_.length || b.pool(a);
         }
-        function p(a, b) {
+        function h(a, b) {
           a && a.onInit.apply(a, Array.prototype.slice.call(b, 1));
           return a || null;
         }
@@ -7641,17 +7641,17 @@ var _globalExport;
         b.pool_ = [];
         a.push(b);
         b.pop = function (a) {
-          m(a);
+          p(a);
           const g = b.pool_.shift();
-          return p(g, arguments);
+          return h(g, arguments);
         };
         b.popRandom = function (a) {
-          m(a);
+          p(a);
           const g = Math.floor(Math.random() * b.pool_.length),
-            h = b.pool_[g],
-            n = b.pool_.pop();
-          n && h !== n && (b.pool_[g] = n);
-          return p(h, arguments);
+            n = b.pool_[g],
+            w = b.pool_.pop();
+          w && n !== w && (b.pool_[g] = w);
+          return h(n, arguments);
         };
         b.pool = function (a) {
           a = new b(a);
@@ -7983,11 +7983,11 @@ var _globalExport;
     this.shadowElem = $('<div class="platform-shadow"><div class="platform-shadow-hook"></div></div>').appendTo(this.elem);
   };
   X.shared.pools.mixin(X.Platform);
-  X.Platform.prototype.onInit = function (a, b, n, m, p) {
-    this.createStick2(a, b, n, m, p);
-    p = p ? -1 : 1;
-    this.caneElem.css("transform", "scaleX(" + p + ") rotate(" + m + "deg)");
-    this.shadowElem.css("transform", "translate(2px, 8px) scaleX(" + p + ") rotate(" + m + "deg)");
+  X.Platform.prototype.onInit = function (a, b, n, p, h) {
+    this.createStick2(a, b, n, p, h);
+    h = h ? -1 : 1;
+    this.caneElem.css("transform", "scaleX(" + h + ") rotate(" + p + "deg)");
+    this.shadowElem.css("transform", "translate(2px, 8px) scaleX(" + h + ") rotate(" + p + "deg)");
     this.elem.css({
       transform: "translate(" + (a - n / 2) + "px, " + b + "px)",
       width: n
@@ -7996,29 +7996,29 @@ var _globalExport;
   X.Platform.prototype.onDispose = function () {
     this.elem.remove();
   };
-  X.Platform.prototype.createStick2 = function (a, b, n, m, p) {
+  X.Platform.prototype.createStick2 = function (a, b, n, p, h) {
     var g = X.Constants.PHYSICS_SCALE,
-      y = 1 / 180 * Math.PI,
-      h = 8 * g,
+      u = 1 / 180 * Math.PI,
+      m = 8 * g,
       w = 35 * g,
-      O = 90 < m && 270 > m;
+      O = 90 < p && 270 > p;
     a *= g;
     b *= g;
     n *= g;
-    m *= y;
-    p && (m *= -1);
-    y = new U.Transform();
-    y.position = new U.Vec2(a, b);
-    y.R.Set(p ? -m : m);
-    p && (y.R.col1.x *= -1, y.R.col2.x *= -1);
+    p *= u;
+    h && (p *= -1);
+    u = new U.Transform();
+    u.position = new U.Vec2(a, b);
+    u.R.Set(h ? -p : p);
+    h && (u.R.col1.x *= -1, u.R.col2.x *= -1);
     b = new U.Vec2(0, 0);
-    p = n / 2;
-    O && (a = w / 2, b.x += a, p -= a);
-    b = U.Math.MulX(y, b);
+    h = n / 2;
+    O && (a = w / 2, b.x += a, h -= a);
+    b = U.Math.MulX(u, b);
     a = new U.PolygonShape();
-    a.SetAsOrientedBox(p, h, b, m);
+    a.SetAsOrientedBox(h, m, b, p);
     this.board.boardBody.CreateFixture2(a).SetUserData("cone");
-    O ? (m = new U.Vec2(-n / 2 + w, -w + h), m = U.Math.MulX(y, m), a = new U.CircleShape(w), a.SetLocalPosition(m)) : (O = new U.Vec2(-n / 2 + h, -w), O = U.Math.MulX(y, O), a.SetAsOrientedBox(h, w - h, O, m), this.board.boardBody.CreateFixture2(a).SetUserData("cone"), n = new U.Vec2(-n / 2 + 2 * h + w / 2, 2 * -w + 2 * h - g), n = U.Math.MulX(y, n), a.SetAsOrientedBox(w / 2, h, n, m));
+    O ? (p = new U.Vec2(-n / 2 + w, -w + m), p = U.Math.MulX(u, p), a = new U.CircleShape(w), a.SetLocalPosition(p)) : (O = new U.Vec2(-n / 2 + m, -w), O = U.Math.MulX(u, O), a.SetAsOrientedBox(m, w - m, O, p), this.board.boardBody.CreateFixture2(a).SetUserData("cone"), n = new U.Vec2(-n / 2 + 2 * m + w / 2, 2 * -w + 2 * m - g), n = U.Math.MulX(u, n), a.SetAsOrientedBox(w / 2, m, n, p));
     this.board.boardBody.CreateFixture2(a).SetUserData("cone");
   };
   X.Board = function (a, b) {
@@ -8064,10 +8064,10 @@ var _globalExport;
       this.game.controls.isLeftDown && (b -= 90);
       b = Math.min(Z.MAX_ANGLE, Math.max(-Z.MAX_ANGLE, b));
       var n = this.boardBody.GetAngularVelocity() / Math.PI * 180,
-        m = this.boardBody.GetAngle() / Math.PI * 180,
-        p = n / Z.ANGULAR_ACCELERATION,
-        g = Math.abs(b - m);
-      n = .01 > g ? 0 : g > Math.abs(n * p) ? Math.min(X.Constants.MAX_ANGULAR_VELOCITY, Math.max(-X.Constants.MAX_ANGULAR_VELOCITY, n + (b > m ? 1 : -1) * Z.ANGULAR_ACCELERATION * a)) : n > X.Constants.ANGULAR_ACCELERATION * a ? n - X.Constants.ANGULAR_ACCELERATION * a : n < -Z.ANGULAR_ACCELERATION * a ? n + X.Constants.ANGULAR_ACCELERATION * a : b - m;
+        p = this.boardBody.GetAngle() / Math.PI * 180,
+        h = n / Z.ANGULAR_ACCELERATION,
+        g = Math.abs(b - p);
+      n = .01 > g ? 0 : g > Math.abs(n * h) ? Math.min(X.Constants.MAX_ANGULAR_VELOCITY, Math.max(-X.Constants.MAX_ANGULAR_VELOCITY, n + (b > p ? 1 : -1) * Z.ANGULAR_ACCELERATION * a)) : n > X.Constants.ANGULAR_ACCELERATION * a ? n - X.Constants.ANGULAR_ACCELERATION * a : n < -Z.ANGULAR_ACCELERATION * a ? n + X.Constants.ANGULAR_ACCELERATION * a : b - p;
       this.boardBody.SetAngularVelocity(n / 180 * Math.PI);
     }
   };
@@ -8130,13 +8130,13 @@ var _globalExport;
     return (Math.round(a) % 360 + 360) % 360;
   };
   X.Controls.prototype.computeTiltDegrees_ = function (a, b, n) {
-    var m = Math.PI / 180;
-    a *= m;
-    b = Math.sin(b * m) * Math.cos(a);
-    m = -Math.sin(a);
+    var p = Math.PI / 180;
+    a *= p;
+    b = Math.sin(b * p) * Math.cos(a);
+    p = -Math.sin(a);
     a = window.innerWidth > window.innerHeight;
     n = this.getScreenAngle_(n);
-    a || 90 === n || 270 === n ? (90 === n ? this.landscapeSign_ = 1 : 270 === n ? this.landscapeSign_ = -1 : -.3 > b ? this.landscapeSign_ = 1 : .3 < b ? this.landscapeSign_ = -1 : 0 === this.landscapeSign_ && (this.landscapeSign_ = 1), n = -m * this.landscapeSign_) : 180 === n ? n = -b : (this.landscapeSign_ = 0, n = b);
+    a || 90 === n || 270 === n ? (90 === n ? this.landscapeSign_ = 1 : 270 === n ? this.landscapeSign_ = -1 : -.3 > b ? this.landscapeSign_ = 1 : .3 < b ? this.landscapeSign_ = -1 : 0 === this.landscapeSign_ && (this.landscapeSign_ = 1), n = -p * this.landscapeSign_) : 180 === n ? n = -b : (this.landscapeSign_ = 0, n = b);
     n = Math.max(-1, Math.min(1, n));
     return 180 / Math.PI * Math.asin(n);
   };
@@ -8179,20 +8179,40 @@ var _globalExport;
     this.performSpawn_ = this.performSpawn_.bind(this);
     this.goToNextSpawn_ = this.goToNextSpawn_.bind(this);
     this.queue = [];
-    this.isSpawning_ = !1;
+    this.isPullingLever_ = this.isSpawning_ = !1;
     this.spawnGen_ = this.animFallbackTimer_ = this.spawnTimer_ = 0;
+    this.elfHeadWrap_ = (this.elfElem_ = b.find(".ceiling-pipe-elf")[0] || null) ? this.elfElem_.querySelector(".elf-head-wrap") : null;
+    this.elfEyeTracks_ = this.elfElem_ ? Array.prototype.slice.call(this.elfElem_.querySelectorAll(".elf-eye-track")) : [];
+    this.elfLastTime_ = 0;
+    this.elfBlinkTimer_ = 1.6;
+    this.elfBlinkPhase_ = 0;
+    this.elfDoubleBlink_ = !1;
+    this.elfMode_ = "observe";
+    this.elfModeTimer_ = 2.8;
+    this.elfIdlePhase_ = this.elfHappyTimer_ = 0;
+    this.elfLastPoseKey_ = "";
+    this.elfCurEyeY_ = this.elfCurEyeX_ = this.elfCurRot_ = 0;
     this.reset();
   };
   X.Spawner.prototype.reset = function () {
     this.spawnGen_++;
     this.x = 600;
     this.queue = [];
-    this.isSpawning_ = !1;
+    this.isPullingLever_ = this.isSpawning_ = !1;
     this.spawnTimer_ && (window.clearTimeout(this.spawnTimer_), this.spawnTimer_ = 0);
     this.animFallbackTimer_ && (window.clearTimeout(this.animFallbackTimer_), this.animFallbackTimer_ = 0);
     this.elem.off("animationend.spawner");
     this.elem.removeClass("toggle-lever");
+    this.elfLastTime_ = 0;
+    this.elfBlinkTimer_ = 1.5;
+    this.elfBlinkPhase_ = 0;
+    this.elfMode_ = "observe";
+    this.elfModeTimer_ = 3;
+    this.elfHappyTimer_ = 0;
     this.render();
+  };
+  X.Spawner.prototype.onScore = function () {
+    this.elfHappyTimer_ = .85;
   };
   X.Spawner.prototype.spawnSphere = function (a) {
     this.queue.push(a);
@@ -8224,18 +8244,68 @@ var _globalExport;
         b.spawnTimer_ = 0;
         if (b.spawnGen_ === n) {
           var a = !1,
-            p = function () {
-              a || b.spawnGen_ !== n || (a = !0, b.animFallbackTimer_ && (window.clearTimeout(b.animFallbackTimer_), b.animFallbackTimer_ = 0), b.elem.off("animationend.spawner"), b.elem.removeClass("toggle-lever"), b.goToNextSpawn_());
+            h = function (g) {
+              g && g.target && !$(g.target).hasClass("ceiling-pipe-hand") && !$(g.target).hasClass("ceiling-pipe-lever") || a || b.spawnGen_ !== n || (a = !0, b.isPullingLever_ = !1, b.animFallbackTimer_ && (window.clearTimeout(b.animFallbackTimer_), b.animFallbackTimer_ = 0), b.elem.off("animationend.spawner"), b.elem.removeClass("toggle-lever"), b.elfMode_ = "observe", b.elfModeTimer_ = 3.2 + 2 * Math.random(), b.goToNextSpawn_());
             };
-          b.elem.on("animationend.spawner", p);
-          b.animFallbackTimer_ = window.setTimeout(p, 800);
+          b.isPullingLever_ = !0;
+          b.elem.on("animationend.spawner", h);
+          b.animFallbackTimer_ = window.setTimeout(h, 800);
           b.elem.addClass("toggle-lever");
         }
       }, 100);
     } else this.isSpawning_ = !1, console.debug("performSpawn_ without queue");
   };
+  X.Spawner.prototype.getObservedBallPos_ = function () {
+    if (!this.game || !this.game.spheres || !this.game.spheres.length) return null;
+    for (var a = null, b = Infinity, n = this.x - 55, p = 0; p < this.game.spheres.length; p++) {
+      var h = this.game.spheres[p];
+      if (h && !h.dead && h.ballBody && h.ballBody.IsActive()) {
+        var g = h.ballBody.GetPosition();
+        if (g) {
+          h = g.x / X.Constants.PHYSICS_SCALE;
+          g = g.y / X.Constants.PHYSICS_SCALE;
+          var u = Math.hypot(h - n, .6 * (g - 220));
+          u < b && (b = u, a = {
+            x: h,
+            y: g
+          });
+        }
+      }
+    }
+    return a;
+  };
+  X.Spawner.prototype.updateElf_ = function () {
+    if (this.elfElem_ && this.elfHeadWrap_) {
+      var a = window.performance && performance.now ? performance.now() / 1E3 : +new Date() / 1E3,
+        b = this.elfLastTime_ ? Math.min(.1, Math.max(0, a - this.elfLastTime_)) : .016;
+      this.elfLastTime_ = a;
+      this.elfIdlePhase_ += b;
+      this.elfBlinkTimer_ -= b;
+      0 >= this.elfBlinkTimer_ && (0 === this.elfBlinkPhase_ ? (this.elfElem_.classList.add("is-blinking"), this.elfBlinkPhase_ = 1, this.elfBlinkTimer_ = .135, this.elfDoubleBlink_ = .28 > Math.random()) : 1 === this.elfBlinkPhase_ ? (this.elfElem_.classList.remove("is-blinking"), this.elfDoubleBlink_ ? (this.elfBlinkPhase_ = 2, this.elfBlinkTimer_ = .11) : (this.elfBlinkPhase_ = 0, this.elfBlinkTimer_ = 2 + 2.8 * Math.random())) : 2 === this.elfBlinkPhase_ ? (this.elfElem_.classList.add("is-blinking"), this.elfBlinkPhase_ = 3, this.elfBlinkTimer_ = .12) : (this.elfElem_.classList.remove("is-blinking"), this.elfBlinkPhase_ = 0, this.elfBlinkTimer_ = 2.2 + 3 * Math.random()));
+      0 < this.elfHappyTimer_ && (this.elfHappyTimer_ = Math.max(0, this.elfHappyTimer_ - b));
+      this.elfModeTimer_ -= b;
+      0 >= this.elfModeTimer_ && (a = Math.random(), .48 > a ? (this.elfMode_ = "observe", this.elfModeTimer_ = 3.2 + 2.4 * Math.random()) : .76 > a ? (this.elfMode_ = "front", this.elfModeTimer_ = 2.2 + 1.6 * Math.random()) : .9 > a ? (this.elfMode_ = "left", this.elfModeTimer_ = 1.5 + 1.2 * Math.random()) : (this.elfMode_ = "lever", this.elfModeTimer_ = 1.6 + 1.2 * Math.random()));
+      var n = a = !1,
+        p = .65 * Math.sin(2.2 * this.elfIdlePhase_),
+        h = 0,
+        g = 0;
+      var u = this.getObservedBallPos_();
+      var m = this.x - 55;
+      this.isPullingLever_ ? (n = a = !1, u = 7, h = .6, g = .4) : 0 < this.elfHappyTimer_ ? (a = !0, u = 8 * Math.sin(16 * this.elfHappyTimer_), p = 2 * -Math.abs(Math.sin(12 * this.elfHappyTimer_)), g = -.3) : "front" === this.elfMode_ ? (a = !0, u ? (h = u.x - m, u = Math.max(-9, Math.min(9, h / 38)), h = Math.max(-1.2, Math.min(1.2, h / 150)), g = .9) : (u = 5 * Math.sin(1.6 * this.elfIdlePhase_), h = .9 * Math.sin(1.1 * this.elfIdlePhase_), g = .3)) : "left" === this.elfMode_ ? (n = !0, u = -10 + 3 * Math.sin(2 * this.elfIdlePhase_), h = .5, g = .4) : "lever" === this.elfMode_ ? (u = 3 + 2 * Math.sin(1.8 * this.elfIdlePhase_), h = .4) : u ? (h = u.x - m, u = Math.max(40, u.y - 120), -130 > h ? (n = !0, u = -Math.max(12, Math.min(24, 12 + u / 35)), h = .5, g = .8) : 85 >= h ? (a = !0, u = Math.max(-8, Math.min(8, h / 25)), h = Math.max(-1.1, Math.min(1.1, h / 100)), g = 1.25) : (u = Math.max(14, Math.min(25, 13 + u / 35)), h = .5, g = .9)) : (u = 15 + 3 * Math.sin(1.5 * this.elfIdlePhase_), h = .3, g = .7);
+      b = 1 - Math.exp(-10 * b);
+      this.elfCurRot_ += (u - this.elfCurRot_) * b;
+      this.elfCurEyeX_ += (h - this.elfCurEyeX_) * b;
+      this.elfCurEyeY_ += (g - this.elfCurEyeY_) * b;
+      b = a ? "F" : n ? "L" : "R";
+      b !== this.elfLastPoseKey_ && (this.elfLastPoseKey_ = b, this.elfElem_.classList.toggle("is-front", a), this.elfElem_.classList.toggle("is-left", n));
+      this.elfHeadWrap_.style.transform = "translateY(" + p.toFixed(2) + "px) rotate(" + this.elfCurRot_.toFixed(1) + "deg)";
+      b = "translate(" + this.elfCurEyeX_.toFixed(2) + "px, " + this.elfCurEyeY_.toFixed(2) + "px)";
+      for (a = 0; a < this.elfEyeTracks_.length; a++) this.elfEyeTracks_[a].style.transform = b;
+    }
+  };
   X.Spawner.prototype.render = function () {
     this.elem.css("transform", "translate3d(" + this.x + "px, 0, 0)");
+    this.updateElf_();
   };
   X.Sphere = function (a) {
     X.Sphere.counter = X.Sphere.counter % 6 + 1;
@@ -8435,7 +8505,7 @@ var _globalExport;
       Y.onFrame(b);
       this.board.update(b);
       this.boxWorld.Step(b, 10);
-      for (var n = 0, m; m = this.spheres[n]; n++) m.update(b), m.dead && this.spheres.splice(n--, 1);
+      for (var n = 0, p; p = this.spheres[n]; n++) p.update(b), p.dead && this.spheres.splice(n--, 1);
       a -= b;
     }
   };
@@ -8464,6 +8534,7 @@ var _globalExport;
     this.remainingBalls--;
     this.ballsAvailable.css("transform", "translateZ(0) scaleX(" + (this.availableBalls - this.remainingBalls) / 10 + ")");
     this.scoreboard.addScore(50 * Math.max(1, this.level + 1 - a.respawns));
+    if (this.spawner && this.spawner.onScore) this.spawner.onScore();
     0 === this.remainingBalls && (this.level === Z.LEVELS.length - 1 ? this.gameover() : this.levelUp.show(this.level + 2, this.bumpLevel_));
   };
   X.Game.prototype.start = function () {
@@ -8528,10 +8599,10 @@ var _globalExport;
   X.Game.prototype.watchSceneSize_ = function () {
     function a() {
       var a = window.innerWidth,
-        m = window.innerHeight - window.santaApp.headerSize,
-        p = 900 > a ? a / 900 : 1;
-      p = 640 > m ? Math.min(m / 640, p) : p;
-      b.setScale(p, a, m);
+        p = window.innerHeight - window.santaApp.headerSize,
+        h = 900 > a ? a / 900 : 1;
+      h = 640 > p ? Math.min(p / 640, h) : h;
+      b.setScale(h, a, p);
     }
     var b = this;
     a();

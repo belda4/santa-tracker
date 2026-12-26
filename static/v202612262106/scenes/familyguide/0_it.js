@@ -95,7 +95,7 @@ class Accordion {
   _renderItem(item) {
     const rawHref = item.href || `${item.id}.html` || '#';
     const safeHref = href(rawHref);
-    const imageBase = "/santa-tracker/static/v202612262059/img/scenes/" + item.id;
+    const imageBase = "/santa-tracker/static/v202612262106/img/scenes/" + item.id;
     return `
 <div class="accordion__card">
   <a href="${safeHref}" ${item.href ? `target="_blank"` : ''}>

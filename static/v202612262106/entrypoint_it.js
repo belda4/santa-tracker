@@ -909,7 +909,7 @@ class SantaGameLoaderElement extends HTMLElement {
 }
 customElements.define('santa-gameloader', SantaGameLoaderElement);
 const sheet$6 = new (window.CSSStyleSheetConstructor || CSSStyleSheet)();
-sheet$6.replaceSync("::slotted(img){max-height:100%}main{background:url(/santa-tracker/static/v202612262059/img/error.svg) bottom center no-repeat;background-size:cover;flex-grow:1;display:flex;flex-flow:column;align-items:center;justify-content:center;position:relative;height:100%;width:100%}main .icon{display:flex;align-items:center;justify-content:center;position:relative;width:250px;height:250px;border-radius:10000px;box-shadow:4px 14px 0 rgba(0,0,0,.125);background:#7ec6e5 url(/santa-tracker/static/v202612262059/img/snowman.png) center no-repeat;background-size:contain;box-sizing:border-box;overflow:hidden}@media(max-height: 400px){main{flex-flow:row}main .icon{width:192px;height:192px;min-width:192px;margin:0 1em}}p{font-family:\"Roboto\",\"Arial\",Sans-Serif;color:#fff;font-size:16px;line-height:28px;text-align:center;margin:2em auto;max-width:90%}a{color:inherit}.lock{position:absolute;width:100%;height:100%;display:flex;background:#0001}.lock[hidden]{display:none}.lock svg{margin:auto;padding-left:8px;padding-top:4px;width:82px;height:78px}");
+sheet$6.replaceSync("::slotted(img){max-height:100%}main{background:url(/santa-tracker/static/v202612262106/img/error.svg) bottom center no-repeat;background-size:cover;flex-grow:1;display:flex;flex-flow:column;align-items:center;justify-content:center;position:relative;height:100%;width:100%}main .icon{display:flex;align-items:center;justify-content:center;position:relative;width:250px;height:250px;border-radius:10000px;box-shadow:4px 14px 0 rgba(0,0,0,.125);background:#7ec6e5 url(/santa-tracker/static/v202612262106/img/snowman.png) center no-repeat;background-size:contain;box-sizing:border-box;overflow:hidden}@media(max-height: 400px){main{flex-flow:row}main .icon{width:192px;height:192px;min-width:192px;margin:0 1em}}p{font-family:\"Roboto\",\"Arial\",Sans-Serif;color:#fff;font-size:16px;line-height:28px;text-align:center;margin:2em auto;max-width:90%}a{color:inherit}.lock{position:absolute;width:100%;height:100%;display:flex;background:#0001}.lock[hidden]{display:none}.lock svg{margin:auto;padding-left:8px;padding-top:4px;width:82px;height:78px}");
 
 /**
  * @license
@@ -1112,7 +1112,7 @@ class SantaBadgeElement extends LitElement {
 }
 customElements.define('santa-badge', SantaBadgeElement);
 const sheet$4 = new (window.CSSStyleSheetConstructor || CSSStyleSheet)();
-sheet$4.replaceSync("@keyframes santa-overlay__hide{from{visibility:visible;pointer-events:none}to{visibility:hidden;pointer-events:none}}:host{margin:0;padding:0}svg.icon{margin:auto;width:24px;height:24px;fill:currentColor}.backdrop{display:flex;align-items:center;justify-content:center;flex-flow:column;z-index:11;transition:opacity .4s ease-in-out}main{display:flex;flex-flow:column;align-items:center;justify-content:center;position:relative;transform:translate(0);transition:transform .4s cubic-bezier(0, 1.52, 0.295, 0.86);font-family:\"Google Sans\",\"Arial\",Sans-Serif}:host([hidden]){display:block;visibility:hidden;animation:santa-overlay__hide .6s step-end forwards}:host([hidden]) .backdrop{opacity:0;transition-duration:.6s}:host([hidden]) main{transform:translateY(-100vh);transition-timing-function:cubic-bezier(0.83, 0.02, 1, 0.01)}nav,.hero{min-width:240px}nav{pointer-events:auto;background:rgba(255,255,255,.25);border-radius:12px;text-align:center;display:flex;flex-direction:column;box-sizing:border-box;padding:12px;position:relative}nav h4{color:#fff;font-size:.6em;line-height:2em;font-weight:800;margin:0;margin-top:-8px;text-transform:uppercase}nav .url{position:relative}nav .url input{cursor:copy;width:100%;border:0;border-radius:4px;font:inherit;font-size:12px;text-align:center;font-weight:400;letter-spacing:-0.5px;padding:4px;box-shadow:inset 0 0 4px rgba(0,0,0,.125);box-sizing:border-box;margin-bottom:8px;background:#fff;color:#000;transition:background .25s,color .25s}nav .url input.copy{transition:none;background:#000;color:#fff}nav .buttons{display:flex;align-items:center;justify-content:center;margin:0 4px}nav .buttons santa-button{padding:2px;margin:0 4px;width:44px;height:44px}nav .buttons santa-button svg{position:absolute;margin:auto}.hero{flex-grow:1;min-height:136px;background:url(/santa-tracker/static/v202612262059/img/overlay/gameover.svg) bottom center/contain no-repeat}@media(min-height: 500px){.hero{min-height:218px}}.hero.share{background-image:url(/santa-tracker/static/v202612262059/img/overlay/share.svg)}.hero.pause{background-image:url(/santa-tracker/static/v202612262059/img/overlay/pause.svg)}.hero.gameover-lose{background-image:url(/santa-tracker/static/v202612262059/img/overlay/gameover-lose.svg);background-size:auto calc(100% - 52px)}.hero h1{text-align:center;color:#fff;line-height:42px;font-size:42px;font-weight:800;letter-spacing:-2px;margin:0;text-shadow:1px 2px 0 rgba(0,0,0,.13);font-family:Lobster}.hero:not(.gameover) h1{display:none}.below{display:flex;align-items:space-around;justify-content:center;margin:1em;transition:opacity .4s,transform .4s}.below ::slotted(santa-card){pointer-events:auto;margin:8px;width:200px;height:120px;--radius: 12px}@media(max-width: 400px),(max-height: 400px){.below ::slotted(santa-card){font-size:.8em;width:160px;height:100px;--radius: 10px;margin:4px}}:host([hidden]) .below{opacity:0;transform:translateY(50%)}@media(max-width: 500px){.below{flex-flow:column}}@media(max-height: 500px)and (min-width: 501px){.backdrop{flex-flow:row}.below{flex-flow:column}:host([hidden]) .below{transform:translate(50%)}}");
+sheet$4.replaceSync("@keyframes santa-overlay__hide{from{visibility:visible;pointer-events:none}to{visibility:hidden;pointer-events:none}}:host{margin:0;padding:0}svg.icon{margin:auto;width:24px;height:24px;fill:currentColor}.backdrop{display:flex;align-items:center;justify-content:center;flex-flow:column;z-index:11;transition:opacity .4s ease-in-out}main{display:flex;flex-flow:column;align-items:center;justify-content:center;position:relative;transform:translate(0);transition:transform .4s cubic-bezier(0, 1.52, 0.295, 0.86);font-family:\"Google Sans\",\"Arial\",Sans-Serif}:host([hidden]){display:block;visibility:hidden;animation:santa-overlay__hide .6s step-end forwards}:host([hidden]) .backdrop{opacity:0;transition-duration:.6s}:host([hidden]) main{transform:translateY(-100vh);transition-timing-function:cubic-bezier(0.83, 0.02, 1, 0.01)}nav,.hero{min-width:240px}nav{pointer-events:auto;background:rgba(255,255,255,.25);border-radius:12px;text-align:center;display:flex;flex-direction:column;box-sizing:border-box;padding:12px;position:relative}nav h4{color:#fff;font-size:.6em;line-height:2em;font-weight:800;margin:0;margin-top:-8px;text-transform:uppercase}nav .url{position:relative}nav .url input{cursor:copy;width:100%;border:0;border-radius:4px;font:inherit;font-size:12px;text-align:center;font-weight:400;letter-spacing:-0.5px;padding:4px;box-shadow:inset 0 0 4px rgba(0,0,0,.125);box-sizing:border-box;margin-bottom:8px;background:#fff;color:#000;transition:background .25s,color .25s}nav .url input.copy{transition:none;background:#000;color:#fff}nav .buttons{display:flex;align-items:center;justify-content:center;margin:0 4px}nav .buttons santa-button{padding:2px;margin:0 4px;width:44px;height:44px}nav .buttons santa-button svg{position:absolute;margin:auto}.hero{flex-grow:1;min-height:136px;background:url(/santa-tracker/static/v202612262106/img/overlay/gameover.svg) bottom center/contain no-repeat}@media(min-height: 500px){.hero{min-height:218px}}.hero.share{background-image:url(/santa-tracker/static/v202612262106/img/overlay/share.svg)}.hero.pause{background-image:url(/santa-tracker/static/v202612262106/img/overlay/pause.svg)}.hero.gameover-lose{background-image:url(/santa-tracker/static/v202612262106/img/overlay/gameover-lose.svg);background-size:auto calc(100% - 52px)}.hero h1{text-align:center;color:#fff;line-height:42px;font-size:42px;font-weight:800;letter-spacing:-2px;margin:0;text-shadow:1px 2px 0 rgba(0,0,0,.13);font-family:Lobster}.hero:not(.gameover) h1{display:none}.below{display:flex;align-items:space-around;justify-content:center;margin:1em;transition:opacity .4s,transform .4s}.below ::slotted(santa-card){pointer-events:auto;margin:8px;width:200px;height:120px;--radius: 12px}@media(max-width: 400px),(max-height: 400px){.below ::slotted(santa-card){font-size:.8em;width:160px;height:100px;--radius: 10px;margin:4px}}:host([hidden]) .below{opacity:0;transform:translateY(50%)}@media(max-width: 500px){.below{flex-flow:column}}@media(max-height: 500px)and (min-width: 501px){.backdrop{flex-flow:row}.below{flex-flow:column}:host([hidden]) .below{transform:translate(50%)}}");
 async function shortenUrl(raw) {
   const key = 'AIzaSyBrNcGcna0TMn2uLRxhMBwxVwXUBjlZqzU';
   const domain = 'https://santatracker.google.com';
@@ -1757,7 +1757,7 @@ class SantaCardNavElement extends LitElement {
 
 </div>
 
-<img src="${"/santa-tracker/static/v202612262059/img/santa-menu.png"}" width="91" height="119" />
+<img src="${"/santa-tracker/static/v202612262106/img/santa-menu.png"}" width="91" height="119" />
 
 </div>
 </footer>
@@ -1852,7 +1852,7 @@ class SantaInterludeElement extends HTMLElement {
         this._onGone();
       }
     });
-    this._interludeAnimation = loadAnimation("/santa-tracker/static/v202612262059/img/interlude/loader.json", {
+    this._interludeAnimation = loadAnimation("/santa-tracker/static/v202612262106/img/interlude/loader.json", {
       autoplay: true,
       loop: true,
       container: lastLayer,
@@ -20157,7 +20157,7 @@ window.KLANG_CONFIG = {
     "codeboogie_sequencer": "GuS0"
   }
 };
-const audioPath = "/santa-tracker/static/v202612262059/audio";
+const audioPath = "/santa-tracker/static/v202612262106/audio";
 const masterContext = new (window.AudioContext || window.webkitAudioContext)();
 const Util = {
   now() {
@@ -21097,7 +21097,7 @@ function urlFor(sceneName, fallback, route, hash) {
   params.set('route', route);
   params.set('referrer', window.location.origin + window.location.pathname);
   const p = `?${params.toString()}`;
-  return join('/santa-tracker/static/v202612262059/src/core/loader.js', '../../scenes', sceneName, trailingIndex) + p + (hash || '');
+  return join('/santa-tracker/static/v202612262106/src/core/loader.js', '../../scenes', sceneName, trailingIndex) + p + (hash || '');
 }
 function buildLoader(loadMethod, fallback = false) {
   let activeRoute = undefined;
@@ -21141,7 +21141,7 @@ function sceneImage(sceneName) {
   if (!sceneName) {
     return Promise.reject('invalid scene name');
   }
-  const base = "/santa-tracker/static/v202612262059/img/scenes/" + sceneName;
+  const base = "/santa-tracker/static/v202612262106/img/scenes/" + sceneName;
   const img = document.createElement('img');
   img.src = base + (window.devicePixelRatio > 1 ? '_2x.png' : '_1x.png');
   img.srcset = `${base}_1x.png, ${base}_2x.png 2x`;
