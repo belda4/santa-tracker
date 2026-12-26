@@ -36,3 +36,19 @@ orientamento, poi inclina il telefono per giocare.
 ---
 
 Based on the open-source [google/santa-tracker-web](https://github.com/google/santa-tracker-web).
+
+---
+
+## Santa Tracker on iPhone: tilt not working?
+
+If Google Santa Tracker's tilt games do not move on your iPhone or iPad
+(Gumball Tilt, Glider / Elf Glider, Penguin Dash and other motion games in
+Safari on iOS), this build fixes it. Safari only delivers motion and
+orientation data after the page asks for permission with
+`DeviceOrientationEvent.requestPermission()`, which the official site never
+calls. Here the permission is requested, so tilting your iPhone actually
+plays the game.
+
+Keywords: Google Santa Tracker iPhone, Santa Tracker iOS, Gumball Tilt not
+working, Santa Tracker tilt fix, motion and orientation access Safari,
+Segui Babbo Natale iPhone, Babbo Natale inclinazione non funziona.
