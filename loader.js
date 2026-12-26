@@ -1,6 +1,6 @@
 ;(function(){var config = {
-  "staticScope": "/santa-tracker/static/v202612262038/",
-  "version": "v202612262038",
+  "staticScope": "/santa-tracker/static/v202612262059/",
+  "version": "v202612262059",
   "baseurl": "/santa-tracker/static/"
 };
 function checkFallback() {

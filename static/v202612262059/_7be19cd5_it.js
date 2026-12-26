@@ -66,7 +66,7 @@ function prepareTutorialAsset(name, callback) {
   const {
     promise,
     asset
-  } = prepareAsset("/santa-tracker/static/v202612262038/img/tutorial/" + name);
+  } = prepareAsset("/santa-tracker/static/v202612262059/img/tutorial/" + name);
   promise.then(() => {
     if (asset instanceof Image) {
       const heightRatio = asset.naturalHeight / tutorialHeight;
