@@ -766,7 +766,7 @@ var _globalExport;
     $(document).on("touchstart.glider touchend.glider pointerdown.glider", a);
   };
   e.Controls.prototype.handle = function (a) {
-    if (this.game.isPlaying) this["on" + a.type[0].toUpperCase() + a.type.slice(1)](a);else this.calibrated_ = !1;
+    if (this.game.isPlaying) this["on" + a.type[0].toUpperCase() + a.type.slice(1)](a);else this.calibrated_ = !1, this.calibStart_ = 0;
   };
   e.Controls.prototype.arrowPressed_ = !1;
   e.Controls.prototype.spacePressed_ = !1;
@@ -796,7 +796,22 @@ var _globalExport;
         f = 180 * Math.atan2(90 === a || 270 === a ? -c * g : 180 === a ? d : -d, -f) / Math.PI - 45;
         a = 180 / Math.PI * Math.asin(Math.max(-1, Math.min(1, 90 === a || 270 === a ? -d * g : 180 === a ? -c : c)));
         this.tilt = Number(a.toFixed(1));
-        this.calibrated_ || (this.baseX_ = a, this.baseY_ = f, this.calibrated_ = !0);
+        if (!this.calibrated_) {
+          var nowMs = Date.now();
+          this.calibStart_ || (this.calibStart_ = nowMs, this.calibSumX_ = 0, this.calibSumY_ = 0, this.calibCount_ = 0);
+          this.calibSumX_ += a;
+          this.calibSumY_ += f;
+          this.calibCount_++;
+          if (350 <= nowMs - this.calibStart_ && 5 <= this.calibCount_) {
+            this.baseX_ = this.calibSumX_ / this.calibCount_;
+            this.baseY_ = this.calibSumY_ / this.calibCount_;
+            this.calibrated_ = !0;
+            this.calibStart_ = 0;
+          } else {
+            this.baseX_ = a;
+            this.baseY_ = f;
+          }
+        }
         a -= this.baseX_;
         f -= this.baseY_;
         this.orientX_ = a;
@@ -815,7 +830,7 @@ var _globalExport;
   e.Controls.prototype.onFrame = function () {
     var a = 0,
       c = 0;
-    if (this.isDesktopish && !this.hasOrient_) this.keys.left && (a -= .6), this.keys.right && (a += .6), this.keys.up && (c -= .6), this.keys.down && (c += .6), this.keys.space && this.player.dropPresent();else if (this.hasOrient_) 5 < Math.abs(this.orientX_) && (a = Math.max(-.6, Math.min(.6, this.orientX_ / 25 * .6))), 7 < Math.abs(this.orientY_) && (c = -Math.max(-.6, Math.min(.6, this.orientY_ / 25 * .6)));else {
+    if (this.isDesktopish && !this.hasOrient_) this.keys.left && (a -= .6), this.keys.right && (a += .6), this.keys.up && (c -= .6), this.keys.down && (c += .6), this.keys.space && this.player.dropPresent();else if (this.hasOrient_) a = Math.sign(this.orientX_) * Math.min(.6, Math.max(0, Math.abs(this.orientX_) - 4) / 18 * .6), c = -Math.sign(this.orientY_) * Math.min(.6, Math.max(0, Math.abs(this.orientY_) - 5) / 18 * .6);else {
       var d = 270 === (null != this.lastMotionAngle_ ? this.lastMotionAngle_ : this.getScreenAngle_()) ? -1 : 1,
         f = this.accelX * d;
       d *= this.accelY;
@@ -837,9 +852,7 @@ var _globalExport;
     var c = a.originalEvent || a;
     "touch" !== c.pointerType && "pen" !== c.pointerType && this.isDesktopish || this.tryDropFromTap_(a);
   };
-  e.Controls.prototype.onTouchend = function (a) {
-    this.isDesktopish || this.tryDropFromTap_(a);
-  };
+  e.Controls.prototype.onTouchend = function () {};
   e.Controls.prototype.onKeydown = function (a) {
     a.keyCode in e.Controls.KEY_CODES_ && (this.keys[e.Controls.KEY_CODES_[a.keyCode]] = !0);
     !this.arrowPressed_ && (this.keys.left || this.keys.right || this.keys.up || this.keys.down) && (this.game.tutorial.off("keys-arrows"), this.game.tutorial.off("spacenav-arrows"), this.arrowPressed_ = !0);
@@ -1004,7 +1017,7 @@ var _globalExport;
   };
   e.Player.prototype = Object.create(e.Entity.prototype);
   e.Player.prototype.reset = function () {
-    this.setPos(0, .5 * this.game.sceneSize.height);
+    this.setPos(Math.max(8, .16 * this.game.sceneSize.width), Math.max(0, .5 * this.game.sceneSize.height - 5));
     this.velocity.x.value = 0;
     this.shake = this.velocity.y.value = 0;
     this.hasPresent = !0;
@@ -1014,8 +1027,8 @@ var _globalExport;
   e.Player.prototype.onFrame = function (a) {
     var c = this.inputVector.x,
       d = this.inputVector.y,
-      f = this.game.sceneSize.height - b.PLAYER.height,
-      g = this.game.sceneSize.width - b.PLAYER.width;
+      f = Math.max(0, this.game.sceneSize.height - 10),
+      g = Math.max(0, this.game.sceneSize.width - 20);
     0 > this.screenY ? d = 1 : this.screenY > f && (d = -1);
     0 > this.screenX ? c = 1 : this.screenX > g && (c = -1);
     this.velocity.x.moveToTarget(c, a * b.PLAYER_ACCELERATION);
@@ -1023,7 +1036,7 @@ var _globalExport;
     c = this.velocity.x.value * b.PLAYER_MAX_SPEED * a;
     d = this.velocity.y.value * b.PLAYER_MAX_SPEED * a;
     this.shake += a;
-    this.setPos(this.x + c + Math.sin(3 * this.shake) * a, this.y + d + Math.sin(4 * this.shake) * a);
+    this.setPos(Math.max(0, Math.min(g, this.x + c + Math.sin(3 * this.shake) * a)), Math.max(0, Math.min(f, this.y + d + Math.sin(4 * this.shake) * a)));
     this.elem.css("transform", "translate3D(" + this.x + "em, " + this.y + "em, 0) rotate(" + this.velocity.y.value * b.PLAYER_MAX_ROTATION + "deg)");
     this.checkCollisions_();
   };
@@ -1363,7 +1376,7 @@ var _globalExport;
       var a = d.width();
       980 > a ? a = g ? a / 980 * .75 : a / 980 : 1200 < a ? g ? a = 1 : (a /= 1200, a > b.MAX_SCALE && (a = b.MAX_SCALE)) : a = 1;
       var k = d.height();
-      0 < k && (g || 600 > k) && (a = Math.max(.25, Math.min(a, k / (b.BASE_FONT_SIZE * (500 > k ? 105 : 90)))));
+      0 < k && (g || 600 > k) && (a = Math.max(.25, Math.min(a, k / (b.BASE_FONT_SIZE * (500 > k ? 118 : 100)))));
       f.setScale(a);
       c.height = f.px2em(d.height());
       c.width = f.px2em(d.width());
