@@ -1215,19 +1215,41 @@ function installMapsShim() {
   return maps;
 }
 const apiKey = 'AIzaSyCOEXDJAUuz6VHrOu7YEvsb_ol6RhlqgZA';
+const hostedApiKey = 'AIzaSyCla6WNRonV4O3slNePPyA1t7joeblH9z0';
+const hostedHosts = new Set(['belda4.github.io']);
 const mapsApiURLBase = 'https://maps.googleapis.com/maps/api/js';
 const callbackName = '__$global_santa_maps_callback_' + Math.random().toString(16).slice(2);
-function mapsApiURL() {
+function activeApiKey() {
+  if (window.location.hostname === 'santatracker.google.com') {
+    return apiKey;
+  }
+  if (hostedHosts.has(window.location.hostname) && hostedApiKey && !hostedApiKey.includes('__HOSTED_')) {
+    return hostedApiKey;
+  }
+  return '';
+}
+function mapsApiURL(key) {
+  const lang = document.documentElement.lang || 'it';
   const params = {
     'callback': callbackName,
-    'key': apiKey,
+    'key': key,
     'v': 'quarterly',
-    'libraries': 'drawing,geometry'
+    'libraries': 'geometry',
+    'language': lang,
+    'region': lang.toUpperCase() === 'IT' ? 'IT' : 'US'
   };
-  if (document.documentElement.lang) {
-    params['language'] = document.documentElement.lang;
-  }
   return mapsApiURLBase + build(params);
+}
+function showMapsAlert(message) {
+  if (document.getElementById('santa-maps-alert')) {
+    return;
+  }
+  const banner = document.createElement('div');
+  banner.id = 'santa-maps-alert';
+  banner.setAttribute('role', 'alert');
+  banner.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:999999;' + 'background:#c62828;color:#fff;padding:10px 16px;border-radius:8px;' + 'font:500 14px/1.4 Roboto,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,0.3);' + 'max-width:90vw;text-align:center;';
+  banner.textContent = message;
+  document.body && document.body.appendChild(banner);
 }
 let mapsPromise = null;
 function load() {
@@ -1237,13 +1259,17 @@ function load() {
   return mapsPromise;
 }
 async function internalLoad() {
-  if (window.location.hostname !== 'santatracker.google.com') {
+  const key = activeApiKey();
+  if (!key) {
     return installMapsShim();
   }
+  window['gm_authFailure'] = () => {
+    showMapsAlert('Google Maps ha raggiunto il limite giornaliero di sicurezza o non è autorizzata su questo dominio.');
+  };
   const p = new Promise((resolve, reject) => {
     window[callbackName] = resolve;
     const script = document.createElement('script');
-    script.src = mapsApiURL();
+    script.src = mapsApiURL(key);
     script.onerror = reject;
     document.head.appendChild(script);
   });
