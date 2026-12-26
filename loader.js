@@ -1,6 +1,6 @@
 ;(function(){var config = {
-  "staticScope": "/santa-tracker/static/v202612261913/",
-  "version": "v202612261913",
+  "staticScope": "/santa-tracker/static/v202612262038/",
+  "version": "v202612262038",
   "baseurl": "/santa-tracker/static/"
 };
 function checkFallback() {
@@ -4477,7 +4477,7 @@ var defaults = {
   videos: ['carpool', 'comroom', 'jingle', 'liftoff', 'museum', 'office', 'onvacation', 'penguinproof', 'reindeerworries', 'reload', 'santasback', 'satellite', 'selfies', 'slackingoff', 'takeoff', 'temptation', 'tired', 'wheressanta', 'workshop', 'likealight', 'yulelog'],
   refreshEvery: 60,
   useGeoIP: true,
-  showTracker: false,
+  showTracker: true,
   showPostcards: true,
   routeJitter: 10
 };
