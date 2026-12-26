@@ -1104,13 +1104,13 @@ var _globalExport;
     }
   };
   e.shared.Scoreboard = h;
-  function m(a, c) {
+  function n(a, c) {
     a = b ? b[a] : void 0;
     return +a === a ? a : c;
   }
   function h(a, c, d) {
     this.game = a;
-    this.initialCountdown_ = m("INITIAL_COUNTDOWN", 60);
+    this.initialCountdown_ = n("INITIAL_COUNTDOWN", 60);
     this.levels = d || 0;
     this.score = this.level = 0;
     this.countdown = this.initialCountdown_;
@@ -1131,7 +1131,7 @@ var _globalExport;
   h.prototype.onFrame = function (a) {
     this.countdown -= a;
     const c = Math.ceil(this.countdown);
-    c !== this.lastSeconds && (this.lastSeconds = c, 0 < a && (0 > this.countdown && (this.countdown = 0, this.game.gameover()), a = m("COUNTDOWN_FLASH", 10), a = c <= a && 0 !== c, this.losing !== a && (this.losing = a, 0 < c && window.santaApp.fire("sound-trigger", a ? "game_hurry_up" : "game_hurry_up_end"))), this.announce_());
+    c !== this.lastSeconds && (this.lastSeconds = c, 0 < a && (0 > this.countdown && (this.countdown = 0, this.game.gameover()), a = n("COUNTDOWN_FLASH", 10), a = c <= a && 0 !== c, this.losing !== a && (this.losing = a, 0 < c && window.santaApp.fire("sound-trigger", a ? "game_hurry_up" : "game_hurry_up_end"))), this.announce_());
   };
   h.prototype.addScore = function (a) {
     a && (this.score += a, this.announce_());
@@ -1153,20 +1153,20 @@ var _globalExport;
       });
     }, 1);
   };
-  function n(a) {
+  function p(a) {
     "string" === typeof a && (a = a.split(/\s+/g));
     return a.filter(Boolean);
   }
   e.shared.Tutorial = class {
     constructor(a) {
-      this._tutorials = n(a);
+      this._tutorials = p(a);
       this._dismissed = new Set();
     }
     start() {
       window.santaApp.fire("tutorial-queue", this._tutorials);
     }
     off(a, ...c) {
-      a = n(a).concat(c).filter(a => {
+      a = p(a).concat(c).filter(a => {
         if (this._dismissed.has(a)) return !1;
         this._dismissed.add(a);
         return !0;
@@ -1347,6 +1347,8 @@ var _globalExport;
     function a() {
       var a = d.width();
       980 > a ? a = g ? a / 980 * .75 : a / 980 : 1200 < a ? g ? a = 1 : (a /= 1200, a > b.MAX_SCALE && (a = b.MAX_SCALE)) : a = 1;
+      var m = d.height();
+      0 < m && (a = Math.max(.25, Math.min(a, m / (75 * b.BASE_FONT_SIZE))));
       f.setScale(a);
       c.height = f.px2em(d.height());
       c.width = f.px2em(d.width());
