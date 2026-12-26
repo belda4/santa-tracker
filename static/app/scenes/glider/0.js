@@ -508,10 +508,10 @@ var _globalExport;
         c.popRandom = function (a) {
           f(a);
           const d = Math.floor(Math.random() * c.pool_.length),
-            k = c.pool_[d],
-            l = c.pool_.pop();
-          l && k !== l && (c.pool_[d] = l);
-          return g(k, arguments);
+            l = c.pool_[d],
+            m = c.pool_.pop();
+          m && l !== m && (c.pool_[d] = m);
+          return g(l, arguments);
         };
         c.pool = function (a) {
           a = new c(a);
@@ -731,7 +731,7 @@ var _globalExport;
         let g;
         try {
           g = f.split("(")[1].split(")")[0].split(",").map(a => +a);
-        } catch (k) {
+        } catch (l) {
           throw new TypeError("Couldn't split transform, expected matrix(...)");
         }
         return {
@@ -762,7 +762,8 @@ var _globalExport;
     this.isDesktopish = !e.shared.utils.touchEnabled;
     this.keys = {};
     a = this.handle.bind(this);
-    $(window).on("keydown.glider keyup.glider", a).on("deviceorientation.glider", a).on("devicemotion.glider", a).on("touchend.glider", a);
+    $(window).on("keydown.glider keyup.glider", a).on("deviceorientation.glider", a).on("devicemotion.glider", a);
+    $(document).on("touchstart.glider touchend.glider pointerdown.glider", a);
   };
   e.Controls.prototype.handle = function (a) {
     if (this.game.isPlaying) this["on" + a.type[0].toUpperCase() + a.type.slice(1)](a);else this.calibrated_ = !1;
@@ -826,8 +827,18 @@ var _globalExport;
     this.player.inputVector.x = a;
     this.player.inputVector.y = c;
   };
-  e.Controls.prototype.onTouchend = function () {
-    this.isDesktopish || this.player.dropPresent();
+  e.Controls.prototype.tryDropFromTap_ = function (a) {
+    (a = a && a.target) && a.closest && a.closest("button, a") || this.player.dropPresent();
+  };
+  e.Controls.prototype.onTouchstart = function (a) {
+    this.tryDropFromTap_(a);
+  };
+  e.Controls.prototype.onPointerdown = function (a) {
+    var c = a.originalEvent || a;
+    "touch" !== c.pointerType && "pen" !== c.pointerType && this.isDesktopish || this.tryDropFromTap_(a);
+  };
+  e.Controls.prototype.onTouchend = function (a) {
+    this.isDesktopish || this.tryDropFromTap_(a);
   };
   e.Controls.prototype.onKeydown = function (a) {
     a.keyCode in e.Controls.KEY_CODES_ && (this.keys[e.Controls.KEY_CODES_[a.keyCode]] = !0);
@@ -996,6 +1007,7 @@ var _globalExport;
     this.setPos(0, .5 * this.game.sceneSize.height);
     this.velocity.x.value = 0;
     this.shake = this.velocity.y.value = 0;
+    this.hasPresent = !0;
     e.utils.restartAnimation(this.elem.parent());
     this.onFrame(0);
   };
@@ -1350,8 +1362,8 @@ var _globalExport;
     function a() {
       var a = d.width();
       980 > a ? a = g ? a / 980 * .75 : a / 980 : 1200 < a ? g ? a = 1 : (a /= 1200, a > b.MAX_SCALE && (a = b.MAX_SCALE)) : a = 1;
-      var m = d.height();
-      0 < m && (a = Math.max(.25, Math.min(a, m / (75 * b.BASE_FONT_SIZE))));
+      var k = d.height();
+      0 < k && (g || 600 > k) && (a = Math.max(.25, Math.min(a, k / (b.BASE_FONT_SIZE * (500 > k ? 105 : 90)))));
       f.setScale(a);
       c.height = f.px2em(d.height());
       c.width = f.px2em(d.width());
