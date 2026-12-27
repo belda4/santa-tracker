@@ -13,17 +13,64 @@ after the page asks for permission with
 calls it. This build asks for that permission, so tilting your iPhone
 actually plays the game.
 
-## What's fixed
+## What's added
 
-- **Tilt controls on iOS Safari** — Gumball Tilt, Elf Glider and the other
-  motion games respond to tilting, in portrait, after tapping **Allow**
-  when Safari asks for motion and orientation access.
-- **Elf Glider** — presents dropped into chimneys register reliably,
-  candies and time pickups match the elf you see, and audio stops cleanly
-  when you close or switch tabs.
-- **Mercator** — regions stay draggable by touch after the first level.
-- **Audio, touch and orientation** fixes across the village.
-- **Live Santa tracker** on by default, and no cookie banner.
+This is an unofficial community build based on Google's open-source
+[google/santa-tracker-web](https://github.com/google/santa-tracker-web):
+all artwork, audio and original code are Google's. On top of the original,
+this build adds and fixes the following.
+
+**iPhone and iPad (iOS Safari)**
+
+- **Tilt controls that actually work** — Safari only delivers motion and
+  orientation data after the page asks for permission with
+  `DeviceOrientationEvent.requestPermission()`, and the official site never
+  calls it, so tilt games never moved on iPhone. This build asks: tap
+  **Allow** and Gumball Tilt, Elf Glider and the other motion games respond
+  to tilting, in portrait.
+- **Audio, touch and orientation fixes** across the village, including a
+  global Web Audio unlock so sounds start reliably on iOS, and a mute
+  setting that is remembered across games and tabs.
+
+**Games fixed**
+
+- **Elf Glider** — wider view with more sky on phones, neutral tilt
+  calibrated at the start of each run, one present per tap, presents
+  dropped into chimneys register reliably (swept collision against the
+  visible chimney mouth), candy and time pickups match the elf you see,
+  and audio stops cleanly when you close or switch tabs.
+- **Mercator** — regions stay draggable by touch after the first level
+  (in the original, placed regions intercepted later drags).
+- **Gumball Tilt** — the little elf on the top pipe blinks, turns and
+  watches your game, and the scene is tall enough that he is not clipped
+  on iPhone.
+- **Jam Band** — drummer loop offset fixed.
+
+**The live tracker**
+
+- **Santa delivers all year** — the live tracker is on by default, not
+  only on December 24.
+- **One continuous journey** — Santa's position comes from the real clock
+  on a 25-hour cycle anchored to the real takeoff (December 24, 10:00
+  UTC). Everyone sees him in the same place at the same moment, and if
+  you come back later he has moved on. On December 24 the position
+  matches the real delivery schedule.
+- **Map fallback** — if the Google Maps quota or key fails, the tracker
+  silently switches to a free map instead of breaking.
+- **No cookie banner.**
+
+**Languages**
+
+- **Complete Italian and English versions**, side by side:
+  [English](https://belda4.github.io/santa-tracker/en/) ·
+  [Italiano](https://belda4.github.io/santa-tracker/).
+
+**Small details**
+
+- **Santa in the menu laughs** — tap the Santa in the bottom-right corner
+  of the village and he plays a ho-ho-ho with an animated face.
+- **Fonts restored** — Lobster and Roboto load where the original build
+  was missing them (for example in Matching and Gumball).
 
 | Gumball Tilt | Elf Glider |
 |---|---|
@@ -44,14 +91,69 @@ actually plays the game.
 
 **[▶ Gioca ora](https://belda4.github.io/santa-tracker/)** · [English version](https://belda4.github.io/santa-tracker/en/)
 
-È il Santa Tracker completo di Google, con le correzioni per iPhone e iPad:
-sul sito ufficiale i giochi con l'inclinazione non si muovevano, perché
-Safari consegna i dati di movimento solo dopo che la pagina chiede il
-permesso, e il sito ufficiale non lo chiedeva mai. Qui il permesso viene
-chiesto: tocca **Consenti** e inclina il telefono per giocare. Corretti
-anche elfo volante (regali nei camini, raccolte, audio alla chiusura),
-Mercator (trascinamento touch dopo il primo livello), audio e orientamento.
-Tracker di Babbo Natale dal vivo attivo di default, niente banner cookie.
+## Cosa ho aggiunto
+
+È una build non ufficiale basata sul progetto open source di Google
+[google/santa-tracker-web](https://github.com/google/santa-tracker-web):
+disegni, audio e codice originale sono di Google. Sopra l'originale,
+questa versione aggiunge e corregge quanto segue.
+
+**iPhone e iPad (Safari iOS)**
+
+- **Inclinazione che funziona davvero** — Safari consegna i dati di
+  movimento e orientamento solo dopo che la pagina chiede il permesso con
+  `DeviceOrientationEvent.requestPermission()`, e il sito ufficiale non
+  lo chiede mai, quindi su iPhone i giochi con l'inclinazione non si
+  muovevano. Qui il permesso viene chiesto: tocca **Consenti** e Gumball
+  Tilt, l'elfo volante e gli altri giochi di movimento rispondono
+  all'inclinazione, in verticale.
+- **Correzioni ad audio, touch e orientamento** in tutto il villaggio,
+  compreso lo sblocco globale dell'audio Web così i suoni partono in modo
+  affidabile su iOS, e l'impostazione di muto ricordata tra giochi e
+  schede.
+
+**Giochi corretti**
+
+- **Elfo volante (Elf Glider)** — visuale più larga con più cielo sul
+  telefono, inclinazione neutra calibrata a inizio partita, un regalo a
+  ogni tocco, regali nei camini registrati in modo affidabile (controllo
+  sulla bocca visibile del camino), caramelle e tempo raccolti pari
+  all'elfo che vedi, e audio che si spegne pulito quando chiudi o cambi
+  scheda.
+- **Mercator** — le regioni restano trascinabili col touch anche dopo il
+  primo livello (nell'originale quelle già piazzate intercettavano i
+  trascinamenti successivi).
+- **Gumball Tilt** — il piccolo elfo sul tubo in alto sbatte le palpebre,
+  si gira e guarda la tua partita, e la scena è abbastanza alta da non
+  tagliarlo su iPhone.
+- **Jam Band** — corretto lo sfasamento del loop del batterista.
+
+**Il tracker dal vivo**
+
+- **Babbo Natale consegna tutto l'anno** — il tracker dal vivo è attivo
+  di default, non solo il 24 dicembre.
+- **Un unico viaggio continuo** — la posizione di Babbo Natale viene
+  dall'orologio vero, su un ciclo di 25 ore ancorato alla partenza reale
+  (24 dicembre, 10:00 UTC). Tutti lo vedono nello stesso punto allo
+  stesso momento, e se torni più tardi è andato avanti. Il 24 dicembre
+  la posizione coincide con gli orari veri delle consegne.
+- **Mappa di riserva** — se la quota o la chiave di Google Maps smette di
+  funzionare, il tracker passa in silenzio a una mappa gratuita invece
+  di rompersi.
+- **Niente banner cookie.**
+
+**Lingue**
+
+- **Versioni complete in italiano e in inglese**, una accanto all'altra:
+  [Italiano](https://belda4.github.io/santa-tracker/) ·
+  [English](https://belda4.github.io/santa-tracker/en/).
+
+**Piccoli dettagli**
+
+- **Babbo Natale nel menu ride** — tocca il Babbo Natale in basso a
+  destra nel villaggio e fa ho-ho-ho con la faccia animata.
+- **Font ripristinati** — Lobster e Roboto si caricano dove la build
+  originale li perdeva (per esempio in Matching e in Gumball).
 
 ---
 
