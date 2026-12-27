@@ -568,7 +568,7 @@ var _globalExport;
   e.Building = function (a) {
     e.Entity.call(this);
     this.game = a;
-    this.elem = $('<div class="building hidden"></div>');
+    this.elem = $('<div class="building hidden"></div>').css("left", 0);
     this.chimneysElem = $('<div class="chimneys">').appendTo(this.elem);
     this.type = Math.floor(Math.random() * b.TOTAL_BUILDINGS);
     this.info = b.BUILDINGS[this.type];
@@ -593,6 +593,7 @@ var _globalExport;
     this.setPos(this.game.sceneSize.width, this.game.sceneSize.height - this.height);
   };
   e.Building.prototype.onFrame = function (a) {
+    this.previousScreenX = this.screenX;
     this.setPos(this.x - this.game.buildingSpeed * a, this.game.sceneSize.height - this.height);
     this.screenX > -this.originalwidth ? this.elem.css("transform", "translate3d(" + this.x + "em, 0, 0)") : this.remove();
   };
@@ -1177,12 +1178,29 @@ var _globalExport;
     }
   };
   e.Present.prototype.checkCollisions_ = function (a) {
-    var c = this.screenX,
-      d = Math.min(a, this.screenY),
-      f = Math.max(a, this.screenY) + b.PRESENT.height,
-      g = this;
-    this.game.forEachActiveChimney(function (a) {
-      !g.dead && !a.isHit && c < a.screenX + a.width && c + b.PRESENT.width > a.screenX && d < a.screenY + a.height && f > a.screenY && (g.elem.addClass("hidden"), g.remove(), a.hit());
+    const previousTop = a;
+    const previousBottom = previousTop + b.PRESENT.height;
+    const currentBottom = this.screenY + b.PRESENT.height;
+    const fall = this.screenY - previousTop;
+    this.game.forEachActiveChimney(chimney => {
+      if (this.dead) return;
+      const top = chimney.screenY;
+      const bottom = top + chimney.height;
+      if (currentBottom < top || previousTop > bottom) return;
+
+      // Only count horizontal overlap while the gift is passing the chimney mouth.
+      const enter = fall > 0 ? Math.max(0, (top - previousBottom) / fall) : 0;
+      const leave = fall > 0 ? Math.min(1, (bottom - previousTop) / fall) : 1;
+      const travel = chimney.parent.screenX - chimney.parent.previousScreenX;
+      const leftAtStart = chimney.screenX - travel * (1 - enter);
+      const leftAtEnd = chimney.screenX - travel * (1 - leave);
+      const edgeTolerance = .65;
+      const left = Math.min(leftAtStart, leftAtEnd) - edgeTolerance;
+      const right = Math.max(leftAtStart, leftAtEnd) + chimney.width + edgeTolerance;
+      if (this.screenX <= right && this.screenX + b.PRESENT.width >= left) {
+        this.remove();
+        chimney.hit();
+      }
     });
   };
   e.shared.Gameover = class {
@@ -1354,13 +1372,21 @@ var _globalExport;
       this.updateBuildings_(c);
       this.updateClouds_(c);
       this.updateLevel_(c);
-      var d = [];
-      this.root.walk(function (a) {
-        a.onFrame(c);
-        a.dead && d.push(a);
+      const dead = [];
+      const presents = [];
+      this.root.walk(entity => {
+        if (entity instanceof e.Present) {
+          presents.push(entity);
+        } else {
+          entity.onFrame(c);
+          if (entity.dead) dead.push(entity);
+        }
       });
-      a = 0;
-      for (var f; f = d[a]; a++) f.parent.removeChild(f);
+      for (const present of presents) {
+        present.onFrame(c);
+        if (present.dead) dead.push(present);
+      }
+      for (const entity of dead) entity.parent.removeChild(entity);
       this.requestId = window.requestAnimationFrame(this.onFrame);
     }
   };
@@ -1406,7 +1432,7 @@ var _globalExport;
   };
   e.Game.prototype.forEachActiveChimney = function (a) {
     this.root.walk(function (c) {
-      c instanceof e.Chimney && !c.isHit && a(c);
+      c instanceof e.Chimney && !c.isHit && !c.parent.dead && a(c);
     });
   };
   e.Game.prototype.caughtItem = function (a, c) {

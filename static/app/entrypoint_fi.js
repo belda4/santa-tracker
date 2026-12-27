@@ -20837,13 +20837,16 @@ class AudioSource extends EventTarget {
       }
     }
   }
+  _clearFade() {
+    window.clearTimeout(this._fadeOutTimeout);
+    this._fadeOutTimeout = 0;
+    this._fadeOutTime = 0.0;
+  }
   _resetFade() {
     const g = this._output.gain;
     g.cancelScheduledValues(0);
     g.setValueAtTime(this._volume, 0);
-    window.clearTimeout(this._fadeOutTimeout);
-    this._fadeOutTimeout = 0;
-    this._fadeOutTime = 0.0;
+    this._clearFade();
   }
   _internalPlay(when, offset = 0) {
     const lastSource = this._sources[0] || null;
@@ -20960,17 +20963,17 @@ class AudioSource extends EventTarget {
   }
   stop() {
     this._resetFade();
+    return this._stopSources(this._sources.splice(0, 1));
+  }
+  _stopSources(sources) {
     if (this._loop) {
       this._startTime = 0.0;
       this._performanceStart = 0.0;
     }
-    const sourceToStop = this._sources.shift() || null;
-    if (sourceToStop === null) {
-      return false;
-    }
-    if (sourceToStop.playbackState == undefined || sourceToStop.playbackState > 0) {
+    if (!sources.length) return false;
+    for (const source of sources) {
       try {
-        sourceToStop.stop();
+        source.stop();
       } catch (e) {}
     }
     this.dispatchEvent(new Event('ended'));
@@ -20983,9 +20986,7 @@ class AudioSource extends EventTarget {
     const g = this._output.gain;
     const wasFading = this._fadeOutTimeout !== 0;
     if (wasFading) {
-      window.clearTimeout(this._fadeOutTimeout);
-      this._fadeOutTimeout = 0;
-      this._fadeOutTime = 0.0;
+      this._clearFade();
     } else {
       g.value = 0.0;
     }
@@ -21002,8 +21003,19 @@ class AudioSource extends EventTarget {
       return true;
     }
     Util.curveParamLin(this._output.gain, 0, duration, when);
-    const after = (when + duration - now) * 1000;
-    this._fadeOutTimeout = window.setTimeout(() => this.stop(), after);
+    const end = when + duration;
+    window.clearTimeout(this._fadeOutTimeout);
+    const finish = () => {
+      const remaining = end - masterContext.currentTime;
+      if (remaining > 0 && masterContext.state === 'running') {
+        this._fadeOutTimeout = window.setTimeout(finish, Math.max(10, remaining * 1000));
+        return;
+      }
+      // Leave the gain at zero until the next play so stopping cannot make a click.
+      this._clearFade();
+      this._stopSources(this._sources.splice(0));
+    };
+    this._fadeOutTimeout = window.setTimeout(finish, (end - now) * 1000);
     this._fadeOutTime = when;
   }
   get stopping() {
@@ -21197,17 +21209,20 @@ function prepare$1() {
       return masterOutMuted;
     },
     set muted(v) {
+      this.setMuted(v, document.hidden ? 0.04 : 0.5);
+    },
+    setMuted(v, fadeDuration) {
       if (v === masterOutMuted) {
         return;
       }
       masterOutMuted = v;
       const target = masterOutMuted ? 0 : 1;
-      if (masterContext.state !== 'running' || clockStalled || document.hidden) {
+      if (masterContext.state !== 'running' || clockStalled) {
         masterOut.output.gain.cancelScheduledValues(0);
         masterOut.output.gain.setValueAtTime(target, masterContext.currentTime);
         masterOut.output.gain.value = target;
       } else {
-        Util.curveParamLin(masterOut.output.gain, target, 0.5);
+        Util.curveParamLin(masterOut.output.gain, target, fadeDuration);
       }
       if (!masterOutMuted && !document.hidden) {
         if (masterContext.state !== 'running') {
@@ -22047,6 +22062,9 @@ const kplayInstance = prepare$1();
     }
   };
   document.addEventListener('visibilitychange', onReturnToForeground);
+  window.addEventListener('pagehide', () => {
+    kplayInstance.setMuted(true, 0.04);
+  });
   window.addEventListener('focus', onReturnToForeground);
   window.addEventListener('pageshow', onReturnToForeground);
   window.addEventListener('click', tryRecoverAudio, true);
@@ -22057,11 +22075,12 @@ const kplayInstance = prepare$1();
   kplayInstance.preload(['village_desktop', 'generic']);
 })();
 window.addEventListener(playEvent, ev => kplayInstance.play(...ev.detail));
+let silentGliderExit = false;
 interludeElement.addEventListener('transition_in', () => {
-  kplayInstance.play('menu_transition_game_in');
+  if (!silentGliderExit) kplayInstance.play('menu_transition_game_in');
 });
 interludeElement.addEventListener('transition_out', () => {
-  kplayInstance.play('menu_transition_game_out');
+  if (!silentGliderExit) kplayInstance.play('menu_transition_game_out');
 });
 const setStatusAfterIosPermission = status => {
   if ((status === '' || status === 'restart') && g.getState().sceneTilt && needsIosTiltPermission()) {
@@ -22485,7 +22504,8 @@ async function runner(control, route) {
 }
 loaderElement.addEventListener(events.load, async ev => {
   const sc = kplayInstance;
-  sc.stopAll(0.2);
+  silentGliderExit = g.getState().route === 'glider';
+  sc.stopAll(silentGliderExit ? 0.35 : 0.2);
   interludeElement.show();
   tutorialOverlayElement.reset();
   chromeElement.navOpen = false;
