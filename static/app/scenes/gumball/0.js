@@ -8601,7 +8601,7 @@ var _globalExport;
       var a = window.innerWidth,
         p = window.innerHeight - window.santaApp.headerSize,
         h = 900 > a ? a / 900 : 1;
-      h = 640 > p ? Math.min(p / 640, h) : h;
+      h = 800 > p ? Math.min(p / 800, h) : h;
       b.setScale(h, a, p);
     }
     var b = this;
