@@ -440,11 +440,13 @@ var _globalExport;
     this.fromLang = this.$languagesFrom.val();
     this.$phrasesFrom.find("span").hide();
     this.$phrasesFrom.find('span[data-lang="' + this.fromLang + '"]').css("display", "table-cell");
+    this.$languagesFrom.blur();
   };
   b.Scene.prototype.onSelectToLanguage_ = function () {
     this.toLang = this.$languagesTo.val();
     this.$phrasesTo.find("span").hide();
     this.$phrasesTo.find('span[data-lang="' + this.toLang + '"]').css("display", "table-cell");
+    this.$languagesTo.blur();
   };
   b.Scene.prototype.disableTutorial_ = function () {
     this.tutorial_.off("translations.svg");

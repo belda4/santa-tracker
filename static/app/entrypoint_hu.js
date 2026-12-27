@@ -1980,6 +1980,8 @@ class SantaInterludeElement extends HTMLElement {
     this.shadowRoot.adoptedStyleSheets = [sheet];
     this._animatePromise = null;
     this._animateResolve = null;
+    this._showFallbackTimer = 0;
+    this._hideFallbackTimer = 0;
     this._anyVisible = false;
     this._hostElement = Object.assign(document.createElement('div'), {
       id: 'host'
@@ -2010,7 +2012,9 @@ class SantaInterludeElement extends HTMLElement {
     });
     this._hostElement.addEventListener('transitionend', ev => {
       if (this.active) {
-        if (ev.target === lastLayer) {
+        if (ev.target === lastLayer && this._animateResolve) {
+          window.clearTimeout(this._showFallbackTimer);
+          this._showFallbackTimer = 0;
           this._animateResolve(true);
         }
       } else if (ev.target === this._hostElement.firstElementChild) {
@@ -2034,12 +2038,16 @@ class SantaInterludeElement extends HTMLElement {
   connectedCallback() {
     this._updateAnimation();
     Promise.resolve().then(() => {
-      if (this.isConnected && this.active) {
+      if (this.isConnected && this.active && this._animateResolve) {
+        window.clearTimeout(this._showFallbackTimer);
+        this._showFallbackTimer = 0;
         this._animateResolve(true);
       }
     });
   }
   _onStart() {
+    window.clearTimeout(this._hideFallbackTimer);
+    this._hideFallbackTimer = 0;
     this._anyVisible = true;
     this._interludeAnimation.play();
     this.dispatchEvent(new CustomEvent('transition_in'));
@@ -2050,6 +2058,11 @@ class SantaInterludeElement extends HTMLElement {
     this._hostElement.classList.add('direction');
   }
   _onGone() {
+    window.clearTimeout(this._hideFallbackTimer);
+    this._hideFallbackTimer = 0;
+    if (!this._anyVisible) {
+      return;
+    }
     window.removeEventListener('resize', this._onWindowResize);
     this._anyVisible = false;
     this._interludeAnimation.stop();
@@ -2096,13 +2109,29 @@ class SantaInterludeElement extends HTMLElement {
         }
       });
       this._onStart();
+      window.clearTimeout(this._showFallbackTimer);
+      this._showFallbackTimer = window.setTimeout(() => {
+        this._showFallbackTimer = 0;
+        if (this.active && this._animateResolve) {
+          this._animateResolve(true);
+        }
+      }, 1400);
       return;
     }
+    window.clearTimeout(this._showFallbackTimer);
+    this._showFallbackTimer = 0;
     if (this._animateResolve) {
       this._animateResolve(false);
       this._animateResolve = null;
       this._animatePromise = null;
     }
+    window.clearTimeout(this._hideFallbackTimer);
+    this._hideFallbackTimer = window.setTimeout(() => {
+      this._hideFallbackTimer = 0;
+      if (!this.active) {
+        this._onGone();
+      }
+    }, 1400);
   }
 }
 customElements.define('santa-interlude', SantaInterludeElement);
