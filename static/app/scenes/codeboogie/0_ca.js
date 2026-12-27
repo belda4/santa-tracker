@@ -17670,9 +17670,7 @@ var _globalExport;
       this.name = a;
       this.frame = 0;
       this.frameCount = E[a];
-      // The split has 96 frames, including the return to standing. Fit them into one bar.
-      const framesPerBeat = a === D.Step.SPLIT ? this.frameCount / 4 : 12;
-      this.frameDuration = 1000 * (60 / c) / framesPerBeat;
+      this.frameDuration = 1000 * (60 / c) / 12;
       this.elapsedTime = 0;
       this.paused = !0;
       this.data = d;
@@ -18158,7 +18156,20 @@ var _globalExport;
     start(a) {
       a.freestyle && this.moveTiles.setLength(a.animationQueue.length - 1);
       this.lastResult = a;
-      this.animationQueue = a.animationQueue.slice();
+      this.animationQueue = [];
+      for (const move of a.animationQueue) {
+        this.animationQueue.push(move);
+        const teacherSplits = move.teacherStep === D.Step.SPLIT;
+        const playerSplits = move.playerStep === D.Step.SPLIT;
+        if (teacherSplits || playerSplits) {
+          // The split needs two bars at the normal sprite speed.
+          this.animationQueue.push({
+            continuesSplit: true,
+            teacherStep: teacherSplits ? null : D.Step.IDLE,
+            playerStep: playerSplits ? null : D.Step.IDLE
+          });
+        }
+      }
       this.moveTiles.reset();
       this.title.setTitle(this.animationQueue[0] && this.animationQueue[0].title, !0);
       a.watching() && (this.player.setState("is-watching"), this.teacher.setState("is-showing"));
@@ -18175,6 +18186,7 @@ var _globalExport;
     }
     onMusicBar() {
       let a = this.currentAnimation;
+      if (a?.continuesSplit) return;
       if (a) a.isCountdown && (this.dispatchEvent({
         type: "start"
       }), this.isPlaying = !0), a.tile && this.moveTiles.add(a.tile), a.teacherStep !== D.Step.IDLE && (a.playerStep === a.teacherStep ? l.triggerEvent("cb_ingame_win") : a.playerStep === D.Step.FAIL && l.triggerEvent("cb_ingame_fail")), a.isCountdown && !this.title.currentCount && this.title.setTitle(a.title, !0, 2), this.dispatchEvent({
@@ -18184,6 +18196,11 @@ var _globalExport;
     }
     onAnimationBar(a) {
       let c = this.animationQueue[0];
+      if (c?.continuesSplit) {
+        if (c.teacherStep) this.teacher.play(c.teacherStep, a);
+        if (c.playerStep) this.player.play(c.playerStep, a);
+        return;
+      }
       c ? (this.teacher.play(c.teacherStep, a), this.player.play(c.playerStep, a), this.title.setTitle(c.title, c.isIntro, c.isCountdown ? 1 : null)) : (this.teacher.play(D.Step.IDLE, a), this.player.play(D.Step.IDLE, a), this.title.setTitle(this.lastResult && this.lastResult.endTitle));
     }
     onBeat(a, c) {
