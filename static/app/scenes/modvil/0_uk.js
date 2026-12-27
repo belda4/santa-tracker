@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "\u0421\u0430\u043D\u0442\u0430-\u041A\u043B\u0430\u0443\u0441 \u0441\u043A\u043E\u0440\u043E \u043F\u0440\u0438\u0431\u0443\u0434\u0435";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `Санта-Клаус прибуде приблизно за ${floor} год 30 хв`;
   }
-  const value = floor + suffix;
   const raw = "\u0421\u0430\u043D\u0442\u0430-\u041A\u043B\u0430\u0443\u0441 \u043F\u0440\u0438\u0431\u0443\u0434\u0435 \u043F\u0440\u0438\u0431\u043B\u0438\u0437\u043D\u043E \u0437\u0430 {{hours}} \u0433\u043E\u0434";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

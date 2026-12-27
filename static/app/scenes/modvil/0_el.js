@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "\u039F \u0386\u03B3\u03B9\u03BF\u03C2 \u0392\u03B1\u03C3\u03AF\u03BB\u03B7\u03C2 \u03B8\u03B1 \u03C6\u03C4\u03AC\u03C3\u03B5\u03B9 \u03C3\u03CD\u03BD\u03C4\u03BF\u03BC\u03B1";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `Ο Άγιος Βασίλης θα φτάσει σε περίπου ${floor} ${floor === 1 ? "ώρα" : "ώρες"} και 30 λεπτά`;
   }
-  const value = floor + suffix;
   const raw = "\u039F \u0386\u03B3\u03B9\u03BF\u03C2 \u0392\u03B1\u03C3\u03AF\u03BB\u03B7\u03C2 \u03B8\u03B1 \u03C6\u03C4\u03AC\u03C3\u03B5\u03B9 \u03C3\u03B5 \u03C0\u03B5\u03C1\u03AF\u03C0\u03BF\u03C5 {{hours}} \u03CE\u03C1\u03B5\u03C2";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

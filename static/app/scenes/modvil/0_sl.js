@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "Bo\u017Ei\u010Dek bo kmalu prispel";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `Božiček bo prispel čez približno ${floor} h in 30 min`;
   }
-  const value = floor + suffix;
   const raw = "Bo\u017Ei\u010Dek bo prispel \u010Dez pribli\u017Eno toliko ur: {{hours}}";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

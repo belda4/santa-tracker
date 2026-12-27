@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "Mo\u0219 Cr\u0103ciun va sosi \xEEn cur\xE2nd";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `Moș Crăciun va sosi peste aproximativ ${floor === 1 ? "o oră" : `${floor} ${floor >= 20 ? "de ore" : "ore"}`} și jumătate`;
   }
-  const value = floor + suffix;
   const raw = "Mo\u0219 Cr\u0103ciun va sosi peste aproximativ {{hours}} ore";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

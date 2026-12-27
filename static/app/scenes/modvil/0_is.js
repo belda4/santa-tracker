@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "Sveinki kemur br\xE1tt";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `Sveinki mun koma eftir um ${floor} og hálfa klukkustund`;
   }
-  const value = floor + suffix;
   const raw = "Sveinki mun koma eftir um {{hours}} klukkustundir";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

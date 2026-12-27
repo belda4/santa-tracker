@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "\xD4ng gi\xE0 Noel s\u1EBD \u0111\u1EBFn s\u1EDBm";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `Ông già Noel sẽ đến sau khoảng ${floor} giờ rưỡi`;
   }
-  const value = floor + suffix;
   const raw = "\xD4ng gi\xE0 Noel s\u1EBD \u0111\u1EBFn sau kho\u1EA3ng {{hours}} gi\u1EDD";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

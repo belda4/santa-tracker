@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "\u8056\u8A95\u8001\u4EBA\u5C31\u5728\u4E0D\u9060\u8655";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `聖誕老人預計將在約 ${floor} 個半小時後抵達`;
   }
-  const value = floor + suffix;
   const raw = "\u8056\u8A95\u8001\u4EBA\u9810\u8A08\u5C07\u5728 {{hours}} \u5C0F\u6642\u5F8C\u62B5\u9054";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

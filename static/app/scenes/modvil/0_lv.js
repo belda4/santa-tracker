@@ -1311,17 +1311,14 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "Dr\u012Bz ierad\u012Bsies Ziemassv\u0113tku vec\u012Btis";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    const unit = floor % 10 === 1 && floor % 100 !== 11 ? "stundas" : "stundām";
+    return `Ziemassvētku vecītis ieradīsies apmēram pēc ${floor} ${unit} un 30 minūtēm`;
   }
-  const value = floor + suffix;
   const raw = "Ziemassv\u0113tku vec\u012Btis ierad\u012Bsies apm\u0113ram p\u0113c {{hours}}\xA0stund\u0101m";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

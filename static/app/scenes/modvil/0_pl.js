@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "\u015Awi\u0119ty Miko\u0142aj jest ju\u017C blisko";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `Święty Mikołaj przybędzie za około ${floor === 1 ? "półtorej" : `${floor} i pół`} godziny`;
   }
-  const value = floor + suffix;
   const raw = "\u015Awi\u0119ty Miko\u0142aj przyb\u0119dzie za {{hours}}\xA0godz.";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

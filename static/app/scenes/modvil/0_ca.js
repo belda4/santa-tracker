@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "El Pare Noel arribar\xE0 aviat";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `El Pare Noel arribarà d’aquí a aproximadament ${floor} ${floor === 1 ? "hora" : "hores"} i mitja`;
   }
-  const value = floor + suffix;
   const raw = "El Pare Noel arribar\xE0 en aproximadament {{hours}} hores";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

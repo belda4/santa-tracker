@@ -1311,17 +1311,14 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "\u0421\u0430\u043D\u0442\u0430 \u0443\u0436\u0435 \u0440\u044F\u0434\u043E\u043C";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    const wholeHours = new Intl.NumberFormat('ru', { style: 'unit', unit: 'hour', unitDisplay: 'long' });
+    return `Санта будет здесь примерно через ${wholeHours.format(floor)} и 30 минут`;
   }
-  const value = floor + suffix;
   const raw = "\u0421\u0430\u043D\u0442\u0430 \u0431\u0443\u0434\u0435\u0442 \u0437\u0434\u0435\u0441\u044C \u043F\u0440\u0438\u043C\u0435\u0440\u043D\u043E \u0447\u0435\u0440\u0435\u0437 {{hours}}\xA0\u0447.";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

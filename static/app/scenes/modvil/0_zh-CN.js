@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "\u5723\u8BDE\u8001\u4EBA\u5373\u5C06\u5230\u6765";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `圣诞老人将在大约 ${floor} 个半小时后到来`;
   }
-  const value = floor + suffix;
   const raw = "\u5723\u8BDE\u8001\u4EBA\u5C06\u5728 {{hours}} \u5C0F\u65F6\u5DE6\u53F3\u540E\u5230\u6765";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

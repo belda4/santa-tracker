@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "Pap\xE1 Noel chegar\xE1 en breve";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `Papá Noel chegará ${floor === 1 ? "nunha hora" : `nunhas ${floor} horas`} e media`;
   }
-  const value = floor + suffix;
   const raw = "Pap\xE1 Noel chegar\xE1 nunhas {{hours}} horas";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

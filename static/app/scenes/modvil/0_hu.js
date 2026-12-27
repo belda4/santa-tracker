@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "A Mikul\xE1s hamarosan meg\xE9rkezik";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `A Mikulás kb. ${floor === 1 ? "másfél" : `${floor} és fél`} óra múlva érkezik`;
   }
-  const value = floor + suffix;
   const raw = "A Mikul\xE1s kb. {{hours}} \xF3ra m\xFAlva \xE9rkezik";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

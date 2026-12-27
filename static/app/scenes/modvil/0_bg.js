@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "\u0414\u044F\u0434\u043E \u041A\u043E\u043B\u0435\u0434\u0430 \u0449\u0435 \u043F\u0440\u0438\u0441\u0442\u0438\u0433\u043D\u0435 \u0441\u043A\u043E\u0440\u043E";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `Дядо Коледа ще пристигне след около ${floor} ${floor === 1 ? "час" : "часа"} и половина`;
   }
-  const value = floor + suffix;
   const raw = "\u0414\u044F\u0434\u043E \u041A\u043E\u043B\u0435\u0434\u0430 \u0449\u0435 \u043F\u0440\u0438\u0441\u0442\u0438\u0433\u043D\u0435 \u0441\u043B\u0435\u0434 \u043E\u043A\u043E\u043B\u043E {{hours}} \u0447\u0430\u0441\u0430";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

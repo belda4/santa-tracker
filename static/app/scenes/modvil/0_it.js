@@ -1314,7 +1314,7 @@ function formatArrivalTime(ms) {
   const floor = Math.floor(hours);
   const frac = hours % 1;
   if (frac > 0.25 && frac <= 0.75) {
-    return `Babbo Natale arriverà tra circa ${floor} ore e mezza`;
+    return `Babbo Natale arriverà tra circa ${floor === 1 ? "un’ora" : `${floor} ore`} e mezza`;
   }
   return `Babbo Natale arriverà tra circa ${Math.round(hours)} ore`;
 }

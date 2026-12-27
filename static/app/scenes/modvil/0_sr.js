@@ -1311,17 +1311,14 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "\u0414\u0435\u0434\u0430 \u041C\u0440\u0430\u0437 \u0443\u0441\u043A\u043E\u0440\u043E \u0441\u0442\u0438\u0436\u0435";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    const wholeHours = new Intl.NumberFormat('sr', { style: 'unit', unit: 'hour', unitDisplay: 'long' });
+    return `Деда Мраз стиже за око ${wholeHours.format(floor)} и 30 минута`;
   }
-  const value = floor + suffix;
   const raw = "\u0414\u0435\u0434\u0430 \u041C\u0440\u0430\u0437 \u0441\u0442\u0438\u0436\u0435 \u0437\u0430 {{hours}} \u0441\u0430\u0442\u0430";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "\u0D38\u0D3E\u0D28\u0D4D\u0D24 \u0D09\u0D1F\u0D28\u0D46 \u0D0E\u0D24\u0D4D\u0D24\u0D3F\u0D1A\u0D4D\u0D1A\u0D47\u0D30\u0D41\u0D02";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `സാന്ത ഏകദേശം ${floor} മണിക്കൂറും 30 മിനിറ്റും കഴിഞ്ഞ് എത്തിച്ചേരും`;
   }
-  const value = floor + suffix;
   const raw = "\u0D38\u0D3E\u0D28\u0D4D\u0D24 \u0D0F\u0D15\u0D26\u0D47\u0D36\u0D02 {{hours}} \u0D2E\u0D23\u0D3F\u0D15\u0D4D\u0D15\u0D42\u0D31\u0D3F\u0D28\u0D4D \u0D36\u0D47\u0D37\u0D02 \u0D0E\u0D24\u0D4D\u0D24\u0D3F\u0D1A\u0D4D\u0D1A\u0D47\u0D30\u0D41\u0D02";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

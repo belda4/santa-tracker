@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "\u0E0B\u0E32\u0E19\u0E15\u0E32\u0E08\u0E30\u0E21\u0E32\u0E16\u0E36\u0E07\u0E40\u0E23\u0E47\u0E27\u0E46 \u0E19\u0E35\u0E49";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `ซานตาจะมาถึงในอีกประมาณ ${floor} ชั่วโมงครึ่ง`;
   }
-  const value = floor + suffix;
   const raw = "\u0E0B\u0E32\u0E19\u0E15\u0E32\u0E08\u0E30\u0E21\u0E32\u0E16\u0E36\u0E07\u0E43\u0E19\u0E2D\u0E35\u0E01\u0E1B\u0E23\u0E30\u0E21\u0E32\u0E13 {{hours}} \u0E0A\u0E31\u0E48\u0E27\u0E42\u0E21\u0E07";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "\u30B5\u30F3\u30BF\u3055\u3093\u306F\u3082\u3046\u3059\u3050\u5230\u7740\u3057\u307E\u3059";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `サンタさんはあと${floor}時間半ほどで到着します`;
   }
-  const value = floor + suffix;
   const raw = "\u30B5\u30F3\u30BF\u3055\u3093\u306F\u3042\u3068 {{hours}} \u6642\u9593\u307B\u3069\u3067\u5230\u7740\u3057\u307E\u3059";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

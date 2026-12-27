@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "Der Weihnachtsmann ist im Anflug";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `Der Weihnachtsmann kommt in circa ${floor} ${floor === 1 ? "Stunde" : "Stunden"} und 30 Minuten an`;
   }
-  const value = floor + suffix;
   const raw = "Der Weihnachtsmann kommt in circa {{hours}}\xA0Stunden an";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

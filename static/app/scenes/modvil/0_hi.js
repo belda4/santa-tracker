@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "\u0938\u0948\u0902\u091F\u093E \u091C\u0932\u094D\u0926\u0940 \u0939\u0940 \u0906\u090F\u0917\u093E";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `सैंटा करीब ${floor} घंटे 30 मिनट में आएगा`;
   }
-  const value = floor + suffix;
   const raw = "\u0938\u0948\u0902\u091F\u093E \u0915\u0930\u0940\u092C {{hours}} \u0918\u0902\u091F\u0947 \u092E\u0947\u0902 \u0906\u090F\u0917\u093E";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

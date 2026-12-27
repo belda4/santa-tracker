@@ -1311,17 +1311,14 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "Djed Bo\u017Ei\u0107njak sti\u017Ee uskoro";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    const wholeHours = new Intl.NumberFormat('hr', { style: 'unit', unit: 'hour', unitDisplay: 'long' });
+    return `Djed Božićnjak stiže za oko ${wholeHours.format(floor)} i 30 minuta`;
   }
-  const value = floor + suffix;
   const raw = "Djed Bo\u017Ei\u0107njak sti\u017Ee za oko {{hours}} h";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {

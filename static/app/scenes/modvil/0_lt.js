@@ -1311,17 +1311,13 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "Kal\u0117d\u0173 senelis atvyks netrukus";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `Kalėdų senelis atvyks maždaug po ${floor} val. ir 30 min.`;
   }
-  const value = floor + suffix;
   const raw = "Kal\u0117d\u0173 senelis atvyks po ma\u017Edaug {{hours}} val.";
-  return raw.replace('{{hours}}', value);
+  return raw.replace('{{hours}}', Math.round(hours));
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {
