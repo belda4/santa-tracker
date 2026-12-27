@@ -1112,7 +1112,7 @@ class SantaBadgeElement extends LitElement {
 }
 customElements.define('santa-badge', SantaBadgeElement);
 const sheet$4 = new (window.CSSStyleSheetConstructor || CSSStyleSheet)();
-sheet$4.replaceSync("@keyframes santa-overlay__hide{from{visibility:visible;pointer-events:none}to{visibility:hidden;pointer-events:none}}:host{margin:0;padding:0}svg.icon{margin:auto;width:24px;height:24px;fill:currentColor}.backdrop{display:flex;align-items:center;justify-content:center;flex-flow:column;z-index:11;transition:opacity .4s ease-in-out}main{display:flex;flex-flow:column;align-items:center;justify-content:center;position:relative;transform:translate(0);transition:transform .4s cubic-bezier(0, 1.52, 0.295, 0.86);font-family:\"Google Sans\",\"Arial\",Sans-Serif}:host([hidden]){display:block;visibility:hidden;animation:santa-overlay__hide .6s step-end forwards}:host([hidden]) .backdrop{opacity:0;transition-duration:.6s}:host([hidden]) main{transform:translateY(-100vh);transition-timing-function:cubic-bezier(0.83, 0.02, 1, 0.01)}nav,.hero{min-width:240px}nav{pointer-events:auto;background:rgba(255,255,255,.25);border-radius:12px;text-align:center;display:flex;flex-direction:column;box-sizing:border-box;padding:12px;position:relative}nav h4{color:#fff;font-size:.6em;line-height:2em;font-weight:800;margin:0;margin-top:-8px;text-transform:uppercase}nav .url{position:relative}nav .url input{cursor:copy;width:100%;border:0;border-radius:4px;font:inherit;font-size:12px;text-align:center;font-weight:400;letter-spacing:-0.5px;padding:4px;box-shadow:inset 0 0 4px rgba(0,0,0,.125);box-sizing:border-box;margin-bottom:8px;background:#fff;color:#000;transition:background .25s,color .25s}nav .url input.copy{transition:none;background:#000;color:#fff}nav .buttons{display:flex;align-items:center;justify-content:center;margin:0 4px}nav .buttons santa-button{padding:2px;margin:0 4px;width:44px;height:44px}nav .buttons santa-button svg{position:absolute;margin:auto}.hero{flex-grow:1;min-height:136px;background:url(/santa-tracker/static/app/img/overlay/gameover.svg) bottom center/contain no-repeat}@media(min-height: 500px){.hero{min-height:218px}}.hero.share{background-image:url(/santa-tracker/static/app/img/overlay/share.svg)}.hero.pause{background-image:url(/santa-tracker/static/app/img/overlay/pause.svg)}.hero.gameover-lose{background-image:url(/santa-tracker/static/app/img/overlay/gameover-lose.svg);background-size:auto calc(100% - 52px)}.hero h1{text-align:center;color:#fff;line-height:42px;font-size:42px;font-weight:800;letter-spacing:-2px;margin:0;text-shadow:1px 2px 0 rgba(0,0,0,.13);font-family:Lobster}.hero:not(.gameover) h1{display:none}.below{display:flex;align-items:space-around;justify-content:center;margin:1em;transition:opacity .4s,transform .4s}.below ::slotted(santa-card){pointer-events:auto;margin:8px;width:200px;height:120px;--radius: 12px}@media(max-width: 400px),(max-height: 400px){.below ::slotted(santa-card){font-size:.8em;width:160px;height:100px;--radius: 10px;margin:4px}}:host([hidden]) .below{opacity:0;transform:translateY(50%)}@media(max-width: 500px){.below{flex-flow:column}}@media(max-height: 500px)and (min-width: 501px){.backdrop{flex-flow:row}.below{flex-flow:column}:host([hidden]) .below{transform:translate(50%)}}");
+sheet$4.replaceSync("@keyframes santa-overlay__hide{from{visibility:visible;pointer-events:none}to{visibility:hidden;pointer-events:none}}:host{margin:0;padding:0}svg.icon{margin:auto;width:24px;height:24px;fill:currentColor}.backdrop{display:flex;align-items:center;justify-content:center;flex-flow:column;z-index:11;transition:opacity .4s ease-in-out}.close-share{position:fixed;top:calc(20px + env(safe-area-inset-top, 0px));right:calc(20px + env(safe-area-inset-right, 0px));z-index:20;pointer-events:auto}main{display:flex;flex-flow:column;align-items:center;justify-content:center;position:relative;transform:translate(0);transition:transform .4s cubic-bezier(0, 1.52, 0.295, 0.86);font-family:\"Google Sans\",\"Arial\",Sans-Serif}:host([hidden]){display:block;visibility:hidden;animation:santa-overlay__hide .6s step-end forwards}:host([hidden]) .backdrop{opacity:0;transition-duration:.6s}:host([hidden]) main{transform:translateY(-100vh);transition-timing-function:cubic-bezier(0.83, 0.02, 1, 0.01)}nav,.hero{min-width:240px}nav{pointer-events:auto;background:rgba(255,255,255,.25);border-radius:12px;text-align:center;display:flex;flex-direction:column;box-sizing:border-box;padding:12px;position:relative}nav h4{color:#fff;font-size:.6em;line-height:2em;font-weight:800;margin:0;margin-top:-8px;text-transform:uppercase}nav .url{position:relative}nav .url input{cursor:copy;width:100%;border:0;border-radius:4px;font:inherit;font-size:12px;text-align:center;font-weight:400;letter-spacing:-0.5px;padding:4px;box-shadow:inset 0 0 4px rgba(0,0,0,.125);box-sizing:border-box;margin-bottom:8px;background:#fff;color:#000;transition:background .25s,color .25s}nav .url input.copy{transition:none;background:#000;color:#fff}nav .buttons{display:flex;align-items:center;justify-content:center;margin:0 4px}nav .buttons santa-button{padding:2px;margin:0 4px;width:44px;height:44px}nav .buttons santa-button svg{position:absolute;margin:auto}.hero{flex-grow:1;min-height:136px;background:url(/santa-tracker/static/app/img/overlay/gameover.svg) bottom center/contain no-repeat}@media(min-height: 500px){.hero{min-height:218px}}.hero.share{background-image:url(/santa-tracker/static/app/img/overlay/share.svg)}.hero.pause{background-image:url(/santa-tracker/static/app/img/overlay/pause.svg)}.hero.gameover-lose{background-image:url(/santa-tracker/static/app/img/overlay/gameover-lose.svg);background-size:auto calc(100% - 52px)}.hero h1{text-align:center;color:#fff;line-height:42px;font-size:42px;font-weight:800;letter-spacing:-2px;margin:0;text-shadow:1px 2px 0 rgba(0,0,0,.13);font-family:Lobster}.hero:not(.gameover) h1{display:none}.below{display:flex;align-items:space-around;justify-content:center;margin:1em;transition:opacity .4s,transform .4s}.below ::slotted(santa-card){pointer-events:auto;margin:8px;width:200px;height:120px;--radius: 12px}@media(max-width: 400px),(max-height: 400px){.below ::slotted(santa-card){font-size:.8em;width:160px;height:100px;--radius: 10px;margin:4px}}:host([hidden]) .below{opacity:0;transform:translateY(50%)}@media(max-width: 500px){.below{flex-flow:column}}@media(max-height: 500px)and (min-width: 501px){.backdrop{flex-flow:row}.below{flex-flow:column}:host([hidden]) .below{transform:translate(50%)}}");
 async function shortenUrl(raw) {
   const key = 'AIzaSyBrNcGcna0TMn2uLRxhMBwxVwXUBjlZqzU';
   const domain = 'https://santatracker.google.com';
@@ -1199,6 +1199,9 @@ class SantaOverlayElement extends LitElement {
     const heroArt = heroClass === 'gameover' && art ? ` gameover-${art}` : '';
     return html`
 <div class="backdrop">
+  <santa-button class="close-share" aria-label="Close" color="theme" @click="${this._dispatchResume}" ?hidden=${!hasUrl}>
+    <svg class="icon"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  </santa-button>
   <main>
     <div class="hero ${heroClass}${heroArt}">
       <h1>${heading}</h1>
@@ -1945,7 +1948,10 @@ class SantaCardNavElement extends LitElement {
     }
   }
   _onLanguageChange(ev) {
-    window.location = `/intl/${ev.target.value}/`;
+    const lang = ev.target.value;
+    const base = window.location.pathname.replace(/\/intl\/[^/]+\/.*$/, '/').replace(/\/[^/]*\.html$/, '/');
+    const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+    window.location = lang === 'it' ? normalizedBase : `${normalizedBase}intl/${lang}/`;
   }
 }
 customElements.define('santa-cardnav', SantaCardNavElement);
@@ -20836,6 +20842,9 @@ class AudioSource extends EventTarget {
     if (!anyPlaying) {
       this.dispatchEvent(new Event('started'));
     }
+    if (this._loop && this._buffer && this._buffer.duration > 0 && offset >= this._buffer.duration) {
+      offset = offset % this._buffer.duration;
+    }
     const source = this._createSource();
     source.start(when, offset);
     this._startTime = Math.max(this._startTime, when);
@@ -21875,16 +21884,16 @@ const kplayInstance = prepare$1();
   const muteStorageKey = 'santa-muted';
   let savedMuted = null;
   try {
-    savedMuted = localStorage[muteStorageKey];
+    savedMuted = window.sessionStorage.getItem(muteStorageKey);
   } catch (e) {}
-  const initialMuted = savedMuted === '1' ? true : savedMuted === '0' ? false : kplayInstance.suspended;
+  const initialMuted = savedMuted === '0' && !kplayInstance.suspended ? false : true;
   g.setState({
     muted: initialMuted
   });
   let audioTrigger = 0;
   const setMutedPreference = muted => {
     try {
-      localStorage[muteStorageKey] = muted ? '1' : '0';
+      window.sessionStorage.setItem(muteStorageKey, muted ? '1' : '0');
     } catch (e) {}
     g.setState({
       muted
@@ -21941,8 +21950,18 @@ const setStatusAfterIosPermission = status => {
     status
   });
 };
-scoreOverlayElement.addEventListener('restart', () => setStatusAfterIosPermission('restart'));
-scoreOverlayElement.addEventListener('resume', () => setStatusAfterIosPermission(''));
+scoreOverlayElement.addEventListener('restart', () => {
+  g.setState({
+    shareUrl: null
+  });
+  setStatusAfterIosPermission('restart');
+});
+scoreOverlayElement.addEventListener('resume', () => {
+  g.setState({
+    shareUrl: null
+  });
+  setStatusAfterIosPermission('');
+});
 scoreOverlayElement.addEventListener('home', () => go(''));
 g.subscribe(state => {
   if (state.status === 'restart') {
