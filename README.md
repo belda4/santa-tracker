@@ -31,6 +31,8 @@ this build adds and fixes the following.
 - **Audio, touch and orientation fixes** across the village, including a
   global Web Audio unlock so sounds start reliably on iOS, and a mute
   setting that is remembered across games and tabs.
+- **In-game tutorial videos** — they play silently inside the game on
+  iPhone Safari and can be dismissed with a tap.
 
 **Games fixed**
 
@@ -41,6 +43,12 @@ this build adds and fixes the following.
   chimneys register reliably (swept collision against the
   visible chimney mouth), candy and time pickups match the elf you see,
   and audio stops cleanly when you close or switch tabs.
+  The playfield starts below the toolbar so pickups at the top stay visible.
+- **[Code Boogie](https://belda4.github.io/santa-tracker/en/codeboogie.html)** —
+  the split plays at the same speed as the other moves and takes two bars,
+  so the elf stands up before the next move. In Freestyle, use the music
+  menu in the top right to switch between Studio (120 BPM), Stage (130 BPM)
+  and Disco (140 BPM) between dances without reloading or losing your blocks.
 - **Mercator** — regions stay draggable by touch after the first level
   (in the original, placed regions intercepted later drags).
 - **Gumball Tilt** — the little elf on the top pipe blinks, turns and
@@ -57,6 +65,8 @@ this build adds and fixes the following.
   UTC and Santa waits at the North Pole until takeoff at 10:00 UTC.
   Everyone sees the same phase of the journey, even if they leave the
   page open across cycles.
+- **Localized arrival estimates** — half-hour estimates are written out
+  in the current language, for example “about two and a half hours.”
 - **Map fallback** — if the Google Maps quota or key fails, the tracker
   silently switches to a free map instead of breaking.
 - **No analytics, no cookie banner.** Google Analytics was removed from
@@ -115,6 +125,8 @@ questa versione aggiunge e corregge quanto segue.
   compreso lo sblocco globale dell'audio Web così i suoni partono in modo
   affidabile su iOS, e l'impostazione di muto ricordata tra giochi e
   schede.
+- **Video tutorial dentro il gioco** — su Safari per iPhone si avviano
+  senza audio e si chiudono con un tocco.
 
 **Giochi corretti**
 
@@ -126,6 +138,13 @@ questa versione aggiunge e corregge quanto segue.
   sulla bocca visibile del camino), caramelle e tempo raccolti pari
   all'elfo che vedi, e audio che si spegne pulito quando chiudi o cambi
   scheda.
+  L’area di gioco parte sotto la barra dei comandi, così gli oggetti
+  da raccogliere in alto restano visibili.
+- **[La danza del codice (Code Boogie)](https://belda4.github.io/santa-tracker/codeboogie.html)** —
+  la spaccata dura due battute alla velocità degli altri passi, così l’elfo
+  torna in piedi prima del passo successivo. In Freestyle, il menu in alto
+  a destra permette di scegliere tra Studio (120 BPM), Palco (130 BPM)
+  e Disco (140 BPM) tra un ballo e l’altro, senza ricaricare né perdere i blocchi.
 - **Mercator** — le regioni restano trascinabili col touch anche dopo il
   primo livello (nell'originale quelle già piazzate intercettavano i
   trascinamenti successivi).
@@ -143,6 +162,8 @@ questa versione aggiunge e corregge quanto segue.
   si riallinea a mezzanotte UTC e Babbo Natale aspetta al Polo Nord
   fino alla partenza alle 10:00 UTC. Tutti vedono la stessa fase del
   viaggio, anche lasciando aperta la pagina tra un ciclo e l'altro.
+- **Stime di arrivo nella lingua scelta** — le mezze ore sono scritte
+  per esteso, per esempio «tra circa due ore e mezza».
 - **Mappa di riserva** — se la quota o la chiave di Google Maps smette di
   funzionare, il tracker passa in silenzio a una mappa gratuita invece
   di rompersi.
@@ -179,3 +200,5 @@ Code is licensed under the Apache License 2.0; images and audio under
 CC-BY 4.0, as in the original project. See [LICENSE](LICENSE) for details.
 
 Maintainer notes: [docs/maintainer-notes.md](docs/maintainer-notes.md).
+Update both language sections of this README whenever a change adds a
+feature or fixes behavior that players can see.
