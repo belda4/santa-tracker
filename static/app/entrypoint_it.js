@@ -465,6 +465,11 @@ customElements.define('santa-countdown', SantaCountdownElement);
 const sheet$7 = new (window.CSSStyleSheetConstructor || CSSStyleSheet)();
 sheet$7.replaceSync(":root{display:block;position:relative;overflow:hidden}main:not(.empty) .slot-container{display:none}main.loading iframe,iframe[tabindex=\"-1\"]{pointer-events:none}iframe{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;transition:filter .33s,transform .33s;border:0}iframe.pending{opacity:0;z-index:-1}:host([disabled]) iframe{pointer-events:none;filter:grayscale(70%) brightness(0.5) blur(4px);transform:scale(1.05);transition-duration:.75s}.iframe-container,.slot-container{width:100%;height:100%;position:absolute;overflow:hidden;display:flex;align-items:center;justify-content:center}:host([tilt]) .iframe-container,:host([tilt]) .slot-container{width:100vh;width:100dvh;height:100vw;height:100dvw;transform:rotate(90deg) translateY(-100%);transform-origin:top left}.slot-container{z-index:100}.overlay{pointer-events:none;position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}.overlay .holder{position:relative;width:0;height:0;display:flex;align-items:center;justify-content:center}.overlay .holder ::slotted(*){position:absolute !important}");
 const emptyPageHref = 'data:text/html;base64,';
+sheet$7.insertRule(`iframe.below-header {
+  top: var(--game-header-height, 0px);
+  height: calc(100% - var(--game-header-height, 0px));
+  transform-origin: top center;
+}`);
 const defaultFrameTimeout = 4000;
 class LoaderHandler {
   async unload(frame, href) {}
@@ -739,6 +744,9 @@ const rectifyFrame = (iframe, tilt) => {
     targetWidth = targetHeight;
     targetHeight = temp;
   }
+  if (iframe.classList.contains('below-header')) {
+    targetHeight = Math.max(0, targetHeight - parseFloat(getComputedStyle(iframe).top));
+  }
   iframe.style.width = '';
   iframe.style.height = '';
   void iframe.offsetLeft;
@@ -814,6 +822,10 @@ class SantaGameLoaderElement extends HTMLElement {
     const tilt = this.hasAttribute('tilt');
     Array.from(this._container.children).forEach(frame => rectifyFrame(frame, tilt));
   }
+  set headerHeight(height) {
+    this.style.setProperty('--game-header-height', `${height}px`);
+    this._onWindowResize();
+  }
   connectedCallback() {
     window.addEventListener('resize', this._onWindowResize);
   }
@@ -856,6 +868,7 @@ class SantaGameLoaderElement extends HTMLElement {
   }
   async _prepare(frame, href, context) {
     frame.classList.add('pending');
+    frame.classList.toggle('below-header', context.route === 'glider');
     this._activeFrame = frame;
     const port = await prepareMessage(frame, 30 * 1000);
     if (frame !== this._activeFrame) {
@@ -21898,6 +21911,13 @@ interludeElement.addEventListener('gone', () => {
   once: true
 });
 document.body.append(chromeElement, loaderElement, interludeElement);
+chromeElement.updateComplete.then(() => {
+  const padder = chromeElement.renderRoot.querySelector('#padder');
+  new ResizeObserver(() => {
+    // Leave room for the buttons and the shadow under the score badge.
+    loaderElement.headerHeight = Math.ceil(padder.getBoundingClientRect().bottom) + 8;
+  }).observe(padder, { box: 'border-box' });
+});
 const tutorialOverlayElement = document.createElement('santa-tutorial');
 tutorialOverlayElement.setAttribute('slot', 'overlay');
 loaderElement.append(tutorialOverlayElement);
