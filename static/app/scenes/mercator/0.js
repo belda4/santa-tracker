@@ -117,15 +117,10 @@ var _globalExport;
     });
   };
   c.Country.prototype.onDragStart_ = function () {
-    this.dragging_ = !0;
-    this.polygon.setOptions({
-      zIndex: 4
-    });
     window.santaApp.fire("sound-trigger", "mercator_pickup");
     this.onDrag();
   };
   c.Country.prototype.onDragEnd_ = function () {
-    this.dragging_ = !1;
     var a = this.polygon.getPaths().getArray();
     const b = new google.maps.LatLngBounds();
     a.forEach(a => a.getArray().forEach(a => b.extend(a)));
@@ -136,14 +131,11 @@ var _globalExport;
     d && this.setPosition(d);
     this.isMatching() ? (this.polygon.setOptions({
       draggable: !1,
-      clickable: !1,
       fillOpacity: .75,
       zIndex: 2
     }), this.polygon.setOptions({
       geodesic: !1
-    }), this.polygon.setPaths(this.paths), this.matched = !0, this.onMatched && this.onMatched(this), window.santaApp.fire("sound-trigger", "mercator_success")) : (this.polygon.setOptions({
-      zIndex: 3
-    }), window.santaApp.fire("sound-trigger", "mercator_place"));
+    }), this.polygon.setPaths(this.paths), this.matched = !0, this.onMatched && this.onMatched(this), window.santaApp.fire("sound-trigger", "mercator_success")) : window.santaApp.fire("sound-trigger", "mercator_place");
   };
   c.Country.prototype.buildHitbox_ = function (a = c.Constants.HITBOX_SIZE) {
     var b = c.utils.latLngToPoint(this.map, this.bounds.getNorthEast()),
@@ -2367,25 +2359,6 @@ var _globalExport;
     this.countryMatched_ = this.countryMatched_.bind(this);
     this.updateSize_ = this.updateSize_.bind(this);
     this.disableTutorial_ = this.disableTutorial_.bind(this);
-    const recoverDrag = () => {
-      window.setTimeout(() => {
-        (this.countries || []).forEach(country => {
-          if (country.dragging_ && !country.matched) {
-            country.dragging_ = !1;
-            country.polygon.setOptions({
-              draggable: !1
-            });
-            country.polygon.setOptions({
-              draggable: !0,
-              zIndex: 3
-            });
-          }
-        });
-      }, 50);
-    };
-    document.addEventListener("pointercancel", recoverDrag);
-    document.addEventListener("touchcancel", recoverDrag);
-    window.addEventListener("blur", recoverDrag);
     this.init_();
     this.initMap_();
   };

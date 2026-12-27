@@ -20841,7 +20841,6 @@ function prepare$1() {
   }
   Object.assign(audioConfig, config['busses'], config['sequencers'], config['processes']);
   let masterOutMuted = true;
-  let suspendTimer = 0;
   const masterOut = new AudioBus({}, null);
   masterOut.output.gain.value = 0;
   const nodes = {
@@ -20952,6 +20951,7 @@ function prepare$1() {
           }
         }
       });
+      triggerNodes = null;
       transientAudioElements.forEach(node => node.pause());
       transientAudioElements.clear();
     },
@@ -20977,37 +20977,7 @@ function prepare$1() {
       Util.curveParamLin(masterOut.output.gain, masterOutMuted ? 0 : 1, 0.5);
     },
     resume() {
-      if (suspendTimer) {
-        window.clearTimeout(suspendTimer);
-        suspendTimer = 0;
-      }
-      // Restore the master gain that suspendFast() ramped to zero.
-      Util.curveParamLin(masterOut.output.gain, masterOutMuted ? 0 : 1, 0.2);
       return masterContext.resume();
-    },
-    suspendFast() {
-      // Clean stop for pagehide / tab hidden: ramp the master gain to zero
-      // in ~50ms, pause any HTMLAudio elements, then suspend the context.
-      // Cutting a loud wind/music loop instantly is what produced the
-      // strange loud noise when closing the tab on iOS.
-      try {
-        const gain = masterOut.output.gain;
-        gain.cancelScheduledValues(masterContext.currentTime);
-        gain.setTargetAtTime(0, masterContext.currentTime, 0.012);
-      } catch (e) {}
-      transientAudioElements.forEach(node => {
-        try { node.pause(); } catch (e) {}
-      });
-      transientAudioElements.clear();
-      if (suspendTimer) {
-        window.clearTimeout(suspendTimer);
-      }
-      suspendTimer = window.setTimeout(() => {
-        suspendTimer = 0;
-        if (masterContext.state === 'running') {
-          masterContext.suspend().catch(() => {});
-        }
-      }, 80);
     },
     preload(groups, callback) {
       if (typeof groups === 'string') {
@@ -21668,26 +21638,35 @@ const kplayInstance = prepare$1();
     chromeElement.muted = state.muted;
     kplayInstance.muted = state.hidden || state.muted;
   });
-  const initialSuspended = kplayInstance.suspended;
+  const muteStorageKey = 'santa-muted';
+  let savedMuted = null;
+  try {
+    savedMuted = localStorage[muteStorageKey];
+  } catch (e) {}
+  const initialMuted = savedMuted === '1' ? true : savedMuted === '0' ? false : kplayInstance.suspended;
   g.setState({
-    muted: initialSuspended
+    muted: initialMuted
   });
   let audioTrigger = 0;
+  const setMutedPreference = muted => {
+    try {
+      localStorage[muteStorageKey] = muted ? '1' : '0';
+    } catch (e) {}
+    g.setState({
+      muted
+    });
+  };
   chromeElement.addEventListener('audio', ev => {
     const wasMuted = ev.detail;
     if (kplayInstance.suspended && wasMuted) {
       const localAudioTrigger = audioTrigger;
       kplayInstance.resume().then(() => {
         if (localAudioTrigger === audioTrigger) {
-          g.setState({
-            muted: false
-          });
+          setMutedPreference(false);
         }
-      });
+      }).catch(() => {});
     } else {
-      g.setState({
-        muted: !wasMuted
-      });
+      setMutedPreference(!wasMuted);
     }
     ++audioTrigger;
   });
@@ -21699,21 +21678,11 @@ const kplayInstance = prepare$1();
   };
   document.addEventListener('visibilitychange', tryRecoverAudio);
   window.addEventListener('click', tryRecoverAudio, true);
+  window.addEventListener('touchend', tryRecoverAudio, true);
+  window.addEventListener('pointerdown', tryRecoverAudio, true);
+  window.addEventListener(playEvent, tryRecoverAudio);
 })();
 window.addEventListener(playEvent, ev => kplayInstance.play(...ev.detail));
-(function () {
-  const silenceAudioFast = () => {
-    try { kplayInstance.suspendFast(); } catch (e) {}
-  };
-  window.addEventListener('pagehide', silenceAudioFast);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      silenceAudioFast();
-    } else if (kplayInstance.suspended) {
-      kplayInstance.resume().catch(() => {});
-    }
-  });
-})();
 interludeElement.addEventListener('transition_in', () => {
   kplayInstance.play('menu_transition_game_in');
 });
@@ -22030,6 +21999,9 @@ async function runner(control, route) {
       case 'error':
         throw new Error(payload);
       case 'play':
+        if (!g.getState().hidden && !g.getState().muted && sc.suspended) {
+          sc.resume().catch(() => {});
+        }
         try {
           sc.play(...payload);
         } catch (err) {

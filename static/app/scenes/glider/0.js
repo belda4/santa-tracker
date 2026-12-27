@@ -55,7 +55,7 @@ var _globalExport;
     BUILDINGS: [{
       width: 26,
       height: 12,
-      originalwidth: 13.9,
+      originalwidth: 31.9,
       xgap: 3,
       ygap: 5,
       chimneys: [{
@@ -83,7 +83,7 @@ var _globalExport;
       chimneys: [{
         type: 100,
         xpos: 18.7,
-        ypos: .2
+        ypos: .1
       }]
     }, {
       width: 27,
@@ -323,7 +323,7 @@ var _globalExport;
       ygap: 6,
       chimneys: [{
         type: 200,
-        xpos: 10.2,
+        xpos: 9.2,
         ypos: .1
       }]
     }, {
@@ -563,11 +563,7 @@ var _globalExport;
   };
   e.Chimney.prototype.onFrame = function () {};
   e.Chimney.prototype.hit = function () {
-    this.isHit = !0;
-    this.scoreElem.removeClass("hidden");
-    this.scoreElem.addClass("pop");
-    this.game.caughtItem(this.type * (this.game.level + 1), 0);
-    window.santaApp.fire("sound-trigger", "glider_chimney_hit");
+    this.isHit || (this.isHit = !0, this.scoreElem.removeClass("hidden"), this.scoreElem.addClass("pop"), this.game.caughtItem(this.type * (this.game.level + 1), 0), window.santaApp.fire("sound-trigger", "glider_chimney_hit"));
   };
   e.Building = function (a) {
     e.Entity.call(this);
@@ -609,11 +605,12 @@ var _globalExport;
     this.elem.addClass("hidden");
     this.dead = !0;
   };
+  e.Building.VISUAL_HEIGHTS_ = [17, 17, 16, 17, 27, 15, 16, 21, 18, 43, 25, 19, 16, 53, 21, 18, 48, 16, 15, 16, 41, 18, 15, 24, 32, 26];
   e.Building.prototype.createChimneys_ = function () {
-    if (0 < this.info.chimneys.length) for (var a = this.info.chimneys, c = 0, d = a.length; c < d; c++) {
-      var f = new e.Chimney(this.game, this.chimneysElem, c, a[c].type);
-      f.setPos(a[c].xpos, a[c].ypos);
-      this.addChild(f);
+    if (0 < this.info.chimneys.length) for (var a = (e.Building.VISUAL_HEIGHTS_[this.type] || this.height) - this.height, c = this.info.chimneys, d = 0, f = c.length; d < f; d++) {
+      var g = new e.Chimney(this.game, this.chimneysElem, d, c[d].type);
+      g.setPos(c[d].xpos, c[d].ypos - a);
+      this.addChild(g);
     }
   };
   e.Cloud = function (a) {
@@ -766,7 +763,7 @@ var _globalExport;
     $(document).on("touchstart.glider touchend.glider pointerdown.glider", a);
   };
   e.Controls.prototype.handle = function (a) {
-    if (this.game.isPlaying) this["on" + a.type[0].toUpperCase() + a.type.slice(1)](a);else this.calibrated_ = !1, this.calibStart_ = 0;
+    if (this.game.isPlaying) this["on" + a.type[0].toUpperCase() + a.type.slice(1)](a);else this.calibrated_ = !1;
   };
   e.Controls.prototype.arrowPressed_ = !1;
   e.Controls.prototype.spacePressed_ = !1;
@@ -796,22 +793,7 @@ var _globalExport;
         f = 180 * Math.atan2(90 === a || 270 === a ? -c * g : 180 === a ? d : -d, -f) / Math.PI - 45;
         a = 180 / Math.PI * Math.asin(Math.max(-1, Math.min(1, 90 === a || 270 === a ? -d * g : 180 === a ? -c : c)));
         this.tilt = Number(a.toFixed(1));
-        if (!this.calibrated_) {
-          var nowMs = Date.now();
-          this.calibStart_ || (this.calibStart_ = nowMs, this.calibSumX_ = 0, this.calibSumY_ = 0, this.calibCount_ = 0);
-          this.calibSumX_ += a;
-          this.calibSumY_ += f;
-          this.calibCount_++;
-          if (350 <= nowMs - this.calibStart_ && 5 <= this.calibCount_) {
-            this.baseX_ = this.calibSumX_ / this.calibCount_;
-            this.baseY_ = this.calibSumY_ / this.calibCount_;
-            this.calibrated_ = !0;
-            this.calibStart_ = 0;
-          } else {
-            this.baseX_ = a;
-            this.baseY_ = f;
-          }
-        }
+        this.calibrated_ || (this.baseX_ = a, this.baseY_ = f, this.calibrated_ = !0);
         a -= this.baseX_;
         f -= this.baseY_;
         this.orientX_ = a;
@@ -830,7 +812,7 @@ var _globalExport;
   e.Controls.prototype.onFrame = function () {
     var a = 0,
       c = 0;
-    if (this.isDesktopish && !this.hasOrient_) this.keys.left && (a -= .6), this.keys.right && (a += .6), this.keys.up && (c -= .6), this.keys.down && (c += .6), this.keys.space && this.player.dropPresent();else if (this.hasOrient_) a = Math.sign(this.orientX_) * Math.min(.6, Math.max(0, Math.abs(this.orientX_) - 4) / 18 * .6), c = -Math.sign(this.orientY_) * Math.min(.6, Math.max(0, Math.abs(this.orientY_) - 5) / 18 * .6);else {
+    if (this.isDesktopish && !this.hasOrient_) this.keys.left && (a -= .6), this.keys.right && (a += .6), this.keys.up && (c -= .6), this.keys.down && (c += .6), this.keys.space && this.player.dropPresent();else if (this.hasOrient_) 5 < Math.abs(this.orientX_) && (a = Math.max(-.6, Math.min(.6, this.orientX_ / 25 * .6))), 7 < Math.abs(this.orientY_) && (c = -Math.max(-.6, Math.min(.6, this.orientY_ / 25 * .6)));else {
       var d = 270 === (null != this.lastMotionAngle_ ? this.lastMotionAngle_ : this.getScreenAngle_()) ? -1 : 1,
         f = this.accelX * d;
       d *= this.accelY;
@@ -852,7 +834,9 @@ var _globalExport;
     var c = a.originalEvent || a;
     "touch" !== c.pointerType && "pen" !== c.pointerType && this.isDesktopish || this.tryDropFromTap_(a);
   };
-  e.Controls.prototype.onTouchend = function () {};
+  e.Controls.prototype.onTouchend = function (a) {
+    this.isDesktopish || this.tryDropFromTap_(a);
+  };
   e.Controls.prototype.onKeydown = function (a) {
     a.keyCode in e.Controls.KEY_CODES_ && (this.keys[e.Controls.KEY_CODES_[a.keyCode]] = !0);
     !this.arrowPressed_ && (this.keys.left || this.keys.right || this.keys.up || this.keys.down) && (this.game.tutorial.off("keys-arrows"), this.game.tutorial.off("spacenav-arrows"), this.arrowPressed_ = !0);
@@ -1017,9 +1001,7 @@ var _globalExport;
   };
   e.Player.prototype = Object.create(e.Entity.prototype);
   e.Player.prototype.reset = function () {
-    this.setPos(Math.max(8, .16 * this.game.sceneSize.width), Math.max(0, .5 * this.game.sceneSize.height - 5));
-    this.prevScreenX = this.screenX;
-    this.prevScreenY = this.screenY;
+    this.setPos(0, .5 * this.game.sceneSize.height);
     this.velocity.x.value = 0;
     this.shake = this.velocity.y.value = 0;
     this.hasPresent = !0;
@@ -1029,18 +1011,16 @@ var _globalExport;
   e.Player.prototype.onFrame = function (a) {
     var c = this.inputVector.x,
       d = this.inputVector.y,
-      f = Math.max(0, this.game.sceneSize.height - 10),
-      g = Math.max(0, this.game.sceneSize.width - 20);
+      f = this.game.sceneSize.height - b.PLAYER.height,
+      g = this.game.sceneSize.width - b.PLAYER.width;
     0 > this.screenY ? d = 1 : this.screenY > f && (d = -1);
     0 > this.screenX ? c = 1 : this.screenX > g && (c = -1);
-    this.prevScreenX = this.screenX;
-    this.prevScreenY = this.screenY;
     this.velocity.x.moveToTarget(c, a * b.PLAYER_ACCELERATION);
     this.velocity.y.moveToTarget(d, a * b.PLAYER_ACCELERATION);
     c = this.velocity.x.value * b.PLAYER_MAX_SPEED * a;
     d = this.velocity.y.value * b.PLAYER_MAX_SPEED * a;
     this.shake += a;
-    this.setPos(Math.max(0, Math.min(g, this.x + c + Math.sin(3 * this.shake) * a)), Math.max(0, Math.min(f, this.y + d + Math.sin(4 * this.shake) * a)));
+    this.setPos(this.x + c + Math.sin(3 * this.shake) * a, this.y + d + Math.sin(4 * this.shake) * a);
     this.elem.css("transform", "translate3D(" + this.x + "em, " + this.y + "em, 0) rotate(" + this.velocity.y.value * b.PLAYER_MAX_ROTATION + "deg)");
     this.checkCollisions_();
   };
@@ -1061,30 +1041,14 @@ var _globalExport;
     }
   };
   e.Player.prototype.checkCollisions_ = function () {
-    var self = this,
-      // Pickup box matches the visible elf sprite (20x10) with a small margin,
-      // swept over the movement since last frame so fast passes cannot skip it.
-      px0 = Math.min(this.prevScreenX, this.screenX) + 2,
-      px1 = Math.max(this.prevScreenX, this.screenX) + 18,
-      py0 = Math.min(this.prevScreenY, this.screenY) + 1,
-      py1 = Math.max(this.prevScreenY, this.screenY) + 9,
-      // Obstacles/buildings keep the original tighter box.
-      a = this.screenX + 5,
-      c = this.screenY + 5;
-    this.game.forEachCollidable(function (d) {
-      d.yVariance = d.yVariance || 0;
-      if (d instanceof e.Item) {
-        // Candy/time pickups: enlarged by 2 units on every side, and never
-        // blocked by the post-crash invulnerability pulse.
-        if (!d.isHit &&
-            px0 < d.screenX + d.xgap + d.width + 2 && px1 > d.screenX + d.xgap - 2 &&
-            py0 < d.screenY + d.ygap + d.yVariance + d.height + 2 && py1 > d.screenY + d.ygap + d.yVariance - 2) {
-          d.hit();
-        }
-      } else if (!self.isHit) {
+    if (!this.isHit) {
+      var a = this.screenX + 5,
+        c = this.screenY + 5;
+      this.game.forEachCollidable(function (d) {
+        d.yVariance = d.yVariance || 0;
         a < d.screenX + d.xgap + d.width && a + b.PLAYER.width > d.screenX + d.xgap && c < d.screenY + d.ygap + d.yVariance + d.height && b.PLAYER.height + c > d.screenY + d.ygap + d.yVariance && d.hit();
-      }
-    });
+      });
+    }
   };
   e.Player.prototype.dropPresent = function () {
     if (this.hasPresent) {
@@ -1116,9 +1080,6 @@ var _globalExport;
     this.setPos(a, c);
     this.elem.css("transform", "translate3d(" + this.x + "em, " + this.y + "em, 0)");
     this.dead = !1;
-    this.scored = !1;
-    this.prevScreenY = c;
-    this.lastDelta = 0;
     this.velocity = b.PRESENT_INITIAL_VELOCITY;
   };
   e.Present.prototype.remove = function () {
@@ -1130,31 +1091,19 @@ var _globalExport;
     this.dead = !0;
   };
   e.Present.prototype.onFrame = function (a) {
-    this.prevScreenY = this.screenY;
-    this.lastDelta = a;
-    this.screenY < this.game.sceneSize.height ? (this.velocity += b.PRESENT_GRAVITY * a, this.setY(this.y + this.velocity * a), this.elem.css("transform", "translate3d(" + this.x + "em, " + this.y + "em, 0)")) : this.remove();
-    this.checkCollisions_();
+    if (!this.dead) {
+      var c = this.screenY;
+      a = Math.min(a, .05);
+      this.screenY < this.game.sceneSize.height ? (this.velocity += b.PRESENT_GRAVITY * a, this.setY(this.y + this.velocity * a), this.elem.css("transform", "translate3d(" + this.x + "em, " + this.y + "em, 0)"), this.checkCollisions_(c)) : this.remove();
+    }
   };
-  e.Present.prototype.checkCollisions_ = function () {
-    if (this.scored || this.dead) return;
-    var a = this.screenX,
-      // Swept vertical span of the fall since last frame: a fast present can
-      // move ~7 units per frame at 30fps, far more than the 1-unit chimney
-      // zone, so a single-position test tunnels straight through the mouth.
-      top = Math.min(this.prevScreenY, this.screenY),
-      bottom = Math.max(this.prevScreenY, this.screenY) + b.PRESENT.height,
-      // The chimney itself slides left with its building during the frame.
-      slide = this.game.buildingSpeed * this.lastDelta,
-      d = this;
-    this.game.forEachActiveChimney(function (f) {
-      if (d.scored || f.isHit) return;
-      if (a < f.screenX + f.width + slide + .75 && a + b.PRESENT.width > f.screenX - .75 &&
-          bottom > f.screenY - 1 && top < f.screenY + f.height + 3) {
-        d.scored = !0;
-        d.elem.addClass("hidden");
-        d.remove();
-        f.hit();
-      }
+  e.Present.prototype.checkCollisions_ = function (a) {
+    var c = this.screenX,
+      d = Math.min(a, this.screenY),
+      f = Math.max(a, this.screenY) + b.PRESENT.height,
+      g = this;
+    this.game.forEachActiveChimney(function (a) {
+      !g.dead && !a.isHit && c < a.screenX + a.width && c + b.PRESENT.width > a.screenX && d < a.screenY + a.height && f > a.screenY && (g.elem.addClass("hidden"), g.remove(), a.hit());
     });
   };
   e.shared.Gameover = class {
@@ -1314,7 +1263,7 @@ var _globalExport;
   e.Game.prototype.onFrame = function () {
     if (this.isPlaying) {
       var a = +new Date() / 1E3,
-        c = Math.min(Math.max(a - this.lastFrame, 0), .05);
+        c = a - this.lastFrame;
       this.lastFrame = a;
       this.controls.onFrame(c);
       this.player.onFrame(c);
@@ -1415,7 +1364,7 @@ var _globalExport;
       var a = d.width();
       980 > a ? a = g ? a / 980 * .75 : a / 980 : 1200 < a ? g ? a = 1 : (a /= 1200, a > b.MAX_SCALE && (a = b.MAX_SCALE)) : a = 1;
       var k = d.height();
-      0 < k && (g || 600 > k) && (a = Math.max(.25, Math.min(a, k / (b.BASE_FONT_SIZE * (500 > k ? 118 : 100)))));
+      0 < k && (g || 600 > k) && (a = Math.max(.25, Math.min(a, k / (b.BASE_FONT_SIZE * (500 > k ? 105 : 90)))));
       f.setScale(a);
       c.height = f.px2em(d.height());
       c.width = f.px2em(d.width());
