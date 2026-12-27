@@ -1790,7 +1790,13 @@ class SantaCardNavElement extends LitElement {
     this._hohoTimer = window.setTimeout(() => {
       img.classList.remove('is-laughing');
     }, 1050);
-    play('@', "/santa-tracker/static/app/audio/5716_cea59f2c38bebf31fb074e4fe16a5caf_sfx_selfie_happy_3.mp3");
+    const clips = ["/santa-tracker/static/app/audio/santa_menu_hoho_1.mp3", "/santa-tracker/static/app/audio/santa_menu_hoho_2.mp3", "/santa-tracker/static/app/audio/santa_menu_hoho_3.mp3", "/santa-tracker/static/app/audio/santa_menu_hoho_4.mp3", "/santa-tracker/static/app/audio/santa_menu_hoho_5.mp3", "/santa-tracker/static/app/audio/santa_menu_hoho_6.mp3"];
+    let idx = Math.floor(Math.random() * clips.length);
+    if (clips.length > 1 && idx === this._lastHohoIdx) {
+      idx = (idx + 1 + Math.floor(Math.random() * (clips.length - 1))) % clips.length;
+    }
+    this._lastHohoIdx = idx;
+    play('@', clips[idx]);
   }
   _onSantaKeydown(ev) {
     if (ev.key === 'Enter' || ev.key === ' ') {
