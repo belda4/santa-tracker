@@ -17821,9 +17821,13 @@ var _globalExport;
       this.idealBlockCount = a.idealBlockCount || Infinity;
       this.requiredBlocks = a.requiredBlocks || [];
       this.fadeTiles = null == a.fadeTiles ? !0 : a.fadeTiles;
-      this.ceilingLights = "stage2" === this.stage || "stage3" === this.stage;
-      this.floorLights = "stage3" === this.stage;
       this.specialMove = a.specialMove;
+    }
+    get ceilingLights() {
+      return this.stage === "stage2" || this.stage === "stage3";
+    }
+    get floorLights() {
+      return this.stage === "stage3";
     }
     introAnimation() {
       let a = D.DanceStatus.NO_STEPS,
@@ -18014,6 +18018,10 @@ var _globalExport;
     setLevel(a) {
       this.ceilingActive = a.ceilingLights;
       this.floorActive = a.floorLights;
+      if (!this.floorActive) this.tiles.forEach(tile => { tile.style.opacity = 0; });
+      if (!this.ceilingActive) {
+        [...this.whiteBeams, ...this.redBeams, ...this.greenBeams].forEach(beam => { beam.style.opacity = 0; });
+      }
     }
     onBeat(a, c, d) {
       this.floorActive && (this.shuffle_(this.tiles), this.tiles.forEach((a, c) => {
@@ -18485,6 +18493,10 @@ var _globalExport;
     }
     onClickRun_(a) {
       a.stopPropagation();
+      if (this.level.freestyle) {
+        if (this.game.musicSelect.disabled) return;
+        this.game.musicSelect.disabled = true;
+      }
       this.buttonEl_.blur();
       this.game.dismissTutorial();
       this.portraitMode_ ? (this.portraitToggleScene(!0), window.setTimeout(() => this.blockRunner_.execute(), D.Constants.SCENE_TOGGLE_DURATION)) : (this.blockRunner_.execute(), l.triggerEvent("generic_button_click"));
@@ -18495,7 +18507,9 @@ var _globalExport;
       this.game.showTutorial(a);
     }
     onFinishExecution(a) {
-      a.showResult() ? (this.level === this.game.levels[this.game.levels.length - 1] && (a.isFinalLevel = !0), a.levelComplete ? (l.triggerEvent("cb_win"), this.game.successResult.show(a)) : (l.triggerEvent("cb_fail"), this.game.failureResult.show(a))) : this.showTutorials_();
+      const showResult = a.showResult();
+      if (this.level.freestyle && !showResult) this.game.musicSelect.disabled = false;
+      showResult ? (this.level === this.game.levels[this.game.levels.length - 1] && (a.isFinalLevel = !0), a.levelComplete ? (l.triggerEvent("cb_win"), this.game.successResult.show(a)) : (l.triggerEvent("cb_fail"), this.game.failureResult.show(a))) : this.showTutorials_();
     }
     getWidth() {
       return this.visible_ ? this.portraitMode_ ? D.Constants.EDGE_MIN_WIDTH : this.width_ : 0;
@@ -18510,27 +18524,15 @@ var _globalExport;
   D.Scene.CONTENT_ASPECT_RATIO_MAX = 1;
   D.Scene.CONTENT_ASPECT_RATIO_MIN = .5;
   D.Scene.SCENE_PADDING = 20;
-  D.freestyleLevel = {};
+  const freestyleTracks = {
+    studio: { label: "Studio", stage: "stage1", track: 0, bpm: 120 },
+    stage: { label: "Panggung", stage: "stage2", track: 1, bpm: 130 },
+    disco: { label: "Disco", stage: "stage3", track: 2, bpm: 140 }
+  };
   D.Levels = {
     getDanceClasses: () => H,
     createFreestyleLevel(a) {
-      a = {
-        studio: {
-          stage: "stage1",
-          track: 0,
-          bpm: 120
-        },
-        stage: {
-          stage: "stage2",
-          track: 1,
-          bpm: 130
-        },
-        disco: {
-          stage: "stage3",
-          track: 2,
-          bpm: 140
-        }
-      }[a];
+      a = freestyleTracks[a];
       return [new D.DanceLevel({
         freestyle: !0,
         bpm: a.bpm,
@@ -18642,6 +18644,7 @@ var _globalExport;
       this._track = a;
       this._bpm = c;
       this._variant = 0;
+      this._beat = -1;
       this._play();
     }
     setVariant(a) {
@@ -18684,6 +18687,17 @@ var _globalExport;
       this.sequencer = new D.Sequencer((a, c) => this.scene.player.onBeat(a, c));
       this.scene.player.listen("start", () => this.sequencer.setVariant(1));
       this.scene.player.listen("finish", () => this.sequencer.setVariant(0));
+      this.musicSelect = document.createElement("select");
+      this.musicSelect.setAttribute("aria-label", "Musik");
+      this.musicPicker = document.createElement("label");
+      this.musicPicker.className = "freestyle-music";
+      this.musicPicker.hidden = true;
+      this.musicPicker.append("♫ ", this.musicSelect);
+      for (const [key, { label, bpm }] of Object.entries(freestyleTracks)) {
+        this.musicSelect.add(new Option(`${label} · ${bpm} BPM`, key));
+      }
+      this.musicSelect.addEventListener("change", () => this.changeFreestyleTrack(this.musicSelect.value));
+      this.scene.parentEl_.append(this.musicPicker);
       this.dismissBlocklyTutorial = () => this.dismissTutorial("codeboogie.gif");
       document.body.addEventListener("blocklyDragBlock", this.dismissBlocklyTutorial, !1);
     }
@@ -18700,6 +18714,14 @@ var _globalExport;
         level: this.levelNumber
       }) : this.restart(D.GameMode.TEACHER);
     }
+    changeFreestyleTrack(key) {
+      if (this.currentMode !== D.GameMode.FREESTYLE || this.musicSelect.disabled) return;
+      const { track, bpm, stage } = freestyleTracks[key];
+      Object.assign(this.level, { track, bpm, stage });
+      this.elem.className = this.level.className();
+      this.scene.player.lights.setLevel(this.level);
+      this.sequencer.setTrack(track, bpm);
+    }
     showTutorial(a = []) {
       window.santaApp.fire("tutorial-queue", a);
     }
@@ -18708,6 +18730,7 @@ var _globalExport;
     }
     restartLevel() {
       this.scene.restartLevel();
+      this.musicSelect.disabled = false;
     }
     share(a) {
       window.santaApp.fire("game-data", {
@@ -18722,6 +18745,9 @@ var _globalExport;
       if (a !== D.GameMode.FREESTYLE || this.currentMode !== a) {
         this.levelNumber = -1;
         this.currentMode = a || D.GameMode.TEACHER;
+        this.musicPicker.hidden = a !== D.GameMode.FREESTYLE;
+        this.musicSelect.disabled = false;
+        this.musicSelect.value = c || "studio";
         if (a === D.GameMode.FREESTYLE) this.levels = D.Levels.createFreestyleLevel(c);else if (a === D.GameMode.CUSTOM) {
           if (a = D.DanceLevel.deserialize(c)) this.levels = [a];
         } else {
@@ -18743,6 +18769,31 @@ sceneApi.preload.images('img/choose-mode/mode-class.svg', 'img/choose-mode/mode-
 const gameModule = document.getElementById('module-codeboogie');
 const gui = document.getElementById('gui');
 const rest = document.getElementById('actual-scene');
+const musicPickerStyle = document.createElement('style');
+musicPickerStyle.textContent = `
+  .freestyle-music:not([hidden]) {
+    position: absolute;
+    z-index: 2;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background: #364189;
+    color: white;
+  }
+  .freestyle-music select {
+    min-height: 44px;
+    border: 0;
+    background: #364189;
+    color: white;
+    font: 600 16px Roboto, sans-serif;
+  }
+  .freestyle-music select:disabled { opacity: .6; }
+`;
+document.head.append(musicPickerStyle);
 gui.addEventListener('animationend', () => {
   if (gui.hasAttribute('is-closed')) {
     gui.setAttribute('hidden', '');
@@ -18771,7 +18822,6 @@ sceneApi.config({
   orientation: 'portrait'
 });
 sceneApi.ready(async data => {
-  const stages = ['studio', 'stage', 'disco'];
   if (data && data.dance) {
     start('custom', data.dance, true);
   } else if (data && data.level) {
@@ -18784,8 +18834,7 @@ sceneApi.ready(async data => {
       sceneApi.play('cb_ingame_win');
     });
     modeFreestyleButton.addEventListener('click', ev => {
-      const choice = stages[~~(Math.random() * stages.length)];
-      start('freestyle', choice);
+      start('freestyle', 'studio');
       sceneApi.play('cb_ingame_win');
     });
   }
