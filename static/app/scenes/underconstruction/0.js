@@ -1,4 +1,4 @@
-import { s as sceneApi } from '../../_8bd78be3.js';
+import { s as sceneApi } from '../../_476cd1e2.js';
 import { p as prepareAnimation } from '../../_36ce2a0a.js';
 import '../../_7108bf0d.js';
 sceneApi.preload.images('img/background.jpg', 'img/ropes.svg', 'img/st-logo-horizontal.svg');

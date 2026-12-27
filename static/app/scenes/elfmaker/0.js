@@ -1,5 +1,5 @@
 import { d as directive, N as NodePart, c as createMarker, r as reparentNodes, a as removeNodes, s as svg, L as LitElement, h as html, b as render } from '../../_cede45dd.js';
-import { s as sceneApi } from '../../_8bd78be3.js';
+import { s as sceneApi } from '../../_476cd1e2.js';
 import { i as id } from '../../_e8351094.js';
 import '../../_09ed9c1b.js';
 import '../../_7108bf0d.js';

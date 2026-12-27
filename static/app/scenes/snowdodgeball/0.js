@@ -1,4 +1,4 @@
-import { s as sceneApi } from '../../_8bd78be3.js';
+import { s as sceneApi } from '../../_476cd1e2.js';
 import { p as prepareAnimation } from '../../_36ce2a0a.js';
 import { i as isTouchDevice } from '../../_271b59a1.js';
 import '../../_7108bf0d.js';

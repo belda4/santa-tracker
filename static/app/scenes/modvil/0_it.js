@@ -1,4 +1,4 @@
-import { s as sceneApi } from '../../_8bd78be3.js';
+import { s as sceneApi } from '../../_476cd1e2.js';
 import { L as LitElement, h as html, i as ifDefined } from '../../_cede45dd.js';
 import { p as prepareAsset, s as scenesWithColor } from "../../_bc2ed2ba_it.js";
 import { l as loadAnimation, b as buildSafeResize } from '../../_36ce2a0a.js';

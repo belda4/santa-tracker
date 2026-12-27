@@ -1855,11 +1855,11 @@ class SantaCardNavElement extends LitElement {
       window.clearTimeout(this._hohoTimer);
       this._hohoTimer = 0;
     }
-    if (this._hohoAudio) {
+    if (this._hohoHandle) {
       try {
-        this._hohoAudio.pause();
+        this._hohoHandle.stop();
       } catch (e) {}
-      this._hohoAudio = null;
+      this._hohoHandle = null;
     }
     const svg = this.renderRoot && this.renderRoot.querySelector('.santa-menu');
     if (svg) {
@@ -1876,29 +1876,29 @@ class SantaCardNavElement extends LitElement {
     const svg = ev.currentTarget;
     svg.classList.add('is-laughing');
     const clips = [{
-      src: "/santa-tracker/static/app/audio/santa_menu_hoho_1.mp3",
-      dur: 1.9,
-      env: [0, 7, 34, 54, 100, 81, 67, 42, 26, 54, 57, 32, 45, 25, 65, 64, 44, 29, 24, 19, 19, 16, 15, 19, 16, 16, 15, 18, 14, 14, 30, 30, 25, 21, 18, 15, 7, 2]
+      src: "/santa-tracker/static/app/audio/737_42fca39dc2b650884a8d843dd94b6a67_FX_santaVoice_2.mp3",
+      dur: 2.0,
+      env: [3, 48, 81, 98, 100, 90, 85, 85, 79, 87, 62, 29, 15, 5, 5, 31, 60, 94, 75, 54, 58, 47, 31, 21, 5, 4, 2, 4, 19, 24, 19, 16, 10, 5, 1, 1, 1, 1, 0, 0]
     }, {
-      src: "/santa-tracker/static/app/audio/santa_menu_hoho_2.mp3",
-      dur: 2.3,
-      env: [22, 35, 25, 38, 100, 89, 58, 76, 69, 52, 40, 45, 48, 63, 37, 36, 37, 48, 63, 30, 53, 45, 35, 35, 23, 19, 28, 7, 5, 15, 51, 37, 17, 18, 15, 11, 10, 8, 6, 5, 4, 3, 3, 2, 0, 0]
+      src: "/santa-tracker/static/app/audio/738_8c536766eecc848c180b6287f2e22699_FX_santaVoice_3.mp3",
+      dur: 1.75,
+      env: [4, 48, 93, 100, 90, 54, 12, 7, 7, 15, 50, 85, 36, 14, 6, 3, 3, 24, 82, 58, 27, 9, 5, 3, 12, 19, 18, 4, 2, 1, 1, 1, 1, 1, 0]
     }, {
-      src: "/santa-tracker/static/app/audio/santa_menu_hoho_3.mp3",
-      dur: 2.3,
-      env: [0, 23, 76, 65, 67, 57, 55, 72, 86, 91, 75, 65, 77, 61, 61, 63, 71, 67, 72, 91, 76, 60, 100, 83, 77, 82, 42, 29, 24, 22, 25, 27, 25, 20, 25, 32, 23, 61, 69, 37, 36, 55, 50, 49, 30, 6]
+      src: "/santa-tracker/static/app/audio/8123_75fb13cc9ff2b541c400649ec1c4dd3echaractersanta.mp3",
+      dur: 1.4,
+      env: [48, 100, 70, 19, 1, 19, 78, 85, 82, 72, 71, 69, 67, 62, 59, 58, 59, 59, 54, 44, 42, 33, 20, 5, 0, 0, 0, 0]
     }, {
-      src: "/santa-tracker/static/app/audio/santa_menu_hoho_4.mp3",
-      dur: 2.4,
-      env: [0, 20, 44, 60, 32, 47, 71, 67, 67, 57, 50, 47, 41, 37, 34, 62, 48, 45, 51, 63, 28, 53, 63, 54, 77, 58, 38, 50, 58, 49, 18, 16, 56, 63, 35, 9, 6, 65, 60, 37, 9, 49, 79, 100, 56, 32, 18, 6]
+      src: "/santa-tracker/static/app/audio/736_476ca7cb8a4c733bad6291f1d6b70692_FX_santaVoice_1.mp3",
+      dur: 1.35,
+      env: [0, 0, 2, 28, 65, 77, 95, 100, 89, 81, 86, 79, 77, 69, 61, 45, 42, 29, 22, 16, 6, 3, 2, 1, 1, 1, 0]
     }, {
-      src: "/santa-tracker/static/app/audio/santa_menu_hoho_5.mp3",
-      dur: 2.6,
-      env: [13, 74, 46, 20, 35, 87, 85, 30, 34, 43, 55, 59, 16, 15, 57, 70, 44, 6, 6, 64, 64, 46, 42, 21, 78, 100, 51, 30, 37, 36, 74, 17, 15, 14, 10, 9, 5, 4, 4, 7, 82, 75, 44, 17, 9, 29, 30, 30, 5, 12, 34, 11]
+      src: "/santa-tracker/static/app/audio/5716_cea59f2c38bebf31fb074e4fe16a5caf_sfx_selfie_happy_3.mp3",
+      dur: 1.15,
+      env: [4, 100, 49, 39, 44, 50, 48, 49, 46, 71, 17, 6, 6, 94, 63, 60, 65, 61, 57, 45, 18, 2]
     }, {
-      src: "/santa-tracker/static/app/audio/santa_menu_hoho_6.mp3",
-      dur: 2.8,
-      env: [0, 9, 10, 13, 14, 22, 20, 24, 100, 88, 72, 28, 12, 16, 17, 15, 99, 81, 40, 10, 12, 14, 17, 43, 93, 62, 23, 18, 16, 23, 85, 79, 41, 20, 29, 36, 43, 87, 76, 34, 28, 37, 56, 60, 73, 85, 45, 34, 48, 37, 22, 37, 84, 80, 41, 11]
+      src: "/santa-tracker/static/app/audio/5715_381582334d27342055378ce923ba0b03_sfx_selfie_happy_4.mp3",
+      dur: 0.65,
+      env: [63, 100, 52, 88, 87, 77, 94, 59, 8, 1, 0]
     }];
     let idx = Math.floor(Math.random() * clips.length);
     if (clips.length > 1 && idx === this._lastHohoIdx) {
@@ -1906,16 +1906,7 @@ class SantaCardNavElement extends LitElement {
     }
     this._lastHohoIdx = idx;
     const clip = clips[idx];
-    const chrome = document.querySelector('santa-chrome');
-    const isMuted = Boolean(chrome && chrome.muted);
-    let audio = null;
-    if (!isMuted) {
-      audio = new Audio();
-      audio.referrerPolicy = 'no-referrer';
-      audio.src = clip.src;
-      this._hohoAudio = audio;
-    }
-    const startMs = performance.now();
+    let startMs = performance.now();
     let smoothed = 0;
     let finished = false;
     const finish = () => {
@@ -1923,9 +1914,14 @@ class SantaCardNavElement extends LitElement {
       finished = true;
       this._stopSantaLaugh();
     };
+    if (typeof window['__santaPlayVoice'] === 'function') {
+      this._hohoHandle = window['__santaPlayVoice'](clip.src, finish, () => {
+        startMs = performance.now();
+      });
+    }
     const tick = () => {
       if (finished) return;
-      const elapsed = audio && !audio.paused && audio.currentTime > 0 ? audio.currentTime : (performance.now() - startMs) / 1000;
+      const elapsed = (performance.now() - startMs) / 1000;
       const pos = elapsed * 20;
       const i0 = Math.floor(pos);
       let target = 0;
@@ -1933,9 +1929,9 @@ class SantaCardNavElement extends LitElement {
         const a = clip.env[i0] / 100;
         const b = (i0 + 1 < clip.env.length ? clip.env[i0 + 1] : 0) / 100;
         const raw = a + (b - a) * (pos - i0);
-        target = Math.max(0, Math.min(1, (raw - 0.16) / 0.72));
+        target = Math.max(0, Math.min(1, (raw - 0.08) / 0.8));
       }
-      smoothed += (target - smoothed) * 0.45;
+      smoothed += (target - smoothed) * 0.5;
       this._applySantaPose(svg, smoothed);
       if (elapsed >= clip.dur + 0.12) {
         finish();
@@ -1945,22 +1941,6 @@ class SantaCardNavElement extends LitElement {
     };
     this._hohoRaf = window.requestAnimationFrame(tick);
     this._hohoTimer = window.setTimeout(finish, Math.ceil((clip.dur + 0.35) * 1000));
-    if (audio) {
-      audio.addEventListener('ended', finish, {
-        once: true
-      });
-      audio.addEventListener('error', () => {
-        this._hohoAudio = null;
-      }, {
-        once: true
-      });
-      const p = audio.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          this._hohoAudio = null;
-        });
-      }
-    }
   }
   _onSantaKeydown(ev) {
     if (ev.key === 'Enter' || ev.key === ' ') {
@@ -21110,6 +21090,8 @@ function prepare$1() {
     if (masterContext.state !== 'running') {
       return;
     }
+    masterOut.output.gain.cancelScheduledValues(0);
+    masterOut.output.gain.value = masterOutMuted ? 0 : 1;
     const now = performance.now() / 1000.0;
     activeNodes.forEach(node => {
       if (node instanceof AudioSource) {
@@ -21117,6 +21099,7 @@ function prepare$1() {
       }
     });
   };
+  const urlBufferCache = new Map();
   return {
     transitionTo(events, duration = 0.5) {
       if (typeof events === 'string') {
@@ -21171,10 +21154,68 @@ function prepare$1() {
         return;
       }
       masterOutMuted = v;
-      Util.curveParamLin(masterOut.output.gain, masterOutMuted ? 0 : 1, 0.5);
+      if (masterContext.state !== 'running') {
+        masterOut.output.gain.cancelScheduledValues(0);
+        masterOut.output.gain.value = masterOutMuted ? 0 : 1;
+      } else {
+        Util.curveParamLin(masterOut.output.gain, masterOutMuted ? 0 : 1, 0.5);
+      }
     },
     resume() {
       return masterContext.resume();
+    },
+    playUrl(url, onEnded, onStart) {
+      let stopped = false;
+      let source = null;
+      const handle = {
+        stop() {
+          stopped = true;
+          if (source) {
+            try {
+              source.stop();
+            } catch (e) {}
+            source = null;
+          }
+        }
+      };
+      if (masterOutMuted) {
+        return handle;
+      }
+      if (masterContext.state !== 'running') {
+        masterContext.resume().catch(() => {});
+      }
+      let bufferPromise = urlBufferCache.get(url);
+      if (!bufferPromise) {
+        bufferPromise = fetch(url).then(res => res.arrayBuffer()).then(ab => new Promise((resolve, reject) => {
+          const p = masterContext.decodeAudioData(ab, resolve, reject);
+          if (p && typeof p.then === 'function') {
+            p.then(resolve, reject);
+          }
+        })).catch(err => {
+          urlBufferCache.delete(url);
+          throw err;
+        });
+        urlBufferCache.set(url, bufferPromise);
+      }
+      bufferPromise.then(buffer => {
+        if (stopped || masterOutMuted) {
+          return;
+        }
+        source = masterContext.createBufferSource();
+        source.buffer = buffer;
+        source.connect(masterOut.input);
+        source.onended = () => {
+          source = null;
+          if (!stopped && typeof onEnded === 'function') {
+            onEnded();
+          }
+        };
+        if (typeof onStart === 'function') {
+          onStart();
+        }
+        source.start(0);
+      }).catch(() => {});
+      return handle;
     },
     preload(groups, callback) {
       if (typeof groups === 'string') {
@@ -21855,7 +21896,7 @@ const kplayInstance = prepare$1();
   };
   chromeElement.addEventListener('audio', ev => {
     const wasMuted = ev.detail;
-    if (kplayInstance.suspended && wasMuted) {
+    if (kplayInstance.suspended) {
       const localAudioTrigger = audioTrigger;
       kplayInstance.resume().then(() => {
         if (localAudioTrigger === audioTrigger) {
@@ -21873,10 +21914,16 @@ const kplayInstance = prepare$1();
       kplayInstance.resume().catch(() => {});
     }
   };
+  window['__santaRecoverAudio'] = tryRecoverAudio;
+  window['__santaPlayVoice'] = (url, onEnded, onStart) => {
+    tryRecoverAudio();
+    return kplayInstance.playUrl(url, onEnded, onStart);
+  };
   document.addEventListener('visibilitychange', tryRecoverAudio);
   window.addEventListener('click', tryRecoverAudio, true);
   window.addEventListener('touchend', tryRecoverAudio, true);
   window.addEventListener('pointerdown', tryRecoverAudio, true);
+  window.addEventListener('keydown', tryRecoverAudio, true);
   window.addEventListener(playEvent, tryRecoverAudio);
 })();
 window.addEventListener(playEvent, ev => kplayInstance.play(...ev.detail));

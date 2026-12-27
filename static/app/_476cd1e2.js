@@ -208,4 +208,15 @@ function buildLegacyHandler() {
 window.santaApp = buildLegacyHandler();
 const handler = globalClickHandler(scope, sceneName => sceneApi.go(sceneName));
 document.body.addEventListener('click', handler);
+const recoverParentAudio = () => {
+  try {
+    if (window.parent && typeof window.parent['__santaRecoverAudio'] === 'function') {
+      window.parent['__santaRecoverAudio']();
+    }
+  } catch (e) {}
+};
+window.addEventListener('pointerdown', recoverParentAudio, true);
+window.addEventListener('touchend', recoverParentAudio, true);
+window.addEventListener('click', recoverParentAudio, true);
+window.addEventListener('keydown', recoverParentAudio, true);
 export { sceneApi as s };

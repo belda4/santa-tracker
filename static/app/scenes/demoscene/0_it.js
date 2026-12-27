@@ -1,5 +1,5 @@
 import { L as LitElement, h as html, d as directive } from '../../_cede45dd.js';
-import { s as sceneApi } from '../../_8bd78be3.js';
+import { s as sceneApi } from '../../_476cd1e2.js';
 import '../../_e746bcde.js';
 import "../../_bc2ed2ba_it.js";
 import "../../_7be19cd5_it.js";
