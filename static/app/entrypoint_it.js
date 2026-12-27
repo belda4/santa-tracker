@@ -1768,13 +1768,18 @@ class SantaCardNavElement extends LitElement {
   @click=${this._onSantaClick}
   @keydown=${this._onSantaKeydown}
 >
+  <defs>
+    <clipPath id="santa-mouth-clip">
+      <path d="M202 306 H258 A28 27 0 0 1 202 306 Z" />
+    </clipPath>
+  </defs>
   <g class="santa-head">
     <circle class="santa-pom" cx="42.5" cy="42.5" r="42.5" fill="#ffffff" />
-    <path class="santa-hat" d="M101 127 L101 42 C188 42 278 72 335 127 Z" fill="#e53935" />
-    <rect x="68" y="128" width="325" height="84" rx="18" fill="#ffffff" />
-    <circle cx="101" cy="242" r="40" fill="#ef9a9a" />
-    <circle cx="358" cy="250" r="41" fill="#ef9a9a" />
-    <rect x="89" y="212" width="283" height="98" fill="#f1c4a7" />
+    <path class="santa-hat" d="M101 128 L101 42 C188 42 278 72 335 128 Z" fill="#e53935" />
+    <circle cx="101" cy="250" r="39" fill="#ef9a9a" />
+    <circle cx="358" cy="250" r="40" fill="#ef9a9a" />
+    <rect x="89" y="212" width="283" height="100" fill="#f1c4a7" />
+    <rect x="68" y="128" width="325" height="85" rx="22" fill="#ffffff" />
     <g class="santa-eyes-open" fill="#212121">
       <circle cx="162.5" cy="233.5" r="10.5" />
       <circle cx="297.5" cy="233.5" r="10.5" />
@@ -1787,7 +1792,7 @@ class SantaCardNavElement extends LitElement {
     <ellipse class="santa-nose" cx="230" cy="261.5" rx="38.5" ry="31.5" fill="#ef9a9a" />
     <g class="santa-mouth-wrap">
       <path class="santa-mouth-shape" d="M202 306 H258 A28 27 0 0 1 202 306 Z" fill="#212121" />
-      <ellipse class="santa-tongue" cx="230" cy="326" rx="14" ry="6" fill="#e57373" />
+      <ellipse class="santa-tongue" cx="230" cy="331" rx="20" ry="12" fill="#e57373" clip-path="url(#santa-mouth-clip)" />
     </g>
   </g>
 </svg>
@@ -1826,11 +1831,18 @@ class SantaCardNavElement extends LitElement {
       nose.setAttribute('transform', `translate(230 ${(261.5 - level * 5).toFixed(2)}) scale(${ns.toFixed(4)}) translate(-230 -261.5)`);
     }
     if (mouth) {
-      const sx = 1 + level * 0.22;
-      const sy = 1 + level * 1.55;
-      mouth.setAttribute('transform', `translate(230 ${(306 + level * 2).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(-230 -306)`);
+      const shape = mouth.querySelector('.santa-mouth-shape');
+      const clip = svg.querySelector('#santa-mouth-clip path');
+      const topY = 306 - level * 6;
+      const sideX = level * 4;
+      const botY = 333 + level * 32;
+      const d = `M${(202 - sideX).toFixed(1)} ${topY.toFixed(1)} ` + `Q230 ${(topY - level * 10).toFixed(1)} ${(258 + sideX).toFixed(1)} ${topY.toFixed(1)} ` + `C${(258 + sideX).toFixed(1)} ${botY.toFixed(1)} ${(202 - sideX).toFixed(1)} ${botY.toFixed(1)} ${(202 - sideX).toFixed(1)} ${topY.toFixed(1)} Z`;
+      if (shape) shape.setAttribute('d', d);
+      if (clip) clip.setAttribute('d', d);
+      mouth.removeAttribute('transform');
     }
     if (tongue) {
+      tongue.setAttribute('cy', (331 + level * 22).toFixed(1));
       tongue.style.opacity = Math.max(0, Math.min(1, level * 1.4)).toFixed(3);
     }
   }
