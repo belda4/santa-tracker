@@ -21066,6 +21066,12 @@ function prepare$1() {
   let masterOutMuted = true;
   const masterOut = new AudioBus({}, null);
   masterOut.output.gain.value = 0;
+  // Keep the page lifecycle separate from the user's volume and mute setting.
+  const pageOutput = masterContext.createGain();
+  masterOut.output.disconnect();
+  masterOut.output.connect(pageOutput);
+  pageOutput.connect(masterContext.destination);
+  let pageAudioHidden = false;
   const nodes = {
     '$OUT': masterOut
   };
@@ -21173,6 +21179,24 @@ function prepare$1() {
   };
   const urlBufferCache = new Map();
   return {
+    setPageAudioHidden(hidden, leaving = false) {
+      if (pageAudioHidden === hidden && !leaving) return;
+      pageAudioHidden = hidden;
+      window.clearTimeout(stallCheckTimer);
+      const gain = pageOutput.gain;
+      const target = hidden ? 0 : 1;
+      if (leaving || (hidden && masterContext.state !== 'running')) {
+        gain.cancelScheduledValues(0);
+        gain.setValueAtTime(target, masterContext.currentTime);
+        gain.value = target;
+      } else {
+        Util.curveParamLin(gain, target, hidden ? 0.005 : 0.025);
+      }
+      if (hidden) {
+        transientAudioElements.forEach(audio => audio.pause());
+        transientAudioElements.clear();
+      }
+    },
     transitionTo(events, duration = 0.5) {
       if (typeof events === 'string') {
         events = [events];
@@ -21219,12 +21243,9 @@ function prepare$1() {
       return masterContext.state !== 'running' || clockStalled;
     },
     get muted() {
-      return masterOutMuted;
+      return masterOutMuted || pageAudioHidden;
     },
     set muted(v) {
-      this.setMuted(v, document.hidden ? 0.04 : 0.5);
-    },
-    setMuted(v, fadeDuration) {
       if (v === masterOutMuted) {
         return;
       }
@@ -21235,9 +21256,9 @@ function prepare$1() {
         masterOut.output.gain.setValueAtTime(target, masterContext.currentTime);
         masterOut.output.gain.value = target;
       } else {
-        Util.curveParamLin(masterOut.output.gain, target, fadeDuration);
+        Util.curveParamLin(masterOut.output.gain, target, 0.5);
       }
-      if (!masterOutMuted && !document.hidden) {
+      if (!this.muted && !document.hidden) {
         if (masterContext.state !== 'running') {
           masterContext.resume().catch(() => {});
         }
@@ -21245,6 +21266,7 @@ function prepare$1() {
       }
     },
     resume() {
+      if (pageAudioHidden) return Promise.resolve();
       if (clockStalled && masterContext.state === 'running') {
         clockStalled = false;
         return masterContext.suspend().catch(() => {}).then(() => masterContext.resume()).then(() => {
@@ -21263,7 +21285,7 @@ function prepare$1() {
       });
     },
     onForeground() {
-      if (masterOutMuted || document.hidden) {
+      if (this.muted || document.hidden) {
         return;
       }
       const t = masterContext.currentTime;
@@ -21287,7 +21309,7 @@ function prepare$1() {
           }
         }
       };
-      if (masterOutMuted) {
+      if (this.muted) {
         return handle;
       }
       if (masterContext.state !== 'running') {
@@ -21307,7 +21329,7 @@ function prepare$1() {
         urlBufferCache.set(url, bufferPromise);
       }
       bufferPromise.then(buffer => {
-        if (stopped || masterOutMuted) {
+        if (stopped || this.muted) {
           return;
         }
         source = masterContext.createBufferSource();
@@ -21383,7 +21405,7 @@ function prepare$1() {
         if (args.length !== 1) {
           throw new Error('expected URL arg for @ command');
         }
-        if (masterOutMuted) {
+        if (this.muted) {
           return true;
         }
         const audio = new Audio();
@@ -22029,7 +22051,7 @@ const kplayInstance = prepare$1();
   }
   g.subscribe(state => {
     chromeElement.muted = state.muted;
-    kplayInstance.muted = state.hidden || state.muted;
+    kplayInstance.muted = state.muted;
   });
   const muteStorageKey = 'santa-muted';
   let savedMuted = null;
@@ -22074,19 +22096,24 @@ const kplayInstance = prepare$1();
     tryRecoverAudio();
     return kplayInstance.playUrl(url, onEnded, onStart, gain);
   };
-  const onReturnToForeground = () => {
-    const state = g.getState();
-    if (!document.hidden && !state.muted) {
-      kplayInstance.muted = false;
-      kplayInstance.onForeground();
-    }
+  let pageLeaving = false;
+  const updatePageAudio = () => {
+    if (pageLeaving) return;
+    kplayInstance.setPageAudioHidden(document.hidden);
+    if (!document.hidden) kplayInstance.onForeground();
   };
-  document.addEventListener('visibilitychange', onReturnToForeground);
+  document.addEventListener('visibilitychange', updatePageAudio);
   window.addEventListener('pagehide', () => {
-    kplayInstance.setMuted(true, 0.04);
+    pageLeaving = true;
+    // Safari can tear down the audio graph before a scheduled fade finishes.
+    kplayInstance.setPageAudioHidden(true, true);
   });
-  window.addEventListener('focus', onReturnToForeground);
-  window.addEventListener('pageshow', onReturnToForeground);
+  window.addEventListener('focus', updatePageAudio);
+  window.addEventListener('pageshow', () => {
+    pageLeaving = false;
+    updatePageAudio();
+  });
+  updatePageAudio();
   window.addEventListener('click', tryRecoverAudio, true);
   window.addEventListener('touchend', tryRecoverAudio, true);
   window.addEventListener('pointerdown', tryRecoverAudio, true);

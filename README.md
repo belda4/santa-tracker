@@ -33,6 +33,8 @@ this build adds and fixes the following.
   setting that is remembered across games and tabs.
 - **In-game tutorial videos** — they play silently inside the game on
   iPhone Safari and can be dismissed with a tap.
+- **Audio on tab close** — the site silences game audio immediately when
+  Safari closes or leaves the page, rather than waiting for a fade to finish.
 
 **Games fixed**
 
@@ -75,8 +77,9 @@ this build adds and fixes the following.
 
 **Languages**
 
-- **46 languages** — the full village in Italian, English and 44 more
-  languages, selectable from the village menu:
+- **40 languages, 46 localized versions** — 38 are selectable from the
+  village menu, including regional variants such as English (United
+  Kingdom) and French (Canada).
   [English](https://belda4.github.io/santa-tracker/en/) ·
   [Italiano](https://belda4.github.io/santa-tracker/).
 
@@ -127,6 +130,8 @@ questa versione aggiunge e corregge quanto segue.
   schede.
 - **Video tutorial dentro il gioco** — su Safari per iPhone si avviano
   senza audio e si chiudono con un tocco.
+- **Audio alla chiusura della scheda** — il sito azzera subito l’audio
+  quando Safari chiude o lascia la pagina, senza aspettare una dissolvenza.
 
 **Giochi corretti**
 
@@ -173,8 +178,9 @@ questa versione aggiunge e corregge quanto segue.
 
 **Lingue**
 
-- **46 lingue** — il villaggio completo in italiano, inglese e altre 44
-  lingue, selezionabili dal menu del villaggio:
+- **40 lingue, 46 versioni localizzate** — 38 sono selezionabili dal menu
+  del villaggio, incluse varianti regionali come l’inglese del Regno Unito
+  e il francese del Canada.
   [Italiano](https://belda4.github.io/santa-tracker/) ·
   [English](https://belda4.github.io/santa-tracker/en/).
 
