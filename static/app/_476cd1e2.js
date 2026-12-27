@@ -110,6 +110,7 @@ const sceneApi = function () {
       case 'pause':
       case 'resume':
       case 'restart':
+      case 'calibrate-tilt':
       case 'muted':
       case 'unmuted':
         target.dispatchEvent(new Event(type));
@@ -145,6 +146,7 @@ const sceneApi = function () {
     'play': true,
     'data': false,
     'score': false,
+    'tiltCalibrated': false,
     'gameover': false,
     'go': false,
     'error': false

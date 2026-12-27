@@ -1127,6 +1127,7 @@ class SantaBadgeElement extends LitElement {
 customElements.define('santa-badge', SantaBadgeElement);
 const sheet$4 = new (window.CSSStyleSheetConstructor || CSSStyleSheet)();
 sheet$4.replaceSync("@keyframes santa-overlay__hide{from{visibility:visible;pointer-events:none}to{visibility:hidden;pointer-events:none}}:host{margin:0;padding:0}svg.icon{margin:auto;width:24px;height:24px;fill:currentColor}.backdrop{display:flex;align-items:center;justify-content:center;flex-flow:column;z-index:11;transition:opacity .4s ease-in-out}.close-share{position:fixed;top:calc(20px + env(safe-area-inset-top, 0px));right:calc(20px + env(safe-area-inset-right, 0px));z-index:20;pointer-events:auto}main{display:flex;flex-flow:column;align-items:center;justify-content:center;position:relative;transform:translate(0);transition:transform .4s cubic-bezier(0, 1.52, 0.295, 0.86);font-family:\"Google Sans\",\"Arial\",Sans-Serif}:host([hidden]){display:block;visibility:hidden;animation:santa-overlay__hide .6s step-end forwards}:host([hidden]) .backdrop{opacity:0;transition-duration:.6s}:host([hidden]) main{transform:translateY(-100vh);transition-timing-function:cubic-bezier(0.83, 0.02, 1, 0.01)}nav,.hero{min-width:240px}nav{pointer-events:auto;background:rgba(255,255,255,.25);border-radius:12px;text-align:center;display:flex;flex-direction:column;box-sizing:border-box;padding:12px;position:relative}nav h4{color:#fff;font-size:.6em;line-height:2em;font-weight:800;margin:0;margin-top:-8px;text-transform:uppercase}nav .url{position:relative}nav .url input{cursor:copy;width:100%;border:0;border-radius:4px;font:inherit;font-size:12px;text-align:center;font-weight:400;letter-spacing:-0.5px;padding:4px;box-shadow:inset 0 0 4px rgba(0,0,0,.125);box-sizing:border-box;margin-bottom:8px;background:#fff;color:#000;transition:background .25s,color .25s}nav .url input.copy{transition:none;background:#000;color:#fff}nav .buttons{display:flex;align-items:center;justify-content:center;margin:0 4px}nav .buttons santa-button{padding:2px;margin:0 4px;width:44px;height:44px}nav .buttons santa-button svg{position:absolute;margin:auto}.hero{flex-grow:1;min-height:136px;background:url(/santa-tracker/static/app/img/overlay/gameover.svg) bottom center/contain no-repeat}@media(min-height: 500px){.hero{min-height:218px}}.hero.share{background-image:url(/santa-tracker/static/app/img/overlay/share.svg)}.hero.pause{background-image:url(/santa-tracker/static/app/img/overlay/pause.svg)}.hero.gameover-lose{background-image:url(/santa-tracker/static/app/img/overlay/gameover-lose.svg);background-size:auto calc(100% - 52px)}.hero h1{text-align:center;color:#fff;line-height:42px;font-size:42px;font-weight:800;letter-spacing:-2px;margin:0;text-shadow:1px 2px 0 rgba(0,0,0,.13);font-family:Lobster}.hero:not(.gameover) h1{display:none}.below{display:flex;align-items:space-around;justify-content:center;margin:1em;transition:opacity .4s,transform .4s}.below ::slotted(santa-card){pointer-events:auto;margin:8px;width:200px;height:120px;--radius: 12px}@media(max-width: 400px),(max-height: 400px){.below ::slotted(santa-card){font-size:.8em;width:160px;height:100px;--radius: 10px;margin:4px}}:host([hidden]) .below{opacity:0;transform:translateY(50%)}@media(max-width: 500px){.below{flex-flow:column}}@media(max-height: 500px)and (min-width: 501px){.backdrop{flex-flow:row}.below{flex-flow:column}:host([hidden]) .below{transform:translate(50%)}}");
+sheet$4.insertRule('.backdrop { touch-action: manipulation; }');
 async function shortenUrl(raw) {
   const key = 'AIzaSyBrNcGcna0TMn2uLRxhMBwxVwXUBjlZqzU';
   const domain = 'https://santatracker.google.com';
@@ -1159,6 +1160,12 @@ class SantaOverlayElement extends LitElement {
       isPaused: {
         type: Boolean
       },
+      canCalibrateTilt: {
+        type: Boolean
+      },
+      tiltCalibrated: {
+        type: Boolean
+      },
       shareUrl: {
         type: String
       },
@@ -1182,6 +1189,10 @@ class SantaOverlayElement extends LitElement {
   }
   _dispatchResume() {
     this.dispatchEvent(new CustomEvent('resume'));
+  }
+  _dispatchTiltCalibration() {
+    this.tiltCalibrated = false;
+    this.dispatchEvent(new CustomEvent('calibrate-tilt'));
   }
   _dispatchHome() {
     window.dispatchEvent(new CustomEvent(goEvent));
@@ -1229,6 +1240,13 @@ class SantaOverlayElement extends LitElement {
         <santa-button aria-label=${"M\xE4ngige"} color="purple" @click="${this._dispatchResume}" ?hidden=${!this.isPaused} id="playButton">
           <svg class="icon"><path d="M8 5v14l11-7z"/></svg>
         </santa-button>
+        <santa-button aria-label=${"Kalibreeri kalle uuesti"} title=${"Kalibreeri kalle uuesti"} color="purple"
+          @click=${this._dispatchTiltCalibration} ?hidden=${!this.canCalibrateTilt} id="calibrateTiltButton">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d=${this.tiltCalibrated ? 'M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z' :
+              'M11 2h2v2.06A8 8 0 0 1 19.94 11H22v2h-2.06A8 8 0 0 1 13 19.94V22h-2v-2.06A8 8 0 0 1 4.06 13H2v-2h2.06A8 8 0 0 1 11 4.06zM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6z'}/>
+          </svg>
+        </santa-button>
         <santa-button aria-label=${"M\xE4ngige uuesti"} color="purple" @click="${this._dispatchRestart}" id="playagainButton">
           <svg class="icon"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
         </santa-button>
@@ -1245,11 +1263,8 @@ class SantaOverlayElement extends LitElement {
 `;
   }
   focus() {
-    if (this.isPaused) {
-      this.shadowRoot.querySelector('#playButton').focus();
-    } else {
-      this.shadowRoot.querySelector('#playagainButton').focus();
-    }
+    const button = this.isPaused ? '#playButton' : '#playagainButton';
+    this.shadowRoot.querySelector(button)?.focus({preventScroll: true});
   }
   _onBelowClick(event) {
     if (event.target && event.target.localName === 'santa-card') {
@@ -21574,6 +21589,7 @@ const g = createStore({
   status: '',
   sceneOrientation: null,
   sceneTilt: false,
+  sceneTiltCalibration: false,
   sceneKeyboard: false,
   sceneHasPause: false,
   score: {},
@@ -22152,6 +22168,12 @@ scoreOverlayElement.addEventListener('resume', () => {
   });
   setStatusAfterIosPermission('');
 });
+scoreOverlayElement.addEventListener('calibrate-tilt', () => {
+  const {control, sceneTiltCalibration, status} = g.getState();
+  if (sceneTiltCalibration && status === 'paused') {
+    control?.send({type: 'calibrate-tilt'});
+  }
+});
 scoreOverlayElement.addEventListener('home', () => go(''));
 g.subscribe(state => {
   if (state.status === 'restart') {
@@ -22170,13 +22192,21 @@ g.subscribe(state => {
   const orientationChangeNeeded = state.sceneOrientation && state.orientation && state.sceneOrientation !== state.orientation;
   const gameover = state.status === 'gameover';
   const playing = state.status === '' && !orientationChangeNeeded;
+  const overlayWasHidden = scoreOverlayElement.hidden;
   scoreOverlayElement.hidden = state.status === '' || orientationChangeNeeded;
   scoreOverlayElement.isPaused = !gameover && state.sceneHasPause;
+  scoreOverlayElement.canCalibrateTilt = state.sceneTiltCalibration &&
+    state.status === 'paused' && !scoreOverlayElement.hidden;
+  if (!scoreOverlayElement.canCalibrateTilt) {
+    scoreOverlayElement.tiltCalibrated = false;
+  }
   scoreOverlayElement.shareUrl = state.shareUrl;
   scoreOverlayElement.gameoverMessage = state.gameoverMessage || '';
   scoreOverlayElement.gameoverArt = state.gameoverArt || '';
-  if (!scoreOverlayElement.hidden) {
-    scoreOverlayElement.focus();
+  if (overlayWasHidden && !scoreOverlayElement.hidden) {
+    scoreOverlayElement.updateComplete.then(() => {
+      if (!scoreOverlayElement.hidden) scoreOverlayElement.focus();
+    });
   }
   loaderElement.disabled = !playing;
   loaderElement.toggleAttribute('tilt', orientationChangeNeeded);
@@ -22480,6 +22510,11 @@ async function runner(control, route) {
         });
         analyticsLogEnd();
         continue;
+      case 'tilt-calibrated':
+        if (g.getState().control === control && scoreOverlayElement.canCalibrateTilt) {
+          scoreOverlayElement.tiltCalibrated = true;
+        }
+        continue;
       case 'score':
         recentScore = payload;
         g.setState({
@@ -22562,6 +22597,7 @@ loaderElement.addEventListener(events.load, async ev => {
   g.setState({
     control: null,
     sceneHasPause: false,
+    sceneTiltCalibration: false,
     score: {},
     gameoverMessage: '',
     gameoverArt: ''
@@ -22645,6 +22681,7 @@ loaderElement.addEventListener(events.prepare, ev => {
     g.setState({
       sceneOrientation: config.orientation || null,
       sceneTilt: config.tilt || false,
+      sceneTiltCalibration: Boolean(config.tiltCalibration),
       sceneKeyboard: Boolean(config.keyboard),
       sceneHasPause: Boolean(config.pause),
       control,

@@ -3545,6 +3545,8 @@ var _globalExport;
     this.isLowPerformance = !1;
   };
   c.Start.prototype.create = function () {
+    // The host handles visibility and pause; focusing its controls must not pause Phaser.
+    this.stage.disableVisibilityChange = window.parent !== window;
     this.onPath = !0;
     this.onFastIce = !1;
     this.rendering = !0;
@@ -3814,10 +3816,24 @@ var _globalExport;
     this.tiltBaseline_ = null;
     this.tiltX_ = this.tiltY_ = 0;
     this.lastNativeOrientMs_ = -Infinity;
+    this.tiltCalibrationRequested_ = false;
+  };
+  c.Start.prototype.calibrateTilt = function () {
+    this.resetTilt_();
+    if (this.latestTilt_) {
+      this.finishTiltCalibration_();
+    } else {
+      this.tiltCalibrationRequested_ = true;
+    }
+  };
+  c.Start.prototype.finishTiltCalibration_ = function () {
+    this.tiltBaseline_ = this.latestTilt_;
+    this.tiltCalibrationRequested_ = false;
+    sceneApi.tiltCalibrated();
   };
   c.Start.prototype.handleOrientation_ = function (event) {
     event = event.originalEvent || event;
-    if (!Number.isFinite(event.gamma) || !Number.isFinite(event.beta) || this.game.paused || this.dead) return;
+    if (!Number.isFinite(event.gamma) || !Number.isFinite(event.beta)) return;
     const now = performance.now();
     const forwarded = event.isTrusted === false;
     if (forwarded && now - this.lastNativeOrientMs_ < 250) return;
@@ -3837,8 +3853,11 @@ var _globalExport;
     const vertical = gx * Math.sin(rotation) + gy * Math.cos(rotation);
     const x = Math.asin(Math.max(-1, Math.min(1, horizontal))) / radians;
     const y = Math.atan2(vertical, gz) / radians;
+    this.latestTilt_ = {x, y, angle};
+    if (this.tiltCalibrationRequested_) this.finishTiltCalibration_();
+    if (this.game.paused || this.dead) return;
     if (!this.tiltBaseline_ || this.tiltBaseline_.angle !== angle) {
-      this.tiltBaseline_ = {x, y, angle};
+      this.tiltBaseline_ = this.latestTilt_;
     }
     const deadZone = delta => Math.sign(delta) * Math.min(45, Math.max(0, Math.abs(delta) - 3));
     this.tiltX_ = deadZone(x - this.tiltBaseline_.x);
@@ -4076,24 +4095,11 @@ var _globalExport;
     this.scale = 1;
     this.gameStartTime = +new Date();
     this.watchSceneSize_();
-    this.watchOrientation_();
     this.scoreboard = new c.shared.Scoreboard(this, this.elem.find(".board"), c.Constants.TOTAL_LEVELS);
     this.levelUp = new c.shared.LevelUp(this, this.elem.find(".levelup"), this.elem.find(".levelup--number"));
     this.gameoverView = new c.shared.Gameover(this, this.elem.find(".gameover"));
     this.tutorial = new c.shared.Tutorial("device-tilt keys-arrows spacenav-arrows");
-    this.gyroPresent = !1;
     this.iosPermissionRequested_ = !1;
-    var d = function (a) {
-      if (!this.gyroPresent) {
-        a = a.originalEvent || a;
-        if (Number.isFinite(a.beta) && Number.isFinite(a.gamma)) this.gyroPresent = !0;
-        this.showLockscreenMessage();
-      }
-    }.bind(this);
-    this.gyroHandler_ = function (a) {
-      d(a);
-    };
-    $(window).on("deviceorientation.penguindash", this.gyroHandler_);
     $(window).on("click.penguindash touchend.penguindash", this.ensureIosPermission_.bind(this));
     this.initGame = this.initGame.bind(this);
     this.initGame(!0);
@@ -4105,11 +4111,7 @@ var _globalExport;
         this.iosPermissionRequested_ = !0;
         var b = this;
         a.requestPermission().then(function (a) {
-          if ("granted" === a) {
-            $(window).off("deviceorientation.penguindash", b.gyroHandler_);
-            $(window).on("deviceorientation.penguindash", b.gyroHandler_);
-            b.orientationHandler_ && ($(window).off("deviceorientation.penguindash", b.orientationHandler_), $(window).on("deviceorientation.penguindash", b.orientationHandler_));
-          } else b.iosPermissionRequested_ = !1;
+          if ("granted" !== a) b.iosPermissionRequested_ = !1;
         })["catch"](function () {
           b.iosPermissionRequested_ = !1;
         });
@@ -4175,17 +4177,6 @@ var _globalExport;
     this.paused = !1;
     this.unfreezeGame();
   };
-  c.Game.prototype.showLockscreenMessage = function () {
-    if (this.gyroPresent && !this.lockscreenShown_) {
-      this.lockscreenShown_ = !0;
-      var a = this.paused,
-        b = this.elem.find(".lockscreen");
-      b.attr("hidden") || (a || this.pause(), b.removeClass("hidden"), window.setTimeout(() => {
-        b.addClass("hidden");
-        a || this.resume();
-      }, 3E3));
-    }
-  };
   c.Game.prototype.updateSize_ = function () {
     var a = window.innerWidth,
       b = window.innerHeight - window.santaApp.headerSize,
@@ -4200,7 +4191,6 @@ var _globalExport;
     this.updateSize_();
     $(window).on("resize.penguindash", this.updateSize_.bind(this));
   };
-  c.Game.prototype.watchOrientation_ = function () {};
   c.Game.prototype.dispose = function () {
     this.isPlaying && window.santaApp.fire("analytics-track-game-quit", {
       gameid: "penguindash",
@@ -4223,11 +4213,15 @@ sceneApi.preload.wait(game.startPromise);
 sceneApi.addEventListener('pause', ev => game.pause());
 sceneApi.addEventListener('resume', ev => game.resume());
 sceneApi.addEventListener('restart', ev => game.restart());
+sceneApi.addEventListener('calibrate-tilt', () => game.game.state.getCurrentState()?.calibrateTilt?.());
 sceneApi.config({
   pause: true,
   orientation: 'portrait',
   sound: [],
-  tilt: true
+  keyboard: true,
+  tilt: true,
+  tiltStartPaused: false,
+  tiltCalibration: true
 });
 sceneApi.ready(async () => {
   game.start();
