@@ -1890,14 +1890,6 @@ class SantaCardNavElement extends LitElement {
       src: "/santa-tracker/static/app/audio/736_476ca7cb8a4c733bad6291f1d6b70692_FX_santaVoice_1.mp3",
       dur: 1.35,
       env: [0, 0, 2, 28, 65, 77, 95, 100, 89, 81, 86, 79, 77, 69, 61, 45, 42, 29, 22, 16, 6, 3, 2, 1, 1, 1, 0]
-    }, {
-      src: "/santa-tracker/static/app/audio/5716_cea59f2c38bebf31fb074e4fe16a5caf_sfx_selfie_happy_3.mp3",
-      dur: 1.15,
-      env: [4, 100, 49, 39, 44, 50, 48, 49, 46, 71, 17, 6, 6, 94, 63, 60, 65, 61, 57, 45, 18, 2]
-    }, {
-      src: "/santa-tracker/static/app/audio/5715_381582334d27342055378ce923ba0b03_sfx_selfie_happy_4.mp3",
-      dur: 0.65,
-      env: [63, 100, 52, 88, 87, 77, 94, 59, 8, 1, 0]
     }];
     let idx = Math.floor(Math.random() * clips.length);
     if (clips.length > 1 && idx === this._lastHohoIdx) {
