@@ -21524,6 +21524,7 @@ const g = createStore({
   status: '',
   sceneOrientation: null,
   sceneTilt: false,
+  sceneKeyboard: false,
   sceneHasPause: false,
   score: {},
   playNextRoute: '',
@@ -21705,14 +21706,45 @@ function configureCustomKeys(loaderElement) {
       requestIosTiltPermission();
     }
   };
+  window.santaApp.requestTiltPermission = requestIosTiltPermission;
   window.addEventListener('click', onHostGesture, true);
+  const forwardedKeys = new Map();
   document.body.addEventListener('keydown', ev => {
+    const { sceneKeyboard, control, status, hidden } = g.getState();
+    if (sceneKeyboard) {
+      const keyCode = keycodeMap[ev.key] || ev.keyCode;
+      const isGameKey = keyCode === 32 || keyCode >= 37 && keyCode <= 40;
+      if (!control || status || hidden || !isGameKey || ev.defaultPrevented ||
+          ev.altKey || ev.ctrlKey || ev.metaKey ||
+          ev.composedPath().some(node => node.matches?.('button, a, input, select, textarea, [contenteditable]'))) {
+        return;
+      }
+      ev.preventDefault();
+      const payload = { key: ev.key, keyCode, repeat: ev.repeat };
+      forwardedKeys.set(keyCode, { control, payload });
+      control.send({ type: 'keydown', payload });
+      return;
+    }
     const code = keycodeMap[ev.key];
     if (!code) {
       return false;
     }
     ev.preventDefault();
     loaderElement.focus();
+  });
+  window.addEventListener('keyup', ev => {
+    const keyCode = keycodeMap[ev.key] || ev.keyCode;
+    const pressed = forwardedKeys.get(keyCode);
+    if (pressed) {
+      forwardedKeys.delete(keyCode);
+      pressed.control.send({ type: 'keyup', payload: pressed.payload });
+    }
+  });
+  window.addEventListener('blur', () => {
+    for (const { control, payload } of forwardedKeys.values()) {
+      control.send({ type: 'keyup', payload });
+    }
+    forwardedKeys.clear();
   });
   const initialRepeat = 400;
   const followingRepeat = 50;
@@ -22546,9 +22578,10 @@ loaderElement.addEventListener(events.prepare, ev => {
     g.setState({
       sceneOrientation: config.orientation || null,
       sceneTilt: config.tilt || false,
+      sceneKeyboard: Boolean(config.keyboard),
       sceneHasPause: Boolean(config.pause),
       control,
-      status: config.tilt && needsIosTiltPermission() ? 'paused' : ''
+      status: config.tilt && config.tiltStartPaused !== false && needsIosTiltPermission() ? 'paused' : ''
     });
     sc.transitionTo(config.sound || [], 1.0);
     await runner(control, route);

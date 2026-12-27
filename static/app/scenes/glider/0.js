@@ -7,7 +7,7 @@ var _globalExport;
     TOTAL_LEVELS: 10,
     COUNTDOWN_FLASH: 10,
     BASE_FONT_SIZE: 10,
-    MAX_SCALE: 1.25,
+    MAX_SCALE: .9,
     TOTAL_BUILDINGS: 26,
     BUILDING_START_SPEED: 13,
     BUILDING_SPEED_PER_LEVEL: 5,
@@ -745,7 +745,7 @@ var _globalExport;
         return !a || "finished" === a.playState;
       },
       get touchEnabled() {
-        return "standalone" in navigator || window.matchMedia("(pointer: coarse)").matches ? !0 : window.matchMedia("(pointer: fine)").matches ? !1 : "ontouchstart" in window || window.DocumentTouch && document instanceof window.DocumentTouch;
+        return navigator.maxTouchPoints > 0 || window.matchMedia("(any-pointer: coarse)").matches;
       },
       SmartValue: a
     };
@@ -754,34 +754,34 @@ var _globalExport;
     this.game = a;
     this.player = this.game.player;
     this.tutorial = this.game.tutorial;
-    this.currentOrientation = window.orientation;
-    this.accelY = this.accelX = 0;
-    this.isDesktopish = !e.shared.utils.touchEnabled;
     this.keys = {};
-    a = this.handle.bind(this);
-    this.handleBound_ = a;
-    this.iosPermissionRequested_ = !1;
-    this.ensureIosPermission_ = this.ensureIosPermission_.bind(this);
-    $(window).on("keydown.glider keyup.glider", a).on("deviceorientation.glider", a).on("devicemotion.glider", a);
-    $(window).on("click.glider touchend.glider", this.ensureIosPermission_);
-    $(document).on("touchstart.glider touchend.glider pointerdown.glider", a);
+    this.reset();
+    const handle = this.handle.bind(this);
+    $(window).on("keydown.glider keyup.glider deviceorientation.glider devicemotion.glider", handle);
+    $(window).on("blur.glider", () => this.clearInput_());
+    $(window).on("click.glider", this.ensureIosPermission_.bind(this));
+    this.game.elem.css("touch-action", "none").on(
+      "pointerdown.glider pointermove.glider pointerup.glider pointercancel.glider lostpointercapture.glider", handle
+    );
   };
   e.Controls.prototype.ensureIosPermission_ = function () {
-    if (!this.iosPermissionRequested_) {
-      var a = window.DeviceOrientationEvent;
-      if (a && "function" === typeof a.requestPermission) {
-        this.iosPermissionRequested_ = !0;
-        var b = this;
-        a.requestPermission().then(function (a) {
-          "granted" === a ? ($(window).off("deviceorientation.glider", b.handleBound_), $(window).on("deviceorientation.glider", b.handleBound_)) : b.iosPermissionRequested_ = !1;
-        })["catch"](function () {
-          b.iosPermissionRequested_ = !1;
-        });
-      }
+    if (!this.game.isMobile || this.iosPermissionRequested_) return;
+    const sensors = [window.DeviceOrientationEvent, window.DeviceMotionEvent]
+      .filter(sensor => typeof sensor?.requestPermission === "function");
+    if (!sensors.length) return;
+    this.iosPermissionRequested_ = !0;
+    try {
+      const host = window.parent.santaApp;
+      const request = host?.requestTiltPermission
+        ? host.requestTiltPermission()
+        : Promise.all(sensors.map(sensor => sensor.requestPermission()));
+      request.catch(() => this.iosPermissionRequested_ = !1);
+    } catch (err) {
+      this.iosPermissionRequested_ = !1;
     }
   };
   e.Controls.prototype.handle = function (a) {
-    if (this.game.isPlaying) this["on" + a.type[0].toUpperCase() + a.type.slice(1)](a);else this.calibrated_ = !1;
+    if (this.game.isPlaying) this["on" + a.type[0].toUpperCase() + a.type.slice(1)](a);
   };
   e.Controls.prototype.arrowPressed_ = !1;
   e.Controls.prototype.spacePressed_ = !1;
@@ -797,7 +797,7 @@ var _globalExport;
     a = a.originalEvent || a;
     if (null != a.gamma && null != a.beta) {
       var c = !1 === a.isTrusted || "undefined" !== typeof CustomEvent && a instanceof CustomEvent;
-      if (!this.isDesktopish || c) {
+      if (this.game.isMobile || c) {
         var d = Date.now();
         if (!c) this.lastNativeOrientMs_ = d;else if (this.lastNativeOrientMs_ && 250 > d - this.lastNativeOrientMs_) return;
         c = Math.PI / 180;
@@ -806,12 +806,17 @@ var _globalExport;
         c = Math.sin(g) * Math.cos(f);
         d = -Math.sin(f);
         f = -Math.cos(g) * Math.cos(f);
-        a = this.getScreenAngle_(a.screenAngle);
-        g = 270 === a ? -1 : 1;
-        f = 180 * Math.atan2(90 === a || 270 === a ? -c * g : 180 === a ? d : -d, -f) / Math.PI - 45;
-        a = 180 / Math.PI * Math.asin(Math.max(-1, Math.min(1, 90 === a || 270 === a ? -d * g : 180 === a ? -c : c)));
+        const angle = this.getScreenAngle_(a.screenAngle);
+        g = 270 === angle ? -1 : 1;
+        f = 180 * Math.atan2(90 === angle || 270 === angle ? -c * g : 180 === angle ? d : -d, -f) / Math.PI - 45;
+        a = 180 / Math.PI * Math.asin(Math.max(-1, Math.min(1, 90 === angle || 270 === angle ? -d * g : 180 === angle ? -c : c)));
         this.tilt = Number(a.toFixed(1));
-        this.calibrated_ || (this.baseX_ = a, this.baseY_ = f, this.calibrated_ = !0);
+        if (!this.calibrated_ || this.orientationAngle_ !== angle) {
+          this.baseX_ = a;
+          this.baseY_ = f;
+          this.orientationAngle_ = angle;
+          this.calibrated_ = !0;
+        }
         a -= this.baseX_;
         f -= this.baseY_;
         this.orientX_ = a;
@@ -822,46 +827,102 @@ var _globalExport;
     }
   };
   e.Controls.prototype.onDevicemotion = function (a) {
-    a = a.originalEvent || a;
-    var c = a.accelerationIncludingGravity;
-    c && null != c.x && null != c.y && (this.accelX = Number(c.x), this.accelY = Number(c.y), this.lastMotionAngle_ = this.getScreenAngle_(a.screenAngle));
-  };
-  e.Controls.prototype.reset = function () {};
-  e.Controls.prototype.onFrame = function () {
-    var a = 0,
-      c = 0;
-    if (this.isDesktopish && !this.hasOrient_) this.keys.left && (a -= .6), this.keys.right && (a += .6), this.keys.up && (c -= .6), this.keys.down && (c += .6), this.keys.space && this.player.dropPresent();else if (this.hasOrient_) 5 < Math.abs(this.orientX_) && (a = Math.max(-.6, Math.min(.6, this.orientX_ / 25 * .6))), 7 < Math.abs(this.orientY_) && (c = -Math.max(-.6, Math.min(.6, this.orientY_ / 25 * .6)));else {
-      var d = 270 === (null != this.lastMotionAngle_ ? this.lastMotionAngle_ : this.getScreenAngle_()) ? -1 : 1,
-        f = this.accelX * d;
-      d *= this.accelY;
-      1.2 < d ? a -= .5 : -1.2 > d && (a += .5);
-      -1.2 > f ? c += .5 : 1.2 < f && (c -= .5);
+    const event = a.originalEvent || a;
+    const acceleration = event.accelerationIncludingGravity;
+    if (!acceleration || !Number.isFinite(acceleration.x) || !Number.isFinite(acceleration.y)) return;
+    const angle = this.getScreenAngle_(event.screenAngle);
+    if (!this.motionBaseline_ || this.motionBaseline_.angle !== angle) {
+      this.motionBaseline_ = { x: acceleration.x, y: acceleration.y, angle };
     }
-    f = a * a + c * c;
-    1 < f && (f = Math.sqrt(f), a /= f, c /= f);
-    this.player.inputVector.x = a;
-    this.player.inputVector.y = c;
+    const x = acceleration.x - this.motionBaseline_.x;
+    const y = acceleration.y - this.motionBaseline_.y;
+    const axis = {
+      0: [x, -y],
+      90: [-y, -x],
+      180: [-x, y],
+      270: [y, x]
+    }[angle] || [x, -y];
+    this.motionX_ = axis[0];
+    this.motionY_ = axis[1];
   };
-  e.Controls.prototype.tryDropFromTap_ = function (a) {
-    (a = a && a.target) && a.closest && a.closest("button, a") || this.player.dropPresent();
+  e.Controls.prototype.clearInput_ = function () {
+    this.keys = {};
+    this.pointer = null;
   };
-  e.Controls.prototype.onTouchstart = function (a) {
-    this.tryDropFromTap_(a);
+  e.Controls.prototype.reset = function () {
+    this.clearInput_();
+    this.calibrated_ = this.hasOrient_ = !1;
+    this.lastNativeOrientMs_ = 0;
+    this.motionBaseline_ = null;
+    this.motionX_ = this.motionY_ = 0;
+  };
+  e.Controls.prototype.onFrame = function () {
+    let x = 0;
+    let y = 0;
+    const keys = this.keys;
+    if (keys.space) this.player.dropPresent();
+    if (keys.left || keys.right || keys.up || keys.down) {
+      x = (Number(Boolean(keys.right)) - Number(Boolean(keys.left))) * .6;
+      y = (Number(Boolean(keys.down)) - Number(Boolean(keys.up))) * .6;
+    } else if (this.pointer?.dragging) {
+      x = e.Controls.axis_(this.pointer.dx, 0, 45);
+      y = e.Controls.axis_(this.pointer.dy, 0, 45);
+    } else if (this.hasOrient_) {
+      x = e.Controls.axis_(this.orientX_, 5, 25);
+      y = -e.Controls.axis_(this.orientY_, 7, 25);
+    } else {
+      x = e.Controls.axis_(this.motionX_, 1.2, 5);
+      y = e.Controls.axis_(this.motionY_, 1.2, 5);
+    }
+    this.player.inputVector.x = x;
+    this.player.inputVector.y = y;
+  };
+  e.Controls.axis_ = function (value, deadzone, range) {
+    return Math.abs(value) > deadzone ? Math.max(-.6, Math.min(.6, value / range * .6)) : 0;
   };
   e.Controls.prototype.onPointerdown = function (a) {
-    var c = a.originalEvent || a;
-    "touch" !== c.pointerType && "pen" !== c.pointerType && this.isDesktopish || this.tryDropFromTap_(a);
+    const event = a.originalEvent || a;
+    if (!event.isPrimary || event.button !== 0 || event.target.closest?.("button, a")) return;
+    this.pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
+    this.game.elem[0].setPointerCapture(event.pointerId);
   };
-  e.Controls.prototype.onTouchend = function (a) {
-    this.isDesktopish || this.tryDropFromTap_(a);
+  e.Controls.prototype.onPointermove = function (a) {
+    const event = a.originalEvent || a;
+    const pointer = this.pointer;
+    if (!pointer || event.pointerId !== pointer.id) return;
+    pointer.dx = event.clientX - pointer.x;
+    pointer.dy = event.clientY - pointer.y;
+    pointer.dragging ||= Math.hypot(pointer.dx, pointer.dy) > 8;
   };
+  e.Controls.prototype.onPointerup = function (a) {
+    this.onPointermove(a);
+    const event = a.originalEvent || a;
+    if (!this.pointer || event.pointerId !== this.pointer.id) return;
+    if (!this.pointer.dragging) this.player.dropPresent();
+    this.pointer = null;
+  };
+  e.Controls.prototype.onPointercancel = function (a) {
+    if ((a.originalEvent || a).pointerId === this.pointer?.id) this.pointer = null;
+  };
+  e.Controls.prototype.onLostpointercapture = e.Controls.prototype.onPointercancel;
   e.Controls.prototype.onKeydown = function (a) {
-    a.keyCode in e.Controls.KEY_CODES_ && (this.keys[e.Controls.KEY_CODES_[a.keyCode]] = !0);
+    const event = a.originalEvent || a;
+    const key = e.Controls.KEYS_[event.key] || e.Controls.KEY_CODES_[event.keyCode];
+    if (!key || event.target?.closest?.("button, a, input, textarea, select, [contenteditable]")) return;
+    a.preventDefault();
+    this.keys[key] = !0;
     !this.arrowPressed_ && (this.keys.left || this.keys.right || this.keys.up || this.keys.down) && (this.game.tutorial.off("keys-arrows"), this.game.tutorial.off("spacenav-arrows"), this.arrowPressed_ = !0);
     !this.spacePressed_ && this.keys.space && (this.game.tutorial.off("keys-space"), this.game.tutorial.off("spacenav-space"), this.spacePressed_ = !0);
   };
   e.Controls.prototype.onKeyup = function (a) {
-    a.keyCode in e.Controls.KEY_CODES_ && (this.keys[e.Controls.KEY_CODES_[a.keyCode]] = !1);
+    const event = a.originalEvent || a;
+    const key = e.Controls.KEYS_[event.key] || e.Controls.KEY_CODES_[event.keyCode];
+    if (key) this.keys[key] = !1;
+  };
+  e.Controls.KEYS_ = {
+    ArrowLeft: "left", ArrowUp: "up", ArrowRight: "right", ArrowDown: "down",
+    Left: "left", Up: "up", Right: "right", Down: "down",
+    " ": "space", Spacebar: "space"
   };
   e.Controls.KEY_CODES_ = {
     32: "space",
@@ -1227,6 +1288,7 @@ var _globalExport;
     this.hidden = this.paused = this.isPlaying = !1;
     this.isMobile = e.shared.utils.touchEnabled;
     this.scale = 1;
+    this.pixelMultiplier = 1 / b.BASE_FONT_SIZE;
     this.watchSceneSize_();
     this.gameStartTime = +new Date();
     this.player = new e.Player(this, this.elem.find(".player"));
@@ -1270,6 +1332,7 @@ var _globalExport;
     this.paused = !1;
     this.nextBuilding = this.nextCloud = this.nextObstacle = this.nextItem = 0;
     this.scoreboard.reset();
+    this.controls.reset();
     this.player.reset();
     window.santaApp.fire("sound-ambient", "music_start_ingame");
     window.santaApp.fire("sound-ambient", "glider_start");
@@ -1352,6 +1415,8 @@ var _globalExport;
   };
   e.Game.prototype.freezeGame = function () {
     this.isPlaying = !1;
+    window.cancelAnimationFrame(this.requestId);
+    this.controls.clearInput_();
     this.elem.addClass("frozen");
   };
   e.Game.prototype.unfreezeGame = function () {
@@ -1378,21 +1443,17 @@ var _globalExport;
     this.unfreezeGame();
   };
   e.Game.prototype.watchSceneSize_ = function () {
-    function a() {
-      var a = d.width();
-      980 > a ? a = g ? a / 980 * .75 : a / 980 : 1200 < a ? g ? a = 1 : (a /= 1200, a > b.MAX_SCALE && (a = b.MAX_SCALE)) : a = 1;
-      var k = d.height();
-      0 < k && (g || 600 > k) && (a = Math.max(.25, Math.min(a, k / (b.BASE_FONT_SIZE * (500 > k ? 105 : 90)))));
-      f.setScale(a);
-      c.height = f.px2em(d.height());
-      c.width = f.px2em(d.width());
-    }
-    var c = this.sceneSize,
-      d = this.bgElem,
-      f = this,
-      g = this.isMobile;
-    a();
-    $(window).on("resize.glider", a);
+    const resize = () => {
+      const width = this.bgElem.width();
+      const height = this.bgElem.height();
+      if (!width || !height) return;
+      // Keep enough of the world visible on short screens and large desktops alike.
+      this.setScale(Math.min(width / 1400, height / 1150, b.MAX_SCALE));
+      this.sceneSize.width = this.px2em(width);
+      this.sceneSize.height = this.px2em(height);
+    };
+    resize();
+    $(window).on("resize.glider", resize);
   };
   e.Game.prototype.px2em = function (a) {
     return a * this.pixelMultiplier;
@@ -1426,8 +1487,9 @@ sceneApi.addEventListener('restart', ev => game.restart());
 sceneApi.config({
   pause: true,
   sound: [],
-  orientation: 'landscape',
-  tilt: true
+  tilt: true,
+  tiltStartPaused: false,
+  keyboard: true
 });
 sceneApi.ready(async () => {
   game.start();

@@ -34,9 +34,11 @@ this build adds and fixes the following.
 
 **Games fixed**
 
-- **Elf Glider** — wider view with more sky on phones, neutral tilt
-  calibrated at the start of each run, one present per tap, presents
-  dropped into chimneys register reliably (swept collision against the
+- **Elf Glider** — starts immediately with a wider view on phones and
+  desktops. Steer with the arrow keys, by dragging, or by tilting your
+  phone after allowing motion access; tap or press Space to drop a gift.
+  Tilt is calibrated at the start of each run. Presents dropped into
+  chimneys register reliably (swept collision against the
   visible chimney mouth), candy and time pickups match the elf you see,
   and audio stops cleanly when you close or switch tabs.
 - **Mercator** — regions stay draggable by touch after the first level
@@ -116,9 +118,11 @@ questa versione aggiunge e corregge quanto segue.
 
 **Giochi corretti**
 
-- **Elfo volante (Elf Glider)** — visuale più larga con più cielo sul
-  telefono, inclinazione neutra calibrata a inizio partita, un regalo a
-  ogni tocco, regali nei camini registrati in modo affidabile (controllo
+- **Elfo volante (Elf Glider)** — parte subito, con una visuale più ampia
+  su telefono e computer. Usa le frecce, trascina o inclina il telefono
+  dopo aver consentito l’accesso al movimento. Tocca o premi la barra
+  spaziatrice per lanciare un regalo. L’inclinazione si calibra a inizio
+  partita; i regali nei camini vengono registrati in modo affidabile (controllo
   sulla bocca visibile del camino), caramelle e tempo raccolti pari
   all'elfo che vedi, e audio che si spegne pulito quando chiudi o cambi
   scheda.
