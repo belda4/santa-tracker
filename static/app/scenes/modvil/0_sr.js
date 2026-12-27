@@ -5196,6 +5196,7 @@ class ModvilTrackerElement extends LitElement {
       },
       backgroundColor: '#8ee0dd',
       styles: mapstyles,
+      gestureHandling: this.fullscreen ? 'greedy' : 'cooperative',
       scrollwheel: false
     });
     this._santaOverlay = elementMapsOverlay();
@@ -5275,6 +5276,7 @@ class ModvilTrackerElement extends LitElement {
   updated(changedProperties) {
     super.updated(changedProperties);
     if (changedProperties.has('fullscreen') && changedProperties.get('fullscreen') !== undefined) {
+      this._map?.setOptions({gestureHandling: this.fullscreen ? 'greedy' : 'cooperative'});
       this._recenterAfterLayout();
     }
     if (this._countdownShown && this._mailboxNode && this._mailboxNode.open) {

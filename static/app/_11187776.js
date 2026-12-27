@@ -393,7 +393,7 @@ class SantaMap extends EventTargetMixin {
     root.style.overflow = 'hidden';
     root.style.userSelect = 'none';
     root.style.webkitUserSelect = 'none';
-    root.style.touchAction = this._isDraggable() ? 'none' : 'pan-y';
+    root.style.touchAction = this._allowsTouchDrag() ? 'none' : 'pan-y';
     if (this._parchment) {
       root.style.background = '#f0eadc';
     } else if ((opts.backgroundColor || '').toLowerCase() === '#8ee0dd') {
@@ -517,6 +517,9 @@ class SantaMap extends EventTargetMixin {
   _isDraggable() {
     return this._draggable && this._gestureHandling !== 'none';
   }
+  _allowsTouchDrag() {
+    return this._isDraggable() && this._gestureHandling !== 'cooperative';
+  }
   _bindInteractions() {
     let dragging = false;
     let pointerId = null;
@@ -525,6 +528,7 @@ class SantaMap extends EventTargetMixin {
     let moved = false;
     this._container.addEventListener('pointerdown', e => {
       if (!this._isDraggable()) return;
+      if (e.pointerType !== 'mouse' && !this._allowsTouchDrag()) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       dragging = true;
       moved = false;
@@ -645,7 +649,7 @@ class SantaMap extends EventTargetMixin {
       this._zoomControl = Boolean(opts.zoomControl);
       this._zoomBox.style.display = this._zoomControl ? 'flex' : 'none';
     }
-    this._container.style.touchAction = this._isDraggable() ? 'none' : 'pan-y';
+    this._container.style.touchAction = this._allowsTouchDrag() ? 'none' : 'pan-y';
   }
   getZoom() {
     return this._zoom;

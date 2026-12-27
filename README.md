@@ -33,6 +33,8 @@ this build adds and fixes the following.
   setting that is remembered across games and tabs.
 - **In-game tutorial videos** — they play silently inside the game on
   iPhone Safari and can be dismissed with a tap.
+- **Vertical scrolling on mobile** — in the village, a one-finger swipe
+  scrolls the page vertically even when it starts on the tracker map.
 - **Audio on tab close** — the site silences game audio immediately when
   Safari closes or leaves the page, rather than waiting for a fade to finish.
 
@@ -130,6 +132,8 @@ questa versione aggiunge e corregge quanto segue.
   schede.
 - **Video tutorial dentro il gioco** — su Safari per iPhone si avviano
   senza audio e si chiudono con un tocco.
+- **Scorrimento verticale su mobile** — nel villaggio, un gesto con un dito
+  fa scorrere la pagina solo in verticale, anche partendo dalla mappa.
 - **Audio alla chiusura della scheda** — il sito azzera subito l’audio
   quando Safari chiude o lascia la pagina, senza aspettare una dissolvenza.
 
