@@ -1878,26 +1878,14 @@ class SantaCardNavElement extends LitElement {
     this._isLaughing = true;
     const svg = ev.currentTarget;
     svg.classList.add('is-laughing');
-    const clips = [{
-      src: "/santa-tracker/static/app/audio/737_42fca39dc2b650884a8d843dd94b6a67_FX_santaVoice_2.mp3",
-      dur: 2.0,
-      env: [3, 48, 81, 98, 100, 90, 85, 85, 79, 87, 62, 29, 15, 5, 5, 31, 60, 94, 75, 54, 58, 47, 31, 21, 5, 4, 2, 4, 19, 24, 19, 16, 10, 5, 1, 1, 1, 1, 0, 0]
-    }, {
-      src: "/santa-tracker/static/app/audio/738_8c536766eecc848c180b6287f2e22699_FX_santaVoice_3.mp3",
-      dur: 1.75,
-      env: [4, 48, 93, 100, 90, 54, 12, 7, 7, 15, 50, 85, 36, 14, 6, 3, 3, 24, 82, 58, 27, 9, 5, 3, 12, 19, 18, 4, 2, 1, 1, 1, 1, 1, 0]
-    }, {
-      src: "/santa-tracker/static/app/audio/736_476ca7cb8a4c733bad6291f1d6b70692_FX_santaVoice_1.mp3",
-      dur: 1.35,
-      env: [0, 0, 2, 28, 65, 77, 95, 100, 89, 81, 86, 79, 77, 69, 61, 45, 42, 29, 22, 16, 6, 3, 2, 1, 1, 1, 0]
-    }];
-    let idx = Math.floor(Math.random() * clips.length);
-    if (clips.length > 1 && idx === this._lastHohoIdx) {
-      idx = (idx + 1 + Math.floor(Math.random() * (clips.length - 1))) % clips.length;
-    }
-    this._lastHohoIdx = idx;
-    const clip = clips[idx];
-    let startMs = performance.now();
+    const clip = {
+      src: "/santa-tracker/static/app/audio/5716_cea59f2c38bebf31fb074e4fe16a5caf_sfx_selfie_happy_3.mp3",
+      dur: 1.1,
+      env: [3, 6, 72, 100, 55, 33, 37, 40, 42, 43, 47, 48, 46, 46, 47, 47, 45, 42, 53, 74, 23, 7, 7, 7, 7, 6, 85, 80, 63, 53, 53, 59, 58, 62, 55, 58, 54, 52, 49, 37, 24, 12, 4, 2]
+    };
+    const chrome = document.querySelector('santa-chrome');
+    const isMuted = Boolean(chrome && chrome.muted);
+    let startMs = isMuted ? performance.now() : 0;
     let smoothed = 0;
     let finished = false;
     const finish = () => {
@@ -1905,33 +1893,39 @@ class SantaCardNavElement extends LitElement {
       finished = true;
       this._stopSantaLaugh();
     };
-    if (typeof window['__santaPlayVoice'] === 'function') {
-      this._hohoHandle = window['__santaPlayVoice'](clip.src, finish, () => {
-        startMs = performance.now();
-      });
-    }
-    const tick = () => {
-      if (finished) return;
-      const elapsed = (performance.now() - startMs) / 1000;
-      const pos = elapsed * 20;
-      const i0 = Math.floor(pos);
-      let target = 0;
-      if (i0 < clip.env.length) {
-        const a = clip.env[i0] / 100;
-        const b = (i0 + 1 < clip.env.length ? clip.env[i0 + 1] : 0) / 100;
-        const raw = a + (b - a) * (pos - i0);
-        target = Math.max(0, Math.min(1, (raw - 0.08) / 0.8));
-      }
-      smoothed += (target - smoothed) * 0.5;
-      this._applySantaPose(svg, smoothed);
-      if (elapsed >= clip.dur + 0.12) {
-        finish();
-        return;
-      }
+    const startVisualLoop = () => {
+      if (finished || this._hohoRaf) return;
+      startMs = performance.now();
+      const tick = () => {
+        if (finished) return;
+        const elapsed = (performance.now() - startMs) / 1000;
+        const pos = elapsed * 40;
+        const i0 = Math.floor(pos);
+        let target = 0;
+        if (i0 < clip.env.length) {
+          const a = clip.env[i0] / 100;
+          const b = (i0 + 1 < clip.env.length ? clip.env[i0 + 1] : 0) / 100;
+          const raw = a + (b - a) * (pos - i0);
+          target = Math.max(0, Math.min(1, (raw - 0.10) / 0.72));
+        }
+        smoothed += (target - smoothed) * 0.65;
+        this._applySantaPose(svg, smoothed);
+        if (elapsed >= clip.dur + 0.08) {
+          finish();
+          return;
+        }
+        this._hohoRaf = window.requestAnimationFrame(tick);
+      };
       this._hohoRaf = window.requestAnimationFrame(tick);
+      window.clearTimeout(this._hohoTimer);
+      this._hohoTimer = window.setTimeout(finish, Math.ceil((clip.dur + 0.25) * 1000));
     };
-    this._hohoRaf = window.requestAnimationFrame(tick);
-    this._hohoTimer = window.setTimeout(finish, Math.ceil((clip.dur + 0.35) * 1000));
+    if (!isMuted && typeof window['__santaPlayVoice'] === 'function') {
+      this._hohoHandle = window['__santaPlayVoice'](clip.src, finish, startVisualLoop, 1.7);
+      this._hohoTimer = window.setTimeout(startVisualLoop, 400);
+    } else {
+      startVisualLoop();
+    }
   }
   _onSantaKeydown(ev) {
     if (ev.key === 'Enter' || ev.key === ' ') {
@@ -21161,7 +21155,7 @@ function prepare$1() {
     resume() {
       return masterContext.resume();
     },
-    playUrl(url, onEnded, onStart) {
+    playUrl(url, onEnded, onStart, gain = 1.0) {
       let stopped = false;
       let source = null;
       const handle = {
@@ -21200,7 +21194,14 @@ function prepare$1() {
         }
         source = masterContext.createBufferSource();
         source.buffer = buffer;
-        source.connect(masterOut.input);
+        if (gain !== 1.0) {
+          const g = masterContext.createGain();
+          g.gain.value = gain;
+          source.connect(g);
+          g.connect(masterOut.input);
+        } else {
+          source.connect(masterOut.input);
+        }
         source.onended = () => {
           source = null;
           if (!stopped && typeof onEnded === 'function') {
@@ -21912,9 +21913,9 @@ const kplayInstance = prepare$1();
     }
   };
   window['__santaRecoverAudio'] = tryRecoverAudio;
-  window['__santaPlayVoice'] = (url, onEnded, onStart) => {
+  window['__santaPlayVoice'] = (url, onEnded, onStart, gain) => {
     tryRecoverAudio();
-    return kplayInstance.playUrl(url, onEnded, onStart);
+    return kplayInstance.playUrl(url, onEnded, onStart, gain);
   };
   document.addEventListener('visibilitychange', tryRecoverAudio);
   window.addEventListener('click', tryRecoverAudio, true);
