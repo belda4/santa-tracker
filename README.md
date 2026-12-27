@@ -57,11 +57,14 @@ this build adds and fixes the following.
   matches the real delivery schedule.
 - **Map fallback** — if the Google Maps quota or key fails, the tracker
   silently switches to a free map instead of breaking.
-- **No cookie banner.**
+- **No analytics, no cookie banner.** Google Analytics was removed from
+  every page; see [PRIVACY.md](PRIVACY.md) for what external services
+  (such as Google Maps in the tracker) are still contacted.
 
 **Languages**
 
-- **Complete Italian and English versions**, side by side:
+- **46 languages** — the full village in Italian, English and 44 more
+  languages, selectable from the village menu:
   [English](https://belda4.github.io/santa-tracker/en/) ·
   [Italiano](https://belda4.github.io/santa-tracker/).
 
@@ -140,11 +143,14 @@ questa versione aggiunge e corregge quanto segue.
 - **Mappa di riserva** — se la quota o la chiave di Google Maps smette di
   funzionare, il tracker passa in silenzio a una mappa gratuita invece
   di rompersi.
-- **Niente banner cookie.**
+- **Niente analytics, niente banner cookie.** Google Analytics è stato
+  rimosso da tutte le pagine; in [PRIVACY.md](PRIVACY.md) c'è quali
+  servizi esterni (come Google Maps nel tracker) vengono ancora contattati.
 
 **Lingue**
 
-- **Versioni complete in italiano e in inglese**, una accanto all'altra:
+- **46 lingue** — il villaggio completo in italiano, inglese e altre 44
+  lingue, selezionabili dal menu del villaggio:
   [Italiano](https://belda4.github.io/santa-tracker/) ·
   [English](https://belda4.github.io/santa-tracker/en/).
 
