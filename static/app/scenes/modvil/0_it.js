@@ -1311,17 +1311,12 @@ function formatArrivalTime(ms) {
   if (Math.round(hours) <= 1) {
     return "Babbo Natale sta per arrivare";
   }
-  let floor = Math.floor(hours);
+  const floor = Math.floor(hours);
   const frac = hours % 1;
-  let suffix = '';
-  if (frac > 0.75) {
-    ++floor;
-  } else if (frac > 0.25) {
-    suffix = '½';
+  if (frac > 0.25 && frac <= 0.75) {
+    return `Babbo Natale arriverà tra circa ${floor} ore e mezza`;
   }
-  const value = floor + suffix;
-  const raw = "Babbo Natale arriver\xE0 tra circa {{hours}} ore";
-  return raw.replace('{{hours}}', value);
+  return `Babbo Natale arriverà tra circa ${Math.round(hours)} ore`;
 }
 function formatNumber(v, suffix = '') {
   if (!(v >= 0)) {
