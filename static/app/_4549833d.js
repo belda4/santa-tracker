@@ -1055,11 +1055,11 @@ class Polygon extends EventTargetMixin {
     this._fillColor = opts.fillColor || '#000000';
     this._fillOpacity = opts.fillOpacity !== undefined ? opts.fillOpacity : 0.5;
     this._draggable = Boolean(opts.draggable);
+    this._clickable = opts.clickable !== false;
     this._geodesic = Boolean(opts.geodesic);
     this._zIndex = opts.zIndex || 0;
     this._map = null;
     this._el = document.createElementNS(SVG_NS, 'path');
-    this._el.style.pointerEvents = 'auto';
     this._applyStyle();
     this._bindDrag();
     if (opts.paths) {
@@ -1076,6 +1076,12 @@ class Polygon extends EventTargetMixin {
     this._el.setAttribute('fill', this._fillColor);
     this._el.setAttribute('fill-opacity', String(this._fillOpacity));
     this._el.style.cursor = this._draggable ? 'grab' : 'default';
+    this._el.style.pointerEvents = this._clickable ? 'auto' : 'none';
+    this._el.style.touchAction = this._draggable ? 'none' : 'auto';
+  }
+  _applyZIndex() {
+    if (!this._map) return;
+    [...this._map._polygons].sort((a, b) => a._zIndex - b._zIndex).forEach(p => this._map._svgLayer.appendChild(p._el));
   }
   _bindDrag() {
     let active = false;
@@ -1083,8 +1089,10 @@ class Polygon extends EventTargetMixin {
     let lastX = 0;
     let lastY = 0;
     this._el.addEventListener('pointerdown', e => {
-      if (!this._draggable || !this._map) return;
+      if (!this._draggable || !this._map || active) return;
       e.stopPropagation();
+      e.preventDefault();
+      this._map._svgLayer.appendChild(this._el);
       active = true;
       pointerId = e.pointerId;
       lastX = e.clientX;
@@ -1139,11 +1147,13 @@ class Polygon extends EventTargetMixin {
     if (opts.fillColor !== undefined) this._fillColor = opts.fillColor;
     if (opts.fillOpacity !== undefined) this._fillOpacity = opts.fillOpacity;
     if (opts.draggable !== undefined) this._draggable = Boolean(opts.draggable);
+    if (opts.clickable !== undefined) this._clickable = Boolean(opts.clickable);
     if (opts.geodesic !== undefined) this._geodesic = Boolean(opts.geodesic);
     if (opts.zIndex !== undefined) this._zIndex = opts.zIndex;
     this._applyStyle();
     if (opts.paths !== undefined) this.setPaths(opts.paths);
     if (opts.map !== undefined) this.setMap(opts.map);
+    this._applyZIndex();
   }
   setMap(map) {
     if (this._map === map) return;
@@ -1155,6 +1165,7 @@ class Polygon extends EventTargetMixin {
     if (this._map) {
       this._map._polygons.add(this);
       this._map._svgLayer.appendChild(this._el);
+      this._applyZIndex();
       this._draw();
     }
   }
