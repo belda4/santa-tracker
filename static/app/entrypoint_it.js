@@ -1477,7 +1477,7 @@ function indexScene(fallback) {
   return remoteConfig.getString(fallback ? 'fallbackIndexScene' : 'indexScene') || 'index';
 }
 const sheet$3 = new (window.CSSStyleSheetConstructor || CSSStyleSheet)();
-sheet$3.replaceSync("#wrap{background:rgba(72,3,184,.95);height:100%}#scroll{box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch;height:100%;touch-action:pan-y}main{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;max-width:1400px;padding:0 0 32px;margin:0 auto}:host([hidden]){display:block !important}:host([hidden]) .reveal{transition:none;transform:scale(0)}:host([hidden]) santa-card{transition:none;opacity:0;transform:translateY(32px)}.placeholder{width:200px;margin:0 10px;order:10000}santa-card{opacity:1;transform:translateY(0);transition:opacity .2s ease-out,transform .2s ease-out;margin:10px;width:200px;height:200px;font-size:20px;--radius: 30px;--icon-size: 60%}santa-card[wide]{width:420px}@media(max-width: 767px){.placeholder{width:130px}santa-card{width:130px;height:130px;font-size:14px;--radius: 20px;--icon-size: 50%}santa-card[wide]{width:280px}}footer,header{font-family:\"Google Sans\",\"Arial\",sans-serif;font-size:24px;color:#fff}@media(max-width: 767px){footer,header{font-size:16px}}header{display:flex;margin-top:80px;align-items:center;justify-content:center}header santa-install{z-index:100000}header santa-install:not([ready]){display:none}footer{background:#3a068d}footer .inner{padding:48px 64px;display:flex;align-items:center;margin:0 auto;max-width:1400px;box-sizing:border-box}@media(max-width: 767px){footer .inner{padding:24px 32px}}footer .grow{flex-grow:1}footer h3{letter-spacing:.165em;text-transform:uppercase;font-size:.6em;line-height:1.28em;color:rgba(255,255,255,.7)}footer h3 span{color:#fff;min-width:14ch}footer svg{float:right;height:120px}@media(max-width: 767px){footer svg{height:80px}}.lang{position:relative;display:inline-block}.lang select{display:block;position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1;-webkit-appearance:none;-moz-appearance:none;appearance:none}.lang select:hover+h3 span,.lang select:focus+h3 span{text-decoration:underline}ul{list-style:none;margin:0;padding:0;font-weight:500}ul li{margin:0;padding:0;margin:.5em 0}ul li a{display:block;color:inherit;text-decoration:none}ul li a:hover,ul li a:focus{outline:none;text-decoration:underline}.santa-menu{cursor:pointer;flex-shrink:0;transform-origin:50% 80%;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .15s ease-out}.santa-menu:focus{outline:none}.santa-menu.is-laughing{animation:santa-hoho 1s ease-in-out}@keyframes santa-hoho{0%{transform:translateY(0) scale(1, 1) rotate(0deg)}12%{transform:translateY(-10px) scale(1.08, 0.94) rotate(-6deg)}24%{transform:translateY(0) scale(0.96, 1.04) rotate(0deg)}38%{transform:translateY(-14px) scale(1.12, 0.92) rotate(7deg)}52%{transform:translateY(0) scale(0.95, 1.05) rotate(0deg)}66%{transform:translateY(-10px) scale(1.08, 0.94) rotate(-5deg)}82%{transform:translateY(2px) scale(1.02, 0.98) rotate(2deg)}100%{transform:translateY(0) scale(1, 1) rotate(0deg)}}");
+sheet$3.replaceSync("#wrap{background:rgba(72,3,184,.95);height:100%}#scroll{box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch;height:100%;touch-action:pan-y}main{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;max-width:1400px;padding:0 0 32px;margin:0 auto}:host([hidden]){display:block !important}:host([hidden]) .reveal{transition:none;transform:scale(0)}:host([hidden]) santa-card{transition:none;opacity:0;transform:translateY(32px)}.placeholder{width:200px;margin:0 10px;order:10000}santa-card{opacity:1;transform:translateY(0);transition:opacity .2s ease-out,transform .2s ease-out;margin:10px;width:200px;height:200px;font-size:20px;--radius: 30px;--icon-size: 60%}santa-card[wide]{width:420px}@media(max-width: 767px){.placeholder{width:130px}santa-card{width:130px;height:130px;font-size:14px;--radius: 20px;--icon-size: 50%}santa-card[wide]{width:280px}}footer,header{font-family:\"Google Sans\",\"Arial\",sans-serif;font-size:24px;color:#fff}@media(max-width: 767px){footer,header{font-size:16px}}header{display:flex;margin-top:80px;align-items:center;justify-content:center}header santa-install{z-index:100000}header santa-install:not([ready]){display:none}footer{background:#3a068d}footer .inner{padding:48px 64px;display:flex;align-items:center;margin:0 auto;max-width:1400px;box-sizing:border-box}@media(max-width: 767px){footer .inner{padding:24px 32px}}footer .grow{flex-grow:1}footer h3{letter-spacing:.165em;text-transform:uppercase;font-size:.6em;line-height:1.28em;color:rgba(255,255,255,.7)}footer h3 span{color:#fff;min-width:14ch}footer svg{float:right;height:120px}@media(max-width: 767px){footer svg{height:80px}}.lang{position:relative;display:inline-block}.lang select{display:block;position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1;-webkit-appearance:none;-moz-appearance:none;appearance:none}.lang select:hover+h3 span,.lang select:focus+h3 span{text-decoration:underline}ul{list-style:none;margin:0;padding:0;font-weight:500}ul li{margin:0;padding:0;margin:.5em 0}ul li a{display:block;color:inherit;text-decoration:none}ul li a:hover,ul li a:focus{outline:none;text-decoration:underline}.santa-menu{cursor:pointer;flex-shrink:0;width:auto;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.santa-menu:focus{outline:none}.santa-menu .santa-tongue{opacity:0}.santa-menu .santa-eyes-open{opacity:1;transition:opacity .12s ease-out}.santa-menu .santa-eyes-happy{opacity:0;transition:opacity .12s ease-out}.santa-menu.is-laughing{cursor:default}.santa-menu.is-laughing .santa-eyes-open{opacity:0}.santa-menu.is-laughing .santa-eyes-happy{opacity:1}");
 const sheet$2 = new (window.CSSStyleSheetConstructor || CSSStyleSheet)();
 sheet$2.replaceSync("button#install{border:2px solid #3a068d;color:#fff;padding:12px;border-radius:10000px;font:inherit;font-weight:bold;background:transparent;min-width:240px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;cursor:pointer;position:relative}button#install>span{letter-spacing:.165em;text-transform:uppercase;font-size:.6em;line-height:1.28em}button#install:disabled{display:none !important}button#install:focus{outline:0;background:#3a068d77}button#install svg{margin-right:12px}#lower{position:absolute;left:50%;bottom:60%;display:flex;align-items:flex-start;justify-content:center;width:0;height:0;pointer-events:auto;visibility:hidden;opacity:0;transition:opacity .25s ease-in}#lower main{margin-top:-12px;min-width:300px;width:300px;background:#fff;border-radius:20px;box-shadow:0 2px 16px rgba(0,0,0,.25);font-size:14px;line-height:18px;color:#74797e}h2{color:#41474c}p.cta{font-weight:400}p.cta span::before{width:1em;height:1em;display:inline-block;content:\"\";background:transparent center/contain no-repeat;background-image:url(\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAxMSAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3QgeD0iMC40NzM2ODQiIHk9IjYuOTczNjgiIHdpZHRoPSIxMC4wNTI2IiBoZWlnaHQ9IjEwLjA1MjYiIHN0cm9rZT0iIzMzOTlGRiIgc3Ryb2tlLXdpZHRoPSIwLjk0NzM2OCIvPgo8cGF0aCBkPSJNNS44MzQ5NSAwLjY2NTA1NUM1LjY0OTk2IDAuNDgwMDY5IDUuMzUwMDQgMC40ODAwNjkgNS4xNjUwNSAwLjY2NTA1NUwyLjE1MDU1IDMuNjc5NTZDMS45NjU1NiAzLjg2NDU1IDEuOTY1NTYgNC4xNjQ0NyAyLjE1MDU1IDQuMzQ5NDVDMi4zMzU1MyA0LjUzNDQ0IDIuNjM1NDUgNC41MzQ0NCAyLjgyMDQ0IDQuMzQ5NDVMNS41IDEuNjY5ODlMOC4xNzk1NiA0LjM0OTQ1QzguMzY0NTUgNC41MzQ0NCA4LjY2NDQ3IDQuNTM0NDQgOC44NDk0NSA0LjM0OTQ1QzkuMDM0NDQgNC4xNjQ0NyA5LjAzNDQ0IDMuODY0NTUgOC44NDk0NSAzLjY3OTU2TDUuODM0OTUgMC42NjUwNTVaTTUuMDI2MzIgMVYxMC44NDIxSDUuOTczNjhWMUg1LjAyNjMyWiIgZmlsbD0iIzMzOTlGRiIvPgo8L3N2Zz4K\")}button#install:focus #lower{opacity:1;visibility:visible}");
 const instances = new Set();
@@ -1757,9 +1757,9 @@ class SantaCardNavElement extends LitElement {
 
 </div>
 
-<img
+<svg
   class="santa-menu"
-  src="${"/santa-tracker/static/app/img/santa-menu.png"}"
+  viewBox="0 0 400 524"
   width="91"
   height="119"
   role="button"
@@ -1767,7 +1767,30 @@ class SantaCardNavElement extends LitElement {
   aria-label="Ho ho ho!"
   @click=${this._onSantaClick}
   @keydown=${this._onSantaKeydown}
-/>
+>
+  <g class="santa-head">
+    <circle class="santa-pom" cx="42.5" cy="42.5" r="42.5" fill="#ffffff" />
+    <path class="santa-hat" d="M101 127 L101 42 C188 42 278 72 335 127 Z" fill="#e53935" />
+    <rect x="68" y="128" width="325" height="84" rx="18" fill="#ffffff" />
+    <circle cx="101" cy="242" r="40" fill="#ef9a9a" />
+    <circle cx="358" cy="250" r="41" fill="#ef9a9a" />
+    <rect x="89" y="212" width="283" height="98" fill="#f1c4a7" />
+    <g class="santa-eyes-open" fill="#212121">
+      <circle cx="162.5" cy="233.5" r="10.5" />
+      <circle cx="297.5" cy="233.5" r="10.5" />
+    </g>
+    <g class="santa-eyes-happy" fill="none" stroke="#212121" stroke-width="8" stroke-linecap="round">
+      <path d="M148 238 Q162.5 220 177 238" />
+      <path d="M283 238 Q297.5 220 312 238" />
+    </g>
+    <path class="santa-beard" d="M0 262 H268 A130.5 130.5 0 0 1 268 523 A261.5 261.5 0 0 1 0 262 Z" fill="#ffffff" />
+    <ellipse class="santa-nose" cx="230" cy="261.5" rx="38.5" ry="31.5" fill="#ef9a9a" />
+    <g class="santa-mouth-wrap">
+      <path class="santa-mouth-shape" d="M202 306 H258 A28 27 0 0 1 202 306 Z" fill="#212121" />
+      <ellipse class="santa-tongue" cx="230" cy="326" rx="14" ry="6" fill="#e57373" />
+    </g>
+  </g>
+</svg>
 
 </div>
 </footer>
@@ -1781,22 +1804,151 @@ class SantaCardNavElement extends LitElement {
     const option = select.options[select.selectedIndex];
     languageDisplay.textContent = option ? option.textContent : 'Unknown';
   }
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this._stopSantaLaugh();
+  }
+  _applySantaPose(svg, level) {
+    const head = svg.querySelector('.santa-head');
+    const pom = svg.querySelector('.santa-pom');
+    const beard = svg.querySelector('.santa-beard');
+    const nose = svg.querySelector('.santa-nose');
+    const mouth = svg.querySelector('.santa-mouth-wrap');
+    const tongue = svg.querySelector('.santa-tongue');
+    if (head) head.setAttribute('transform', `translate(0 ${(level * -5).toFixed(2)})`);
+    if (pom) pom.setAttribute('transform', `translate(0 ${(level * -8).toFixed(2)})`);
+    if (beard) {
+      const sy = 1 + level * 0.06;
+      beard.setAttribute('transform', `translate(0 ${(262 * (1 - sy)).toFixed(2)}) scale(1 ${sy.toFixed(4)})`);
+    }
+    if (nose) {
+      const ns = 1 + level * 0.05;
+      nose.setAttribute('transform', `translate(230 ${(261.5 - level * 5).toFixed(2)}) scale(${ns.toFixed(4)}) translate(-230 -261.5)`);
+    }
+    if (mouth) {
+      const sx = 1 + level * 0.22;
+      const sy = 1 + level * 1.55;
+      mouth.setAttribute('transform', `translate(230 ${(306 + level * 2).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(-230 -306)`);
+    }
+    if (tongue) {
+      tongue.style.opacity = Math.max(0, Math.min(1, level * 1.4)).toFixed(3);
+    }
+  }
+  _stopSantaLaugh() {
+    if (this._hohoRaf) {
+      window.cancelAnimationFrame(this._hohoRaf);
+      this._hohoRaf = 0;
+    }
+    if (this._hohoTimer) {
+      window.clearTimeout(this._hohoTimer);
+      this._hohoTimer = 0;
+    }
+    if (this._hohoAudio) {
+      try {
+        this._hohoAudio.pause();
+      } catch (e) {}
+      this._hohoAudio = null;
+    }
+    const svg = this.renderRoot && this.renderRoot.querySelector('.santa-menu');
+    if (svg) {
+      svg.classList.remove('is-laughing');
+      this._applySantaPose(svg, 0);
+    }
+    this._isLaughing = false;
+  }
   _onSantaClick(ev) {
-    const img = ev.currentTarget;
-    img.classList.remove('is-laughing');
-    void img.offsetWidth;
-    img.classList.add('is-laughing');
-    window.clearTimeout(this._hohoTimer);
-    this._hohoTimer = window.setTimeout(() => {
-      img.classList.remove('is-laughing');
-    }, 1050);
-    const clips = ["/santa-tracker/static/app/audio/santa_menu_hoho_1.mp3", "/santa-tracker/static/app/audio/santa_menu_hoho_2.mp3", "/santa-tracker/static/app/audio/santa_menu_hoho_3.mp3", "/santa-tracker/static/app/audio/santa_menu_hoho_4.mp3", "/santa-tracker/static/app/audio/santa_menu_hoho_5.mp3", "/santa-tracker/static/app/audio/santa_menu_hoho_6.mp3"];
+    if (this._isLaughing) {
+      return;
+    }
+    this._isLaughing = true;
+    const svg = ev.currentTarget;
+    svg.classList.add('is-laughing');
+    const clips = [{
+      src: "/santa-tracker/static/app/audio/santa_menu_hoho_1.mp3",
+      dur: 1.9,
+      env: [0, 7, 34, 54, 100, 81, 67, 42, 26, 54, 57, 32, 45, 25, 65, 64, 44, 29, 24, 19, 19, 16, 15, 19, 16, 16, 15, 18, 14, 14, 30, 30, 25, 21, 18, 15, 7, 2]
+    }, {
+      src: "/santa-tracker/static/app/audio/santa_menu_hoho_2.mp3",
+      dur: 2.3,
+      env: [22, 35, 25, 38, 100, 89, 58, 76, 69, 52, 40, 45, 48, 63, 37, 36, 37, 48, 63, 30, 53, 45, 35, 35, 23, 19, 28, 7, 5, 15, 51, 37, 17, 18, 15, 11, 10, 8, 6, 5, 4, 3, 3, 2, 0, 0]
+    }, {
+      src: "/santa-tracker/static/app/audio/santa_menu_hoho_3.mp3",
+      dur: 2.3,
+      env: [0, 23, 76, 65, 67, 57, 55, 72, 86, 91, 75, 65, 77, 61, 61, 63, 71, 67, 72, 91, 76, 60, 100, 83, 77, 82, 42, 29, 24, 22, 25, 27, 25, 20, 25, 32, 23, 61, 69, 37, 36, 55, 50, 49, 30, 6]
+    }, {
+      src: "/santa-tracker/static/app/audio/santa_menu_hoho_4.mp3",
+      dur: 2.4,
+      env: [0, 20, 44, 60, 32, 47, 71, 67, 67, 57, 50, 47, 41, 37, 34, 62, 48, 45, 51, 63, 28, 53, 63, 54, 77, 58, 38, 50, 58, 49, 18, 16, 56, 63, 35, 9, 6, 65, 60, 37, 9, 49, 79, 100, 56, 32, 18, 6]
+    }, {
+      src: "/santa-tracker/static/app/audio/santa_menu_hoho_5.mp3",
+      dur: 2.6,
+      env: [13, 74, 46, 20, 35, 87, 85, 30, 34, 43, 55, 59, 16, 15, 57, 70, 44, 6, 6, 64, 64, 46, 42, 21, 78, 100, 51, 30, 37, 36, 74, 17, 15, 14, 10, 9, 5, 4, 4, 7, 82, 75, 44, 17, 9, 29, 30, 30, 5, 12, 34, 11]
+    }, {
+      src: "/santa-tracker/static/app/audio/santa_menu_hoho_6.mp3",
+      dur: 2.8,
+      env: [0, 9, 10, 13, 14, 22, 20, 24, 100, 88, 72, 28, 12, 16, 17, 15, 99, 81, 40, 10, 12, 14, 17, 43, 93, 62, 23, 18, 16, 23, 85, 79, 41, 20, 29, 36, 43, 87, 76, 34, 28, 37, 56, 60, 73, 85, 45, 34, 48, 37, 22, 37, 84, 80, 41, 11]
+    }];
     let idx = Math.floor(Math.random() * clips.length);
     if (clips.length > 1 && idx === this._lastHohoIdx) {
       idx = (idx + 1 + Math.floor(Math.random() * (clips.length - 1))) % clips.length;
     }
     this._lastHohoIdx = idx;
-    play('@', clips[idx]);
+    const clip = clips[idx];
+    const chrome = document.querySelector('santa-chrome');
+    const isMuted = Boolean(chrome && chrome.muted);
+    let audio = null;
+    if (!isMuted) {
+      audio = new Audio();
+      audio.referrerPolicy = 'no-referrer';
+      audio.src = clip.src;
+      this._hohoAudio = audio;
+    }
+    const startMs = performance.now();
+    let smoothed = 0;
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      this._stopSantaLaugh();
+    };
+    const tick = () => {
+      if (finished) return;
+      const elapsed = audio && !audio.paused && audio.currentTime > 0 ? audio.currentTime : (performance.now() - startMs) / 1000;
+      const pos = elapsed * 20;
+      const i0 = Math.floor(pos);
+      let target = 0;
+      if (i0 < clip.env.length) {
+        const a = clip.env[i0] / 100;
+        const b = (i0 + 1 < clip.env.length ? clip.env[i0 + 1] : 0) / 100;
+        const raw = a + (b - a) * (pos - i0);
+        target = Math.max(0, Math.min(1, (raw - 0.16) / 0.72));
+      }
+      smoothed += (target - smoothed) * 0.45;
+      this._applySantaPose(svg, smoothed);
+      if (elapsed >= clip.dur + 0.12) {
+        finish();
+        return;
+      }
+      this._hohoRaf = window.requestAnimationFrame(tick);
+    };
+    this._hohoRaf = window.requestAnimationFrame(tick);
+    this._hohoTimer = window.setTimeout(finish, Math.ceil((clip.dur + 0.35) * 1000));
+    if (audio) {
+      audio.addEventListener('ended', finish, {
+        once: true
+      });
+      audio.addEventListener('error', () => {
+        this._hohoAudio = null;
+      }, {
+        once: true
+      });
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          this._hohoAudio = null;
+        });
+      }
+    }
   }
   _onSantaKeydown(ev) {
     if (ev.key === 'Enter' || ev.key === ' ') {
