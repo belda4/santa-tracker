@@ -1,54 +1,70 @@
-# Santa Tracker (fixed for iPhone)
+# Santa Tracker — fixed for iPhone
 
-## 🎄 Play here: https://belda4.github.io/santa-tracker/
-## 🇬🇧 English version: https://belda4.github.io/santa-tracker/en/
+**[▶ Play in English](https://belda4.github.io/santa-tracker/en/)** · **[▶ Gioca in italiano](https://belda4.github.io/santa-tracker/)**
 
-Open the link above and play right away — no account, no download.
-Jump straight into Gumball Tilt: https://belda4.github.io/santa-tracker/gumball.html
-(English: https://belda4.github.io/santa-tracker/en/gumball.html)
+No account, no download: open the link and play in the browser.
 
-This is the complete Google Santa Tracker (Italian and English versions) with fixes for
-iPhone/iOS: motion/orientation permission (so tilt games like Gumball Tilt
-actually move on Safari), orientation, audio, touch and WebGL. It also keeps
-the live Santa tracker mode on by default and drops the cookie banner.
+![Santa's Village](images/og/village.png)
 
-On iPhone, tap **Allow** when Safari asks for motion and orientation access,
-then tilt your phone to play.
+Google's Santa Tracker is a Christmas classic, but on iPhone and iPad its
+tilt games never moved: Safari only delivers motion and orientation data
+after the page asks for permission with
+`DeviceOrientationEvent.requestPermission()`, and the official site never
+calls it. This build asks for that permission, so tilting your iPhone
+actually plays the game.
+
+## What's fixed
+
+- **Tilt controls on iOS Safari** — Gumball Tilt, Elf Glider and the other
+  motion games respond to tilting, in portrait, after tapping **Allow**
+  when Safari asks for motion and orientation access.
+- **Elf Glider** — presents dropped into chimneys register reliably,
+  candies and time pickups match the elf you see, and audio stops cleanly
+  when you close or switch tabs.
+- **Mercator** — regions stay draggable by touch after the first level.
+- **Audio, touch and orientation** fixes across the village.
+- **Live Santa tracker** on by default, and no cookie banner.
+
+| Gumball Tilt | Elf Glider |
+|---|---|
+| ![Gumball Tilt](images/og/gumball.png) | ![Elf Glider](images/og/glider.png) |
+| [Play](https://belda4.github.io/santa-tracker/en/gumball.html) | [Play](https://belda4.github.io/santa-tracker/en/glider.html) |
+
+## Play on iPhone
+
+1. Open [the English version](https://belda4.github.io/santa-tracker/en/)
+   (or [the Italian one](https://belda4.github.io/santa-tracker/)) in Safari.
+2. Pick a tilt game such as Gumball Tilt.
+3. Tap **Allow** when Safari asks for motion and orientation access.
+4. Tilt your phone to play.
 
 ---
 
-## 🎄 Gioca qui: https://belda4.github.io/santa-tracker/
-## 🇬🇧 Versione inglese: https://belda4.github.io/santa-tracker/en/
+## In italiano
 
-Apri il link qui sopra e gioca subito, senza account e senza scaricare nulla.
-Per andare dritto a Gumball Tilt: https://belda4.github.io/santa-tracker/gumball.html
-(In inglese: https://belda4.github.io/santa-tracker/en/gumball.html)
+**[▶ Gioca ora](https://belda4.github.io/santa-tracker/)** · [English version](https://belda4.github.io/santa-tracker/en/)
 
-È il Google Santa Tracker completo in italiano e in inglese, con correzioni per
-iPhone/iOS: permesso per movimento e orientamento (così i giochi con
-l'inclinazione, come Gumball Tilt, funzionano davvero su Safari),
-orientamento, audio, touch e WebGL. Il tracker di Babbo Natale dal vivo è
-attivo di default e non c'è il banner dei cookie.
-
-Su iPhone tocca **Consenti** quando Safari chiede l'accesso a movimento e
-orientamento, poi inclina il telefono per giocare.
+È il Santa Tracker completo di Google, con le correzioni per iPhone e iPad:
+sul sito ufficiale i giochi con l'inclinazione non si muovevano, perché
+Safari consegna i dati di movimento solo dopo che la pagina chiede il
+permesso, e il sito ufficiale non lo chiedeva mai. Qui il permesso viene
+chiesto: tocca **Consenti** e inclina il telefono per giocare. Corretti
+anche elfo volante (regali nei camini, raccolte, audio alla chiusura),
+Mercator (trascinamento touch dopo il primo livello), audio e orientamento.
+Tracker di Babbo Natale dal vivo attivo di default, niente banner cookie.
 
 ---
 
-Based on the open-source [google/santa-tracker-web](https://github.com/google/santa-tracker-web).
+## About this project
 
----
+Unofficial community build, not made or endorsed by Google. Based on the
+open-source [google/santa-tracker-web](https://github.com/google/santa-tracker-web):
+all artwork, audio and original code are Google's; this repository adds the
+iOS fixes and improvements listed above.
 
-## Santa Tracker on iPhone: tilt not working?
+## License
 
-If Google Santa Tracker's tilt games do not move on your iPhone or iPad
-(Gumball Tilt, Glider / Elf Glider, Penguin Dash and other motion games in
-Safari on iOS), this build fixes it. Safari only delivers motion and
-orientation data after the page asks for permission with
-`DeviceOrientationEvent.requestPermission()`, which the official site never
-calls. Here the permission is requested, so tilting your iPhone actually
-plays the game.
+Code is licensed under the Apache License 2.0; images and audio under
+CC-BY 4.0, as in the original project. See [LICENSE](LICENSE) for details.
 
-Keywords: Google Santa Tracker iPhone, Santa Tracker iOS, Gumball Tilt not
-working, Santa Tracker tilt fix, motion and orientation access Safari,
-Segui Babbo Natale iPhone, Babbo Natale inclinazione non funziona.
+Maintainer notes: [docs/maintainer-notes.md](docs/maintainer-notes.md).
