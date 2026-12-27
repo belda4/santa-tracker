@@ -5176,15 +5176,7 @@ class ModvilTrackerElement extends LitElement {
     return this._dataManager.stop(this._details.visibleTo);
   }
   async prepareMaps() {
-    const userLocation = Promise.resolve().then(async () => {
-      const r = await fetch('https://santa-api.appspot.com/info?client=web');
-      const data = await r.json();
-      const raw = data.location.split(',');
-      return {
-        lat: +raw[0],
-        lng: +raw[1]
-      };
-    });
+    const userLocation = Promise.resolve(null); // no GeoIP lookup (privacy)
     await load();
     this._map = new google.maps.Map(this._mapNode, {
       center: northpoleLocation,
