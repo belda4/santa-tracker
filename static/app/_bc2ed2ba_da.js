@@ -394,6 +394,7 @@ function prepareAsset(src, options) {
     switch (ext) {
       case '.mp4':
         asset = document.createElement('video');
+        asset.playsInline = true;
         asset.loop = options.loop;
         asset.autoplay = options.autoplay;
         asset.muted = true;
