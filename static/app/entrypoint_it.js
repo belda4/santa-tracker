@@ -22490,19 +22490,14 @@ configureCustomKeys(loaderElement);
       if (Number.isFinite(testLocation) && testLocation <= 1) {
         window.santaApp.adjustSanta(testLocation);
       } else {
-        const nowMs = Date.now();
-        const year = new Date(nowMs).getFullYear();
+        const cyc = 90 * 60 * 1000;
+        window.santaApp.adjustSanta(0.4925 + Date.now() % cyc / cyc * 0.0055);
+        const nowDate = new Date();
+        const year = nowDate.getUTCFullYear();
         const santaStart = Date.UTC(year, 11, 24, 10, 0, 0);
         const flightDuration = 25 * 60 * 60 * 1000;
-        const eveStart = Date.UTC(year, 11, 24, 0, 0, 0);
-        let ratio;
-        if (nowMs >= eveStart && nowMs <= santaStart + flightDuration) {
-          ratio = Math.max(0, (nowMs - santaStart) / flightDuration);
-        } else {
-          const elapsed = ((nowMs - santaStart) % flightDuration + flightDuration) % flightDuration;
-          ratio = elapsed / flightDuration;
-        }
-        window.santaApp.adjustSanta(ratio);
+        const nowMs = nowDate.getTime();
+        if (false) ;
       }
       const secondsToOpenTracker = Number.parseFloat(params.get('testOpenTracker'));
       if (secondsToOpenTracker > 0) {
