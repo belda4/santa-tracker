@@ -55,6 +55,9 @@ this build adds and fixes the following.
   and Disco (140 BPM) between dances without reloading or losing your blocks.
 - **Mercator** — regions stay draggable by touch after the first level
   (in the original, placed regions intercepted later drags).
+- **Penguin Dash** — the animated sea stays inside the game on iPhone.
+  Tilt controls use how you hold the phone when you start or resume as
+  their neutral position.
 - **Gumball Tilt** — the little elf on the top pipe blinks, turns and
   watches your game, and the scene is tall enough that he is not clipped
   on iPhone.
@@ -157,6 +160,9 @@ questa versione aggiunge e corregge quanto segue.
 - **Mercator** — le regioni restano trascinabili col touch anche dopo il
   primo livello (nell'originale quelle già piazzate intercettavano i
   trascinamenti successivi).
+- **Penguin Dash** — il mare animato resta dentro il gioco su iPhone.
+  I comandi a inclinazione si calibrano sulla posizione in cui tieni il
+  telefono quando inizi o riprendi la partita.
 - **Gumball Tilt** — il piccolo elfo sul tubo in alto sbatte le palpebre,
   si gira e guarda la tua partita, e la scena è abbastanza alta da non
   tagliarlo su iPhone.

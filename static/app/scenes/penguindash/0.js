@@ -3565,16 +3565,36 @@ var _globalExport;
     this.physics.startSystem(Phaser.Physics.ARCADE);
     this.penguin = new c.Penguin(this);
     this.camera.follow(this.penguin.elem);
-    this.isMobileOrIE || (this.video = this.game.add.video("background"), this.vidsprite = this.video.addToWorld(0, 0, 0, 0, 2.2, 3), this.wave = new c.Wave(this));
+    if (!this.isMobileOrIE) {
+      this.video = this.game.add.video("background");
+      this.video.mute = true;
+      this.vidsprite = this.video.addToWorld(0, 0, 0, 0, 2.2, 3);
+      this.wave = new c.Wave(this);
+    }
     this.debugElements = [];
     this.game.debug.reset();
     this.keys = this.game.input.keyboard.createCursorKeys();
+    this.resetTilt_();
+    this.game.onPause.add(this.resetTilt_, this);
     this.game.st_parent.orientationHandler_ = this.handleOrientation_.bind(this);
     $(window).on("deviceorientation.penguindash", this.game.st_parent.orientationHandler_);
     this.initLevels_();
     this.showLevel_(1);
     this.game.penguinPauseOnStart && (this.game.paused = !0);
     this.isMobileOrIE || this.video.play(!0);
+  };
+  c.Start.prototype.shutdown = function () {
+    const parent = this.game.st_parent;
+    if (parent.orientationHandler_) {
+      $(window).off("deviceorientation.penguindash", parent.orientationHandler_);
+      parent.orientationHandler_ = null;
+    }
+    this.game.onPause.remove(this.resetTilt_, this);
+    if (this.video) {
+      const source = this.video.video.src;
+      this.video.destroy();
+      URL.revokeObjectURL(source);
+    }
   };
   c.Start.prototype.update = function () {
     this.game.st_parent.resolveStart();
@@ -3591,6 +3611,11 @@ var _globalExport;
       this.accelerating = this.rendering = this.onFastIce = this.onMoving = !1;
       this.keys.left.isDown ? (this.penguin.elem.body.velocity.x -= this.movementForce * this.movementMultiple, this.accelerating = !0) : this.keys.right.isDown && (this.penguin.elem.body.velocity.x += this.movementForce * this.movementMultiple, this.accelerating = !0);
       this.keys.up.isDown ? (this.penguin.elem.body.velocity.y -= this.movementForce * this.movementMultiple, this.accelerating = !0) : this.keys.down.isDown && (this.penguin.elem.body.velocity.y += this.movementForce * this.movementMultiple, this.accelerating = !0);
+      if (!this.dead && (this.tiltX_ || this.tiltY_)) {
+        this.penguin.elem.body.velocity.x += .5 * this.tiltX_;
+        this.penguin.elem.body.velocity.y += .25 * this.tiltY_;
+        this.accelerating = !0;
+      }
       this.accelerating && this.game.st_parent.tutorial.off("device-tilt keys-arrows spacenav-arrows");
       this.accelerating ? this.penguin.boost() : this.penguin.slide();
       a = (Math.abs(this.penguin.elem.body.velocity.y) + Math.abs(this.penguin.elem.body.velocity.x)) / 1E3;
@@ -3785,18 +3810,39 @@ var _globalExport;
       timePlayed: new Date() - this.gameStartTime
     });
   };
-  c.Start.prototype.handleOrientation_ = function (a) {
-    a = a.originalEvent || a;
-    if (null != a.gamma && null != a.beta && !this.game.paused && !this.dead) {
-      var b = !1 === a.isTrusted || "undefined" !== typeof CustomEvent && a instanceof CustomEvent,
-        d = Date.now();
-      if (!b) this.lastNativeOrientMs_ = d;else if (this.lastNativeOrientMs_ && 250 > d - this.lastNativeOrientMs_) return;
-      b = Math.max(-45, Math.min(45, Number(a.gamma)));
-      a = Math.max(-45, Math.min(45, Number(a.beta) - 35));
-      this.penguin.elem.body.velocity.x += .5 * b;
-      this.penguin.elem.body.velocity.y += .25 * a;
-      (10 < Math.abs(b) || 8 < Math.abs(a)) && this.game.st_parent.tutorial.off("device-tilt keys-arrows spacenav-arrows");
+  c.Start.prototype.resetTilt_ = function () {
+    this.tiltBaseline_ = null;
+    this.tiltX_ = this.tiltY_ = 0;
+    this.lastNativeOrientMs_ = -Infinity;
+  };
+  c.Start.prototype.handleOrientation_ = function (event) {
+    event = event.originalEvent || event;
+    if (!Number.isFinite(event.gamma) || !Number.isFinite(event.beta) || this.game.paused || this.dead) return;
+    const now = performance.now();
+    const forwarded = event.isTrusted === false;
+    if (forwarded && now - this.lastNativeOrientMs_ < 250) return;
+    if (!forwarded) this.lastNativeOrientMs_ = now;
+
+    // Use gravity projected into the device axes, then align it with the screen.
+    const radians = Math.PI / 180;
+    const pitch = event.beta * radians;
+    const roll = event.gamma * radians;
+    const gx = Math.sin(roll) * Math.cos(pitch);
+    const gy = Math.sin(pitch);
+    const gz = Math.cos(roll) * Math.cos(pitch);
+    const screenAngle = event.screenAngle ?? window.screen.orientation?.angle ?? window.orientation ?? 0;
+    const angle = (screenAngle % 360 + 360) % 360;
+    const rotation = angle * radians;
+    const horizontal = gx * Math.cos(rotation) - gy * Math.sin(rotation);
+    const vertical = gx * Math.sin(rotation) + gy * Math.cos(rotation);
+    const x = Math.asin(Math.max(-1, Math.min(1, horizontal))) / radians;
+    const y = Math.atan2(vertical, gz) / radians;
+    if (!this.tiltBaseline_ || this.tiltBaseline_.angle !== angle) {
+      this.tiltBaseline_ = {x, y, angle};
     }
+    const deadZone = delta => Math.sign(delta) * Math.min(45, Math.max(0, Math.abs(delta) - 3));
+    this.tiltX_ = deadZone(x - this.tiltBaseline_.x);
+    this.tiltY_ = deadZone((y - this.tiltBaseline_.y + 540) % 360 - 180);
   };
   c.shared = {};
   c.shared.utils = function () {
@@ -4039,8 +4085,8 @@ var _globalExport;
     this.iosPermissionRequested_ = !1;
     var d = function (a) {
       if (!this.gyroPresent) {
-        a = a.originalEvent;
-        if (a.alpha || a.beta || a.gamma) this.gyroPresent = !0;
+        a = a.originalEvent || a;
+        if (Number.isFinite(a.beta) && Number.isFinite(a.gamma)) this.gyroPresent = !0;
         this.showLockscreenMessage();
       }
     }.bind(this);

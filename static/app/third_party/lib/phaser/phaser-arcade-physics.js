@@ -83066,6 +83066,9 @@ Phaser.Video.prototype = {
 
         this.video = document.createElement("video");
         this.video.controls = false;
+        this.video.playsInline = true;
+        this.video.muted = true;
+        this.video.defaultMuted = true;
         this.video.setAttribute('autoplay', 'autoplay');
         this.video.addEventListener('loadeddata', function (event) { _this.updateTexture(event); }, true);
         this.video.src = window.URL.createObjectURL(blob);
