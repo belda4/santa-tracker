@@ -17670,7 +17670,9 @@ var _globalExport;
       this.name = a;
       this.frame = 0;
       this.frameCount = E[a];
-      this.frameDuration = 1E3 / 24 * (60 / c) * 2;
+      // The split has 96 frames, including the return to standing. Fit them into one bar.
+      const framesPerBeat = a === D.Step.SPLIT ? this.frameCount / 4 : 12;
+      this.frameDuration = 1000 * (60 / c) / framesPerBeat;
       this.elapsedTime = 0;
       this.paused = !0;
       this.data = d;
@@ -17696,7 +17698,13 @@ var _globalExport;
     update(a) {
       if (this.paused) return this.getFrame(this.name, this.frame);
       this.elapsedTime += a;
-      this.elapsedTime > this.frameDuration && (a = Math.floor(this.elapsedTime / this.frameDuration), this.frame += a, this.frame %= this.frameCount, this.elapsedTime -= a * this.frameDuration);
+      if (this.elapsedTime > this.frameDuration) {
+        const advanced = Math.floor(this.elapsedTime / this.frameDuration);
+        const nextFrame = this.frame + advanced;
+        // Keep the standing pose if rendering runs ahead of the next music cue.
+        this.frame = this.name === D.Step.SPLIT ? Math.min(nextFrame, this.frameCount - 1) : nextFrame % this.frameCount;
+        this.elapsedTime -= advanced * this.frameDuration;
+      }
       return this.getFrame(this.name, this.frame);
     }
   };
