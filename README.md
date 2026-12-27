@@ -56,10 +56,12 @@ this build adds and fixes the following.
 - **Mercator** — regions stay draggable by touch after the first level
   (in the original, placed regions intercepted later drags).
 - **Penguin Dash** — the game starts right away and the animated sea stays
-  inside the game on iPhone. Tilt controls center automatically at start or
-  resume. To set the center while paused, hold the phone where you want it
-  and tap the crosshair; a checkmark confirms the new center. Pause controls
-  suppress accidental double-tap zoom on iPhone.
+  inside the game on iPhone. The penguin responds to smaller tilts, changes
+  direction faster, and slows when you return the phone to center. Tilt
+  controls center automatically at start or resume. To set the center while
+  paused, hold the phone where you want it and tap the crosshair; a checkmark
+  confirms the new center. Pause controls suppress accidental double-tap zoom
+  on iPhone.
 - **Gumball Tilt** — the little elf on the top pipe blinks, turns and
   watches your game, and the scene is tall enough that he is not clipped
   on iPhone.
@@ -163,11 +165,12 @@ questa versione aggiunge e corregge quanto segue.
   primo livello (nell'originale quelle già piazzate intercettavano i
   trascinamenti successivi).
 - **Penguin Dash** — il gioco parte subito e il mare animato resta dentro il
-  gioco su iPhone. I comandi a inclinazione si centrano automaticamente
-  all’avvio o alla ripresa. Per impostare il centro in pausa, tieni il
-  telefono nella posizione desiderata e tocca il mirino: la spunta conferma
-  la calibrazione. I comandi di pausa evitano lo zoom accidentale da doppio
-  tocco su iPhone.
+  gioco su iPhone. Il pinguino risponde a inclinazioni più piccole, cambia
+  direzione più in fretta e rallenta quando riporti il telefono al centro.
+  I comandi a inclinazione si centrano automaticamente all’avvio o alla
+  ripresa. Per impostare il centro in pausa, tieni il telefono nella posizione
+  desiderata e tocca il mirino: la spunta conferma la calibrazione. I comandi
+  di pausa evitano lo zoom accidentale da doppio tocco su iPhone.
 - **Gumball Tilt** — il piccolo elfo sul tubo in alto sbatte le palpebre,
   si gira e guarda la tua partita, e la scena è abbastanza alta da non
   tagliarlo su iPhone.

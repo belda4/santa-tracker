@@ -8,6 +8,10 @@ var _globalExport;
         INITIAL_COUNTDOWN: 0,
         TIME_LOSE: 20,
         MOVEMENT_FORCE: 10,
+        TILT_DEAD_ZONE: 1.5,
+        TILT_FULL_STEERING: 18,
+        TILT_SPEED: 420,
+        TILT_FAST_ICE_SPEED: 600,
         POINTS_LEVEL_COMPLETE: 50,
         POINTS_GIFT_BASIC: 10,
         TUTORIAL_LEFTRIGHT_TIMEOUT: 5E3,
@@ -3576,6 +3580,7 @@ var _globalExport;
     this.debugElements = [];
     this.game.debug.reset();
     this.keys = this.game.input.keyboard.createCursorKeys();
+    this.tiltSteering_ = false;
     this.resetTilt_();
     this.game.onPause.add(this.resetTilt_, this);
     this.game.st_parent.orientationHandler_ = this.handleOrientation_.bind(this);
@@ -3613,11 +3618,8 @@ var _globalExport;
       this.accelerating = this.rendering = this.onFastIce = this.onMoving = !1;
       this.keys.left.isDown ? (this.penguin.elem.body.velocity.x -= this.movementForce * this.movementMultiple, this.accelerating = !0) : this.keys.right.isDown && (this.penguin.elem.body.velocity.x += this.movementForce * this.movementMultiple, this.accelerating = !0);
       this.keys.up.isDown ? (this.penguin.elem.body.velocity.y -= this.movementForce * this.movementMultiple, this.accelerating = !0) : this.keys.down.isDown && (this.penguin.elem.body.velocity.y += this.movementForce * this.movementMultiple, this.accelerating = !0);
-      if (!this.dead && (this.tiltX_ || this.tiltY_)) {
-        this.penguin.elem.body.velocity.x += .5 * this.tiltX_;
-        this.penguin.elem.body.velocity.y += .25 * this.tiltY_;
-        this.accelerating = !0;
-      }
+      if (this.accelerating) this.tiltSteering_ = false;
+      else if (!this.dead) this.updateTiltSteering_();
       this.accelerating && this.game.st_parent.tutorial.off("device-tilt keys-arrows spacenav-arrows");
       this.accelerating ? this.penguin.boost() : this.penguin.slide();
       a = (Math.abs(this.penguin.elem.body.velocity.y) + Math.abs(this.penguin.elem.body.velocity.x)) / 1E3;
@@ -3638,6 +3640,10 @@ var _globalExport;
     window.santaApp.fire("sound-trigger", "pnd_slide_stop");
   };
   c.Start.prototype.unpause = function () {
+    if (this.game.paused && !this.tiltBaseline_) {
+      // Use the pose already sampled in Pause so the first steering motion isn't swallowed.
+      this.tiltBaseline_ = this.latestTilt_ ?? null;
+    }
     this.game.paused = !1;
     window.santaApp.fire("sound-trigger", "pnd_slide_start");
   };
@@ -3859,9 +3865,30 @@ var _globalExport;
     if (!this.tiltBaseline_ || this.tiltBaseline_.angle !== angle) {
       this.tiltBaseline_ = this.latestTilt_;
     }
-    const deadZone = delta => Math.sign(delta) * Math.min(45, Math.max(0, Math.abs(delta) - 3));
-    this.tiltX_ = deadZone(x - this.tiltBaseline_.x);
-    this.tiltY_ = deadZone((y - this.tiltBaseline_.y + 540) % 360 - 180);
+    const baseline = this.tiltBaseline_;
+    const deadZone = delta => Math.sign(delta) * Math.max(0, Math.abs(delta) - c.Constants.TILT_DEAD_ZONE);
+    // Projected sideways tilt is weaker when the phone is held upright.
+    const sidewaysGain = 1 / Math.max(.5, Math.abs(Math.cos(baseline.y * radians)));
+    const tiltX = deadZone((x - baseline.x) * sidewaysGain);
+    const tiltY = deadZone((y - baseline.y + 540) % 360 - 180);
+    const range = Math.max(c.Constants.TILT_FULL_STEERING, Math.hypot(tiltX, tiltY));
+    this.tiltX_ = tiltX / range;
+    this.tiltY_ = tiltY / range;
+  };
+  c.Start.prototype.updateTiltSteering_ = function () {
+    const tilted = this.tiltX_ !== 0 || this.tiltY_ !== 0;
+    if (tilted) this.tiltSteering_ = true;
+    if (!this.tiltSteering_) return;
+
+    // Ease toward the requested speed so countersteering and returning to center
+    // slow the penguin promptly while fast ice still feels slippery.
+    const speed = this.onFastIce ? c.Constants.TILT_FAST_ICE_SPEED : c.Constants.TILT_SPEED;
+    const responseRate = this.onFastIce ? 4 : 8;
+    const response = 1 - Math.exp(-responseRate * this.time.physicsElapsed);
+    const velocity = this.penguin.elem.body.velocity;
+    velocity.x += (this.tiltX_ * speed - velocity.x) * response;
+    velocity.y += (this.tiltY_ * speed - velocity.y) * response;
+    this.accelerating = tilted;
   };
   c.shared = {};
   c.shared.utils = function () {
