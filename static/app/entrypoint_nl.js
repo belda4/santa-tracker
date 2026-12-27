@@ -1935,7 +1935,7 @@ class SantaCardNavElement extends LitElement {
   }
   _onLanguageChange(ev) {
     const lang = ev.target.value;
-    const base = window.location.pathname.replace(/\/intl\/[^/]+\/.*$/, '/').replace(/\/[^/]*\.html$/, '/');
+    const base = window.location.pathname.replace(/\/(intl\/[^/]+|en)\/.*$/, '/').replace(/\/[^/]*\.html$/, '/');
     const normalizedBase = base.endsWith('/') ? base : `${base}/`;
     window.location = lang === 'it' ? normalizedBase : `${normalizedBase}intl/${lang}/`;
   }
@@ -22589,7 +22589,14 @@ configureCustomKeys(loaderElement);
         window.santaApp.adjustSanta(testLocation);
       } else {
         const nowMs = Date.now();
-        const year = new Date(nowMs).getFullYear();
+        // Filo globale 25h, riferimento unico UTC per tutti i visitatori.
+        // Riallineamento annuale esplicito: un ciclo continuo di 25 ore
+        // non torna in fase da solo ogni anno, quindi alle 00:00 UTC del
+        // 24 dicembre la posizione si riallinea a 0 (attesa al Polo Nord),
+        // partenza esatta 10:00 UTC, viaggio reale fino alle 11:00 UTC
+        // del 25 dicembre; fuori da questa finestra il ciclo di 25 ore
+        // continua senza interruzioni.
+        const year = new Date(nowMs).getUTCFullYear();
         const santaStart = Date.UTC(year, 11, 24, 10, 0, 0);
         const flightDuration = 25 * 60 * 60 * 1000;
         const eveStart = Date.UTC(year, 11, 24, 0, 0, 0);

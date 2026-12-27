@@ -1,6 +1,6 @@
 # Santa Tracker — fixed for iPhone
 
-**[▶ Play in English](https://belda4.github.io/santa-tracker/en/)** · **[▶ Gioca in italiano](https://belda4.github.io/santa-tracker/)**
+**[▶ Play now](https://belda4.github.io/santa-tracker/en/)**
 
 No account, no download: open the link and play in the browser.
 
@@ -82,8 +82,7 @@ this build adds and fixes the following.
 
 ## Play on iPhone
 
-1. Open [the English version](https://belda4.github.io/santa-tracker/en/)
-   (or [the Italian one](https://belda4.github.io/santa-tracker/)) in Safari.
+1. Open [Santa Tracker](https://belda4.github.io/santa-tracker/en/) in Safari.
 2. Pick a tilt game such as Gumball Tilt.
 3. Tap **Allow** when Safari asks for motion and orientation access.
 4. Tilt your phone to play.
@@ -92,7 +91,7 @@ this build adds and fixes the following.
 
 ## In italiano
 
-**[▶ Gioca ora](https://belda4.github.io/santa-tracker/)** · [English version](https://belda4.github.io/santa-tracker/en/)
+**[▶ Gioca ora](https://belda4.github.io/santa-tracker/)**
 
 ## Cosa ho aggiunto
 
