@@ -1,5 +1,5 @@
 import { s as sceneApi } from '../../_476cd1e2.js';
-import { l as load } from '../../_4549833d.js';
+import { l as load } from '../../_11187776.js';
 import '../../_7108bf0d.js';
 var _globalExport;
 (function () {

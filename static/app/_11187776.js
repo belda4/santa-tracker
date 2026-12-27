@@ -1240,16 +1240,26 @@ function mapsApiURL(key) {
   };
   return mapsApiURLBase + build(params);
 }
-function showMapsAlert(message) {
-  if (document.getElementById('santa-maps-alert')) {
-    return;
-  }
-  const banner = document.createElement('div');
-  banner.id = 'santa-maps-alert';
-  banner.setAttribute('role', 'alert');
-  banner.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:999999;' + 'background:#c62828;color:#fff;padding:10px 16px;border-radius:8px;' + 'font:500 14px/1.4 Roboto,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,0.3);' + 'max-width:90vw;text-align:center;';
-  banner.textContent = message;
-  document.body && document.body.appendChild(banner);
+const fallbackStorageKey = 'santa-maps-fallback';
+const fallbackCooldownMs = 15 * 60 * 1000;
+function isFallbackActive() {
+  try {
+    const raw = window.sessionStorage.getItem(fallbackStorageKey);
+    if (!raw) {
+      return false;
+    }
+    const ts = Number(raw);
+    if (Number.isFinite(ts) && Date.now() - ts < fallbackCooldownMs) {
+      return true;
+    }
+    window.sessionStorage.removeItem(fallbackStorageKey);
+  } catch (e) {}
+  return false;
+}
+function markFallbackActive() {
+  try {
+    window.sessionStorage.setItem(fallbackStorageKey, String(Date.now()));
+  } catch (e) {}
 }
 let mapsPromise = null;
 function load() {
@@ -1260,24 +1270,41 @@ function load() {
 }
 async function internalLoad() {
   const key = activeApiKey();
-  if (!key) {
+  if (!key || isFallbackActive()) {
     return installMapsShim();
   }
+  let resolved = false;
+  let rejectLoad = null;
   window['gm_authFailure'] = () => {
-    showMapsAlert('Google Maps ha raggiunto il limite giornaliero di sicurezza o non è autorizzata su questo dominio.');
+    markFallbackActive();
+    if (!resolved && rejectLoad) {
+      rejectLoad(new Error('gm_authFailure'));
+      return;
+    }
+    window.location.reload();
   };
   const p = new Promise((resolve, reject) => {
+    rejectLoad = reject;
     window[callbackName] = resolve;
     const script = document.createElement('script');
     script.src = mapsApiURL(key);
-    script.onerror = reject;
+    script.onerror = () => reject(new Error('maps-script-error'));
     document.head.appendChild(script);
+    window.setTimeout(() => reject(new Error('maps-script-timeout')), 8000);
   });
   try {
     await p;
-    return window['google']['maps'];
+    resolved = true;
+    if (window['google'] && window['google']['maps']) {
+      return window['google']['maps'];
+    }
+  } catch (err) {
+    markFallbackActive();
+    return installMapsShim();
   } finally {
     delete window[callbackName];
   }
+  markFallbackActive();
+  return installMapsShim();
 }
 export { load as l };
