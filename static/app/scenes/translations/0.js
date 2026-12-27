@@ -317,7 +317,31 @@ var _globalExport;
       game: "translations",
       action: "listen"
     });
-    "elvish" === this.toLang ? window.santaApp.fire("sound-trigger", d) : (c = c || b.Constants.DEFAULT_LANGUAGE, d = b.Constants.TTS_DOMAIN + b.Constants.TTS_QUERY, d = encodeURI(d.replace("{TL}", c).replace("{Q}", a)), window.santaApp.fire("sound-trigger", "@", d));
+    if ("elvish" === this.toLang) window.santaApp.fire("sound-trigger", d);else {
+      try {
+        var e = window.parent && window.parent.document && window.parent.document.querySelector("santa-chrome");
+        if (e && e.muted) return;
+      } catch (f) {}
+      if (this.ttsAudio_) try {
+        this.ttsAudio_.pause();
+      } catch (f) {}
+      c = c || b.Constants.DEFAULT_LANGUAGE;
+      d = b.Constants.TTS_DOMAIN + b.Constants.TTS_QUERY;
+      d = d.replace("{TL}", encodeURIComponent(c)).replace("{Q}", encodeURIComponent(a));
+      this.ttsAudio_ = e = new Audio(d);
+      d = function () {
+        if (window.speechSynthesis && "function" === typeof window.SpeechSynthesisUtterance) try {
+          window.speechSynthesis.cancel();
+          var d = new SpeechSynthesisUtterance(a);
+          d.lang = c;
+          window.speechSynthesis.speak(d);
+        } catch (h) {}
+      };
+      e.addEventListener("error", d, {
+        once: !0
+      });
+      (e = e.play()) && "function" === typeof e.catch && e.catch(d);
+    }
   };
   b.Scene.prototype.getButtonAnimation_ = function (a, c, d) {
     var e = new GroupEffect([new KeyframeEffect(a, [{
