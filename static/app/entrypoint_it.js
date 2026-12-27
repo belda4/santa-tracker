@@ -1884,10 +1884,6 @@ class SantaCardNavElement extends LitElement {
       dur: 1.75,
       env: [4, 48, 93, 100, 90, 54, 12, 7, 7, 15, 50, 85, 36, 14, 6, 3, 3, 24, 82, 58, 27, 9, 5, 3, 12, 19, 18, 4, 2, 1, 1, 1, 1, 1, 0]
     }, {
-      src: "/santa-tracker/static/app/audio/8123_75fb13cc9ff2b541c400649ec1c4dd3echaractersanta.mp3",
-      dur: 1.4,
-      env: [48, 100, 70, 19, 1, 19, 78, 85, 82, 72, 71, 69, 67, 62, 59, 58, 59, 59, 54, 44, 42, 33, 20, 5, 0, 0, 0, 0]
-    }, {
       src: "/santa-tracker/static/app/audio/736_476ca7cb8a4c733bad6291f1d6b70692_FX_santaVoice_1.mp3",
       dur: 1.35,
       env: [0, 0, 2, 28, 65, 77, 95, 100, 89, 81, 86, 79, 77, 69, 61, 45, 42, 29, 22, 16, 6, 3, 2, 1, 1, 1, 0]
@@ -21925,6 +21921,7 @@ const kplayInstance = prepare$1();
   window.addEventListener('pointerdown', tryRecoverAudio, true);
   window.addEventListener('keydown', tryRecoverAudio, true);
   window.addEventListener(playEvent, tryRecoverAudio);
+  kplayInstance.preload(['village_desktop', 'generic']);
 })();
 window.addEventListener(playEvent, ev => kplayInstance.play(...ev.detail));
 interludeElement.addEventListener('transition_in', () => {
