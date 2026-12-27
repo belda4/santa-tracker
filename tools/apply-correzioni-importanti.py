@@ -27,6 +27,8 @@ modificare quel file. Stampa conteggi finali.
 import pathlib, re, sys
 
 ROOT = pathlib.Path.cwd()
+if (ROOT / "static/app/tracker-clock.js").is_file():
+    sys.exit("Migrazione storica gia' superata dall'orologio condiviso del tracker.")
 BASE = "https://belda4.github.io/santa-tracker"
 GOOGLE_OG = re.compile(r"https://santatracker\.google\.com/(images/og(?:/[\w.-]+)?\.png)")
 

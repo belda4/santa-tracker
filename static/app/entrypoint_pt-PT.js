@@ -12,7 +12,7 @@ const sheet$b = new (window.CSSStyleSheetConstructor || CSSStyleSheet)();
 sheet$b.replaceSync("body,html{height:100%;overflow:hidden}html{background:#000}*{touch-action:pan-x pan-y}body{margin:0;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;background:#1a844b;--color-bar: #ff3333}body[data-mode=android]{--color-bar: #32a658}.loader{will-change:transform;transition:transform 1s ease-in-out,opacity .5s 3.5s ease-in-out;z-index:601;pointer-events:none}body:not(.loaded) .loader{z-index:1001}body:not(.loading) .loader{transform:translateY(-100vh);opacity:0;transition-delay:0s}santa-interlude{z-index:600}santa-error{width:100%;height:100%;display:block}body:not(.loaded) santa-interlude{z-index:1000}.notices{position:fixed;bottom:0;right:0;min-width:288px;z-index:800}.notices santa-notice{margin:16px}");
 const sheet$a = new (window.CSSStyleSheetConstructor || CSSStyleSheet)();
 sheet$a.replaceSync("@keyframes santa-app__hide-nav{from{visibility:visible;pointer-events:none}to{visibility:hidden;pointer-events:none}}.grow{flex-grow:1}#padder{z-index:700;position:fixed;top:0;left:0;right:0;padding-top:var(--padding-top, env(safe-area-inset-top, 0px));padding-left:var(--padding-side, env(safe-area-inset-left, 0px));padding-right:var(--padding-side, env(safe-area-inset-right, 0px));pointer-events:none}header{display:flex;flex-flow:row;align-items:center;justify-content:space-between;pointer-events:none;border-top:20px solid transparent;padding-left:5%;padding-right:5%;height:44px}header::before{content:\"\";position:absolute;top:-20px;left:0;right:0;height:100%;background:linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0))}@media(max-width: 767px){header{border-top:10px solid transparent;padding-left:10px;padding-right:10px}header::before{top:-10px}}header santa-button{pointer-events:auto;width:44px;height:44px;padding:2px;transition:transform .25s ease-in-out,opacity .25s ease-in-out;margin-right:8px}header santa-button[hidden]{display:none !important}header santa-button[disabled]{transform:translateY(-100px);opacity:0}@media(max-width: 400px){header santa-button{padding:0;margin-right:4px}}header #active-fixer{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:-1}header santa-button:active:focus~#active-fixer{pointer-events:auto}.sidebar{z-index:650;position:fixed;top:0;height:100%;visibility:hidden;width:100vw;opacity:0;transition:opacity .25s cubic-bezier(0.215, 0.61, 0.355, 1);animation:santa-app__hide-nav .25s step-end forwards;pointer-events:none;will-change:transform}.sidebar .sidebar-focuser{position:absolute}.sidebar .closer{position:absolute;height:84px;cursor:pointer;display:flex;align-items:center;color:#ccc;font-family:\"Lobster\",Sans-Serif;font-weight:400;font-size:24px;padding:0 20px}.sidebar .closer:focus{box-shadow:inset 0 0 0 4px #0004;outline:0}@media(max-width: 767px){.sidebar .closer{height:64px}}.sidebar .closer svg.icon{width:24px;padding-left:8px;padding-right:14px;margin:0}input{display:none}input:checked~.sidebar{visibility:visible;pointer-events:auto;animation:none;opacity:1}");
-const year = new Date().getFullYear();
+const year = new Date().getUTCFullYear();
 const countdownTo = +Date.UTC(year, 11, 24, 10, 0, 0);
 const paths = {
   pause: `M6 19h4V5H6v14zm8-14v14h4V5h-4z`,
@@ -80,6 +80,7 @@ class SantaChromeElement extends LitElement {
     const labelForMenu = this.showHome ? labels.home : labels.menu;
     const labelForAudio = this.muted ? labels.mute : labels.unmute;
     const labelForAction = labels[this.action] || '';
+    const countdown = this.trackerOffset === null && !isProd ? 0 : countdownTo - (this.trackerOffset || 0);
     return html`
 <input type="checkbox" id=${sidebarId} @change=${this._onCheckboxChange} .checked=${this.navOpen} />
 <div class="sidebar">
@@ -94,7 +95,7 @@ class SantaChromeElement extends LitElement {
     <div class="grow"></div>
     <div><slot name="game"></slot></div>
     <div class="grow"></div>
-    <santa-countdown .until=${countdownTo - (this.trackerOffset || 0)}></santa-countdown>
+    <santa-countdown .until=${countdown}></santa-countdown>
     <div id="active-fixer"></div>
   </header>
 </div>
@@ -21527,7 +21528,7 @@ const g = createStore({
   score: {},
   playNextRoute: '',
   shareUrl: null,
-  trackerOffset: 0,
+  trackerOffset: null,
   featured: undefined,
   showTracker: undefined
 });
@@ -22571,7 +22572,7 @@ loaderElement.addEventListener(events.prepare, ev => {
 configureCustomKeys(loaderElement);
 (function () {
   window.santaApp.adjustSanta = (ratio, offset = 0) => {
-    const year = new Date().getFullYear();
+    const year = new Date().getUTCFullYear();
     const santaStart = +Date.UTC(year, 11, 24, 10, 0, 0);
     const flightDuration = 25 * 60 * 60 * 1000;
     const timeUntilStart = santaStart - +new Date();
@@ -22587,27 +22588,6 @@ configureCustomKeys(loaderElement);
       const testLocation = Number.parseFloat(params.get('adjustSanta'));
       if (Number.isFinite(testLocation) && testLocation <= 1) {
         window.santaApp.adjustSanta(testLocation);
-      } else {
-        const nowMs = Date.now();
-        // Filo globale 25h, riferimento unico UTC per tutti i visitatori.
-        // Riallineamento annuale esplicito: un ciclo continuo di 25 ore
-        // non torna in fase da solo ogni anno, quindi alle 00:00 UTC del
-        // 24 dicembre la posizione si riallinea a 0 (attesa al Polo Nord),
-        // partenza esatta 10:00 UTC, viaggio reale fino alle 11:00 UTC
-        // del 25 dicembre; fuori da questa finestra il ciclo di 25 ore
-        // continua senza interruzioni.
-        const year = new Date(nowMs).getUTCFullYear();
-        const santaStart = Date.UTC(year, 11, 24, 10, 0, 0);
-        const flightDuration = 25 * 60 * 60 * 1000;
-        const eveStart = Date.UTC(year, 11, 24, 0, 0, 0);
-        let ratio;
-        if (nowMs >= eveStart && nowMs <= santaStart + flightDuration) {
-          ratio = Math.max(0, (nowMs - santaStart) / flightDuration);
-        } else {
-          const elapsed = ((nowMs - santaStart) % flightDuration + flightDuration) % flightDuration;
-          ratio = elapsed / flightDuration;
-        }
-        window.santaApp.adjustSanta(ratio);
       }
       const secondsToOpenTracker = Number.parseFloat(params.get('testOpenTracker'));
       if (secondsToOpenTracker > 0) {

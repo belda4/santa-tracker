@@ -1,3 +1,4 @@
+import { TRACKER_FLIGHT_DURATION, trackerElapsed, trackerTakeoff } from '../../tracker-clock.js';
 import { s as sceneApi } from '../../_476cd1e2.js';
 import { L as LitElement, h as html, i as ifDefined } from '../../_cede45dd.js';
 import { p as prepareAsset, s as scenesWithColor } from "../../_bc2ed2ba_es.js";
@@ -248,7 +249,9 @@ const inverseLerp = (from, to, value) => {
 const polylineColor = '#22a528';
 const polylineWeight = 2;
 const trailLength = 20;
-const routeHourDuration = 25;
+const trackerYear = new Date().getUTCFullYear();
+const countdownTo = trackerTakeoff(trackerYear);
+const usesLiveTracker = window.location.hostname !== 'santatracker.google.com';
 const PRESENTS_TRANSIT = 0.3;
 const PRESENTS_IN_CITY = 0.7;
 const northpoleLocation = {
@@ -266,12 +269,12 @@ async function destinationsFor(url) {
   const data = await r.json();
   return data['destinations'] || [];
 }
-function skewDestinations(destinations, year = new Date().getFullYear()) {
+function skewDestinations(destinations, year = trackerYear) {
   if (!destinations || !destinations.length) {
     return destinations || [];
   }
-  const from = +Date.UTC(year, 11, 24, 10, 0, 0);
-  const to = from + routeHourDuration * 60 * 60 * 1000;
+  const from = trackerTakeoff(year);
+  const to = from + TRACKER_FLIGHT_DURATION;
   const actualFrom = destinations[0].departure;
   const actualTo = destinations[destinations.length - 1].arrival;
   if (actualFrom === actualTo || actualFrom === from && actualTo === to) {
@@ -291,7 +294,7 @@ function skewDestinations(destinations, year = new Date().getFullYear()) {
   });
   return destinations;
 }
-async function fetchRoute(url, year = new Date().getFullYear()) {
+async function fetchRoute(url, year = trackerYear) {
   const langUrl = resolveRouteUrl(url);
   const fallbackUrl = url.replace('|LANG|', 'en');
   const localFallbackUrl = "/santa-tracker/static/app/data/santa_it.json";
@@ -443,14 +446,12 @@ class DataManager {
       this._destinationsByKey[destination.id] = destination;
     });
     if (this._destinations.length === 0) {
-      const year = new Date().getFullYear();
-      const countdownTo = +Date.UTC(year, 11, 24, 10, 0, 0);
       this._destinations = [{
         id: 'takeoff',
         location: northpoleLocation,
         presentsDelivered: 0,
         arrival: 0,
-        departure: +countdownTo,
+        departure: countdownTo,
         city: 'Santa\'s Village',
         region: 'North Pole',
         distance: 0,
@@ -1439,8 +1440,8 @@ preload.images("/santa-tracker/static/app/img/tracker/localguides.svg");
 const defaultAssetCount = 4;
 const displayPhotoCount = 4;
 const delayPhotoLoad = 750;
+const defaultPhotoAsset = "/santa-tracker/static/app/img/tracker/default";
 function chooseDefaultAsset() {
-  const defaultPhotoAsset = "/santa-tracker/static/app/img/tracker/default";
   const count = Math.floor(Math.random() * defaultAssetCount);
   return defaultPhotoAsset + count + '.png';
 }
@@ -1448,6 +1449,9 @@ const sizeTarget = `=w480`;
 const sizingRegexp = /(=\w\d+|)$/;
 const lhHostnameRegexp = /^lh\d+\.googleusercontent\.com$/;
 const urlForPhoto = url => {
+  if (url.startsWith(defaultPhotoAsset)) {
+    return new URL(url, window.location.origin).href;
+  }
   const lhServer = Math.random() < 0.5 ? 3 : 5;
   const urlBase = `https://lh${lhServer}.googleusercontent.com`;
   const u = new URL(url, urlBase);
@@ -4851,8 +4855,6 @@ class ModvilTrackerMailbox extends LitElement {
 }
 customElements.define('modvil-tracker-mailbox', ModvilTrackerMailbox);
 preload.images("/santa-tracker/static/app/img/tracker/marker.png", "/santa-tracker/static/app/img/tracker/northpole.png");
-const year = new Date().getFullYear();
-const countdownTo = +Date.UTC(year, 11, 24, 10, 0, 0);
 const focusTimeoutDelay = 20 * 1000;
 if (!localStorage['routeJitter']) {
   localStorage['routeJitter'] = Math.random() * 2 - 1;
@@ -4903,7 +4905,7 @@ class ModvilTrackerElement extends LitElement {
   }
   constructor() {
     super();
-    this.trackerOffset = 0;
+    this.trackerOffset = usesLiveTracker ? null : 0;
     this.routeJitter = 0;
     this.showPostcards = true;
     this._map = null;
@@ -4994,14 +4996,18 @@ class ModvilTrackerElement extends LitElement {
     this._launchTimeout = 0;
   }
   _computeNow() {
+    const now = Date.now();
+    if (this.trackerOffset === null) {
+      return countdownTo + trackerElapsed(now);
+    }
     const jitter = routeJitterRatio * (this.routeJitter || 0) * 1000;
-    return +new Date() + (this.trackerOffset || 0) + jitter;
+    return now + this.trackerOffset + jitter;
   }
   _updateNow() {
     this.now = this._computeNow();
   }
   get _hasLaunched() {
-    return +new Date() + (this.trackerOffset || 0) >= countdownTo;
+    return this.trackerOffset === null || Date.now() + this.trackerOffset >= countdownTo;
   }
   _isWaitingAtNorthPole(details, launched = this._hasLaunched) {
     return Boolean(launched && details && details.home && details.visibleTo === 0);
@@ -5016,7 +5022,10 @@ class ModvilTrackerElement extends LitElement {
   _scheduleLaunchUpdate() {
     window.clearTimeout(this._launchTimeout);
     this._launchTimeout = 0;
-    const remaining = countdownTo - (+new Date() + (this.trackerOffset || 0));
+    if (this.trackerOffset === null) {
+      return;
+    }
+    const remaining = countdownTo - (Date.now() + this.trackerOffset);
     if (remaining > 0) {
       this._launchTimeout = window.setTimeout(() => {
         this._launchTimeout = 0;
@@ -5164,7 +5173,7 @@ class ModvilTrackerElement extends LitElement {
     return this.renderRoot ? this.renderRoot.querySelector('modvil-tracker-mailbox') : null;
   }
   get _countdownShown() {
-    return window.top !== window && +new Date() + (this.trackerOffset || 0) < countdownTo;
+    return window.top !== window && !this._hasLaunched;
   }
   get details() {
     return this._details;
@@ -5412,7 +5421,7 @@ sceneApi.addEventListener('data', ev => {
   }
   trackerElement.routeJitter = trackerFlags.routeJitter;
   trackerElement.showPostcards = trackerFlags.showPostcards !== false;
-  trackerElement.trackerOffset = trackerOffset || 0;
+  trackerElement.trackerOffset = trackerOffset ?? (usesLiveTracker ? null : 0);
   if (typeof payload.fullscreen === 'boolean') {
     hostFullscreen = payload.fullscreen;
     updateFullscreen(false);

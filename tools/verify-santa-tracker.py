@@ -5,9 +5,9 @@ Dalla radice della repository:
     python3 tools/verify-santa-tracker.py
 Esce con codice 1 e stampa cosa non va, oppure 0 con "TUTTO OK".
 Niente GitHub Actions: solo questo script, in locale o da Antigravity.
-Controlla: filo globale 25h in tutti gli entrypoint lingua, assenza di
+Controlla: orologio condiviso del tracker in tutte le lingue, assenza di
 Google Analytics e GeoIP nelle pagine, parita' pagine tra lingue,
-manifest inglese, foto di condivisione locali (niente santatracker.google.com
+manifest inglese, icona Cast e foto di condivisione locali (niente santatracker.google.com
 in og:image/twitter:image, niente twitter:site @google).
 """
 import pathlib, re, sys
@@ -20,15 +20,21 @@ if len(entrypoints) != 46:
     problems.append(f"entrypoint lingua: {len(entrypoints)}, attesi 46")
 for p in entrypoints:
     t = p.read_text(encoding="utf-8", errors="ignore")
-    if "eveStart" not in t or "0.4925" in t:
-        problems.append(f"{p.name}: filo globale 25h assente o vecchia formula presente")
+    if "  trackerOffset: null," not in t or "adjustSanta(ratio);" in t:
+        problems.append(f"{p.name}: l'entrypoint imposta ancora un offset fisso")
+    locale = p.stem.removeprefix("entrypoint_")
+    scene = ROOT / "static/app/scenes/modvil" / f"0_{locale}.js"
+    if not scene.is_file() or "countdownTo + trackerElapsed(now)" not in scene.read_text(encoding="utf-8"):
+        problems.append(f"{scene.relative_to(ROOT)}: orologio condiviso non utilizzato")
+if not (ROOT / "static/app/tracker-clock.js").is_file():
+    problems.append("static/app/tracker-clock.js mancante")
 
 dirs = [ROOT, ROOT / "en"] + sorted(
     p for p in (ROOT / "intl").iterdir() if p.is_dir()) if (ROOT / "intl").is_dir() else [ROOT, ROOT / "en"]
 counts = {}
 for d in dirs:
     pages = sorted(d.glob("*.html"))
-    counts["radice" if d == ROOT else d.name] = len(pages)
+    counts["radice" if d == ROOT else d.relative_to(ROOT).as_posix()] = len(pages)
     for page in pages:
         t = page.read_text(encoding="utf-8", errors="ignore")
         if "googletagmanager" in t or "G-S9MKN6FWD0" in t:
@@ -40,6 +46,10 @@ for d in dirs:
             problems.append(f"{page.relative_to(ROOT)}: foto condivisione ancora su Google")
         if 'content="@google" name="twitter:site"' in t:
             problems.append(f"{page.relative_to(ROOT)}: twitter:site @google presente")
+        if page.name == "cast.html":
+            icon = re.search(r'src="([^"]*images/icon-512\.png)"', t)
+            if not icon or not (page.parent / icon[1]).is_file():
+                problems.append(f"{page.relative_to(ROOT)}: icona di caricamento mancante")
 base = counts.get("radice", 0)
 for name, n in counts.items():
     if abs(n - base) > 1:
@@ -68,6 +78,6 @@ if problems:
     if len(problems) > 50:
         print(f" ... e altri {len(problems) - 50}")
     sys.exit(1)
-print(f"TUTTO OK: {len(entrypoints)} entrypoint col filo globale, "
-      f"{sum(counts.values())} pagine in {len(counts)} lingue, "
-      "niente Analytics/GeoIP, manifest inglese e foto locali a posto.")
+print(f"TUTTO OK: {len(entrypoints)} lingue con orologio condiviso, "
+      f"{sum(counts.values())} pagine in {len(counts)} directory, "
+      "niente Analytics/GeoIP, manifest inglese e immagini locali a posto.")

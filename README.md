@@ -51,10 +51,10 @@ this build adds and fixes the following.
 - **Santa delivers all year** — the live tracker is on by default, not
   only on December 24.
 - **One continuous journey** — Santa's position comes from the real clock
-  on a 25-hour cycle anchored to the real takeoff (December 24, 10:00
-  UTC). Everyone sees him in the same place at the same moment, and if
-  you come back later he has moved on. On December 24 the position
-  matches the real delivery schedule.
+  on a 25-hour cycle. Every December 24, the tracker resets at midnight
+  UTC and Santa waits at the North Pole until takeoff at 10:00 UTC.
+  Everyone sees the same phase of the journey, even if they leave the
+  page open across cycles.
 - **Map fallback** — if the Google Maps quota or key fails, the tracker
   silently switches to a free map instead of breaking.
 - **No analytics, no cookie banner.** Google Analytics was removed from
@@ -135,10 +135,10 @@ questa versione aggiunge e corregge quanto segue.
 - **Babbo Natale consegna tutto l'anno** — il tracker dal vivo è attivo
   di default, non solo il 24 dicembre.
 - **Un unico viaggio continuo** — la posizione di Babbo Natale viene
-  dall'orologio vero, su un ciclo di 25 ore ancorato alla partenza reale
-  (24 dicembre, 10:00 UTC). Tutti lo vedono nello stesso punto allo
-  stesso momento, e se torni più tardi è andato avanti. Il 24 dicembre
-  la posizione coincide con gli orari veri delle consegne.
+  dall'orologio vero, su un ciclo di 25 ore. Ogni 24 dicembre il tracker
+  si riallinea a mezzanotte UTC e Babbo Natale aspetta al Polo Nord
+  fino alla partenza alle 10:00 UTC. Tutti vedono la stessa fase del
+  viaggio, anche lasciando aperta la pagina tra un ciclo e l'altro.
 - **Mappa di riserva** — se la quota o la chiave di Google Maps smette di
   funzionare, il tracker passa in silenzio a una mappa gratuita invece
   di rompersi.
