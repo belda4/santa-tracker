@@ -21110,7 +21110,9 @@ function prepare$1() {
     if (masterContext.state !== 'running') {
       return;
     }
+    const t = masterContext.currentTime;
     masterOut.output.gain.cancelScheduledValues(0);
+    masterOut.output.gain.setValueAtTime(masterOutMuted ? 0 : 1, t);
     masterOut.output.gain.value = masterOutMuted ? 0 : 1;
     const now = performance.now() / 1000.0;
     activeNodes.forEach(node => {
@@ -21118,6 +21120,30 @@ function prepare$1() {
         node.resume(now);
       }
     });
+  };
+  let clockStalled = false;
+  let stallCheckTimer = 0;
+  const checkClockStall = () => {
+    window.clearTimeout(stallCheckTimer);
+    if (masterOutMuted || document.hidden) {
+      return;
+    }
+    const t0 = masterContext.currentTime;
+    stallCheckTimer = window.setTimeout(() => {
+      stallCheckTimer = 0;
+      if (masterOutMuted || document.hidden) {
+        return;
+      }
+      if (masterContext.state !== 'running') {
+        clockStalled = true;
+        masterContext.resume().catch(() => {});
+      } else if (masterContext.currentTime === t0) {
+        clockStalled = true;
+        masterContext.suspend().catch(() => {}).then(() => masterContext.resume()).catch(() => {});
+      } else {
+        clockStalled = false;
+      }
+    }, 250);
   };
   const urlBufferCache = new Map();
   return {
@@ -21164,7 +21190,7 @@ function prepare$1() {
       return Array.from(activeNodes);
     },
     get suspended() {
-      return masterContext.state !== 'running';
+      return masterContext.state !== 'running' || clockStalled;
     },
     get muted() {
       return masterOutMuted;
@@ -21174,15 +21200,49 @@ function prepare$1() {
         return;
       }
       masterOutMuted = v;
-      if (masterContext.state !== 'running') {
+      const target = masterOutMuted ? 0 : 1;
+      if (masterContext.state !== 'running' || clockStalled || document.hidden) {
         masterOut.output.gain.cancelScheduledValues(0);
-        masterOut.output.gain.value = masterOutMuted ? 0 : 1;
+        masterOut.output.gain.setValueAtTime(target, masterContext.currentTime);
+        masterOut.output.gain.value = target;
       } else {
-        Util.curveParamLin(masterOut.output.gain, masterOutMuted ? 0 : 1, 0.5);
+        Util.curveParamLin(masterOut.output.gain, target, 0.5);
+      }
+      if (!masterOutMuted && !document.hidden) {
+        if (masterContext.state !== 'running') {
+          masterContext.resume().catch(() => {});
+        }
+        checkClockStall();
       }
     },
     resume() {
-      return masterContext.resume();
+      if (clockStalled && masterContext.state === 'running') {
+        clockStalled = false;
+        return masterContext.suspend().catch(() => {}).then(() => masterContext.resume()).then(() => {
+          const target = masterOutMuted ? 0 : 1;
+          masterOut.output.gain.cancelScheduledValues(0);
+          masterOut.output.gain.setValueAtTime(target, masterContext.currentTime);
+          masterOut.output.gain.value = target;
+        });
+      }
+      clockStalled = false;
+      return masterContext.resume().then(() => {
+        const target = masterOutMuted ? 0 : 1;
+        masterOut.output.gain.cancelScheduledValues(0);
+        masterOut.output.gain.setValueAtTime(target, masterContext.currentTime);
+        masterOut.output.gain.value = target;
+      });
+    },
+    onForeground() {
+      if (masterOutMuted || document.hidden) {
+        return;
+      }
+      const t = masterContext.currentTime;
+      masterOut.output.gain.cancelScheduledValues(0);
+      masterOut.output.gain.setValueAtTime(1, t);
+      masterOut.output.gain.value = 1;
+      masterContext.resume().catch(() => {});
+      checkClockStall();
     },
     playUrl(url, onEnded, onStart, gain = 1.0) {
       let stopped = false;
@@ -21946,7 +22006,16 @@ const kplayInstance = prepare$1();
     tryRecoverAudio();
     return kplayInstance.playUrl(url, onEnded, onStart, gain);
   };
-  document.addEventListener('visibilitychange', tryRecoverAudio);
+  const onReturnToForeground = () => {
+    const state = g.getState();
+    if (!document.hidden && !state.muted) {
+      kplayInstance.muted = false;
+      kplayInstance.onForeground();
+    }
+  };
+  document.addEventListener('visibilitychange', onReturnToForeground);
+  window.addEventListener('focus', onReturnToForeground);
+  window.addEventListener('pageshow', onReturnToForeground);
   window.addEventListener('click', tryRecoverAudio, true);
   window.addEventListener('touchend', tryRecoverAudio, true);
   window.addEventListener('pointerdown', tryRecoverAudio, true);
