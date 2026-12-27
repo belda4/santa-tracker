@@ -759,8 +759,26 @@ var _globalExport;
     this.isDesktopish = !e.shared.utils.touchEnabled;
     this.keys = {};
     a = this.handle.bind(this);
+    this.handleBound_ = a;
+    this.iosPermissionRequested_ = !1;
+    this.ensureIosPermission_ = this.ensureIosPermission_.bind(this);
     $(window).on("keydown.glider keyup.glider", a).on("deviceorientation.glider", a).on("devicemotion.glider", a);
+    $(window).on("click.glider touchend.glider", this.ensureIosPermission_);
     $(document).on("touchstart.glider touchend.glider pointerdown.glider", a);
+  };
+  e.Controls.prototype.ensureIosPermission_ = function () {
+    if (!this.iosPermissionRequested_) {
+      var a = window.DeviceOrientationEvent;
+      if (a && "function" === typeof a.requestPermission) {
+        this.iosPermissionRequested_ = !0;
+        var b = this;
+        a.requestPermission().then(function (a) {
+          "granted" === a ? ($(window).off("deviceorientation.glider", b.handleBound_), $(window).on("deviceorientation.glider", b.handleBound_)) : b.iosPermissionRequested_ = !1;
+        })["catch"](function () {
+          b.iosPermissionRequested_ = !1;
+        });
+      }
+    }
   };
   e.Controls.prototype.handle = function (a) {
     if (this.game.isPlaying) this["on" + a.type[0].toUpperCase() + a.type.slice(1)](a);else this.calibrated_ = !1;

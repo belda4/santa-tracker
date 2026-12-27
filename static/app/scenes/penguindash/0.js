@@ -3569,7 +3569,8 @@ var _globalExport;
     this.debugElements = [];
     this.game.debug.reset();
     this.keys = this.game.input.keyboard.createCursorKeys();
-    $(window).on("deviceorientation.penguindash", this.handleOrientation_.bind(this));
+    this.game.st_parent.orientationHandler_ = this.handleOrientation_.bind(this);
+    $(window).on("deviceorientation.penguindash", this.game.st_parent.orientationHandler_);
     this.initLevels_();
     this.showLevel_(1);
     this.game.penguinPauseOnStart && (this.game.paused = !0);
@@ -4035,6 +4036,7 @@ var _globalExport;
     this.gameoverView = new c.shared.Gameover(this, this.elem.find(".gameover"));
     this.tutorial = new c.shared.Tutorial("device-tilt keys-arrows spacenav-arrows");
     this.gyroPresent = !1;
+    this.iosPermissionRequested_ = !1;
     var d = function (a) {
       if (!this.gyroPresent) {
         a = a.originalEvent;
@@ -4042,11 +4044,31 @@ var _globalExport;
         this.showLockscreenMessage();
       }
     }.bind(this);
-    $(window).on("deviceorientation.penguindash", function (a) {
+    this.gyroHandler_ = function (a) {
       d(a);
-    });
+    };
+    $(window).on("deviceorientation.penguindash", this.gyroHandler_);
+    $(window).on("click.penguindash touchend.penguindash", this.ensureIosPermission_.bind(this));
     this.initGame = this.initGame.bind(this);
     this.initGame(!0);
+  };
+  c.Game.prototype.ensureIosPermission_ = function () {
+    if (!this.iosPermissionRequested_) {
+      var a = window.DeviceOrientationEvent;
+      if (a && "function" === typeof a.requestPermission) {
+        this.iosPermissionRequested_ = !0;
+        var b = this;
+        a.requestPermission().then(function (a) {
+          if ("granted" === a) {
+            $(window).off("deviceorientation.penguindash", b.gyroHandler_);
+            $(window).on("deviceorientation.penguindash", b.gyroHandler_);
+            b.orientationHandler_ && ($(window).off("deviceorientation.penguindash", b.orientationHandler_), $(window).on("deviceorientation.penguindash", b.orientationHandler_));
+          } else b.iosPermissionRequested_ = !1;
+        })["catch"](function () {
+          b.iosPermissionRequested_ = !1;
+        });
+      }
+    }
   };
   c.Game.prototype.start = function () {
     function a() {
