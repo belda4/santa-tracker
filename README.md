@@ -166,146 +166,166 @@ place photos contributed by Google Maps users.
 
 ## Cosa ho aggiunto
 
-Questa è una versione non ufficiale del Santa Tracker di Google.
-Il codice, i disegni e l'audio di partenza vengono da
+Questa è una versione non ufficiale di Segui Babbo Natale di Google.
+Il codice, i disegni e l'audio di partenza provengono da
 [google/santa-tracker-web](https://github.com/google/santa-tracker-web).
-Il sito usa anche [librerie di terzi](notices.html), font inclusi nel
-progetto e foto dei luoghi caricate dagli utenti di Google Maps.
+Il sito usa anche [librerie di terze parti](notices.html), caratteri
+tipografici inclusi nel progetto e foto dei luoghi caricate dagli utenti
+di Google Maps.
 
 - **Babbo Natale si può seguire tutto l'anno.** Sul sito ufficiale il
   viaggio si vede solo il 24 dicembre. Qui la mappa con Babbo Natale in
   viaggio è sempre attiva.
 - **Il viaggio non si ferma mai.** Babbo Natale si muove in base all'ora
-  vera, con un giro completo che dura 25 ore. Il 24 dicembre tutto riparte
-  da capo: a mezzanotte, ora di Greenwich, Babbo Natale è fermo al Polo
-  Nord e parte alle 10 del mattino, sempre ora di Greenwich. Chiunque
-  apra la pagina, in qualsiasi momento, vede Babbo Natale nello stesso
-  punto del viaggio.
-- **L'orario di arrivo è scritto a parole.** Invece di un numero freddo,
-  leggi per esempio «arriva tra circa due ore e mezza», nella lingua che
-  hai scelto. Il 24 dicembre la stima include l'attesa fino al decollo.
-- **Mappa di riserva.** Se Google Maps non si carica, sia il tracker sia
-  Mercator usano le tessere Esri. Se la chiave viene rifiutata dopo il
-  caricamento, il sito ricarica l'intera pagina prima di cambiare mappa.
+  effettiva, con un giro completo che dura 25 ore. Il 24 dicembre tutto
+  riparte da capo: a mezzanotte (UTC), Babbo Natale è fermo al Polo
+  Nord e parte alle 10 del mattino (UTC). Chiunque apra la pagina, in
+  qualsiasi momento, vede Babbo Natale nello stesso punto del viaggio.
+- **Il tempo di attesa è scritto a parole.** Invece di un numero, leggi
+  per esempio «arriva tra circa due ore e mezza», nella lingua che hai
+  scelto. Il 24 dicembre la stima include l'attesa fino al decollo.
+- **Mappa di riserva.** Se Google Maps non si carica, sia la mappa del
+  viaggio sia Quiz di geografia usano la cartografia di Esri. Se la
+  chiave di accesso viene rifiutata dopo il caricamento, il sito ricarica
+  l'intera pagina prima di cambiare mappa.
 - **Si gioca in 40 lingue.** Le versioni sono 46, perché alcune lingue
   hanno varianti: per esempio inglese britannico e americano, spagnolo
   di Spagna e dell'America Latina. Dal menu del villaggio ne puoi
   scegliere tutte e 46, incluso il greco.
   [Italiano](https://belda4.github.io/santa-tracker/) ·
   [English](https://belda4.github.io/santa-tracker/en/).
-- **Nella danza del codice puoi cambiare musica.** Nella modalità libera, il menu
-  in alto a destra ti fa scegliere tra tre velocità: Studio, Palco e
-  Disco. Cambi tra un ballo e l'altro senza ricaricare la pagina e senza
-  perdere i blocchi che hai messo.
-- **L'audio è ricordato nella stessa scheda.** La scelta vale anche
-  cambiando gioco. Una scheda nuova parte muta.
+- **Nella danza del codice puoi cambiare musica.** Nella modalità libera,
+  il menu in alto a destra ti fa scegliere tra tre ritmi: Studio (120
+  battiti al minuto), Palco (130) e Disco (140). Puoi cambiare musica tra
+  un ballo e l'altro senza ricaricare la pagina o perdere i blocchi di
+  codice già inseriti.
+- **L'impostazione dell'audio viene ricordata nella stessa scheda.** La
+  scelta vale anche cambiando gioco. In una nuova scheda l'audio è
+  disattivato.
 - **Babbo Natale nel menu ride.** Tocca il Babbo Natale in basso a destra
   nel villaggio: ride con la faccia animata.
-- **Moduli per contribuire su GitHub.** Segnalazioni di problemi, proposte
-  e pull request hanno domande che aiutano a fornire dettagli utili.
+- **Moduli per contribuire su GitHub.** Le segnalazioni di problemi, le
+  richieste di nuove funzionalità e le proposte di modifica (pull request)
+  prevedono domande che aiutano a fornire dettagli utili.
   Si può scrivere anche in italiano.
 
 ## Cosa ho corretto
 
-- **Pagine mancanti e video** — sette indirizzi di scene non più
-  disponibili mostrano un avviso nella lingua selezionata con un link
-  al Villaggio di Babbo Natale. La pagina video generica riproduce
-  il filmato predefinito.
-- **Accessibilità del menu e grafica** — i link alle attività e il
-  selettore della lingua hanno un nome accessibile. Esc chiude il menu
-  e riporta il focus sul pulsante. Corretti la miniatura della Fabbrica
-  superveloce, i precaricamenti delle immagini e l'icona di ricalibrazione
-  di Penguin Dash.
+- **Pagine mancanti e video** — sette indirizzi di attività non più
+  disponibili mostrano un avviso nella lingua selezionata con un
+  collegamento al Villaggio di Babbo Natale. La pagina video generica
+  riproduce il filmato predefinito.
+- **Accessibilità del menu e grafica** — i collegamenti alle attività e
+  il selettore della lingua hanno un nome riconoscibile dalle tecnologie
+  assistive. Esc chiude il menu e riporta la selezione da tastiera sul
+  pulsante. Corretti l'immagine di anteprima della Fabbrica superveloce,
+  il caricamento anticipato delle immagini e l'icona di ricalibrazione
+  dello Scatto del pinguino.
 - **Nomi delle lingue** — il menu della lingua ora mostra i nomi corretti,
   tra cui Bahasa Indonesia, Latviešu, Lietuvių, Slovenščina, Українська
   e മലയാളം.
-- **Villaggio rétro e controlli del browser** — `?fallback=1` manda a
-  `retro.html` nella lingua corrente. Senza JavaScript, ogni lingua porta
-  alla pagina di aggiornamento. Il sito si apre anche con la memoria del
-  browser bloccata.
+- **Villaggio rétro e controlli del browser** — `?fallback=1` reindirizza
+  a `retro.html` nella lingua corrente. Senza JavaScript, in ogni lingua
+  è disponibile un collegamento alla pagina di aggiornamento del browser.
+  Il sito si apre anche quando il salvataggio dei dati nel browser è
+  bloccato.
 - **Dati del viaggio** — se Firebase restituisce un errore HTTP o una
-  risposta senza tappe, il tracker prova in inglese, poi usa il percorso
-  incluso nel sito con i nomi dei luoghi in italiano.
-- **Su iPhone i giochi con l'inclinazione ora si muovono.** Sul sito
-  ufficiale non succedeva: Safari lascia usare i sensori di movimento
-  solo se la pagina chiede il permesso, e il sito di Google non lo chiede
-  mai. Qui il permesso viene chiesto: tocchi «Consenti» e giochi come
-  Gumball Tilt e l'elfo volante rispondono a come inclini il telefono.
-  Gumball Tilt richiede lo schermo in orizzontale. Sui dispositivi touch,
-  Elf Glider e Penguin Dash aspettano un tocco prima di partire.
-  In Elf Glider puoi anche trascinare; se il permesso è negato, Penguin Dash
-  indica come usare i tasti freccia.
-- **Audio** — il primo tocco attiva il suono, il pulsante annuncia
-  l'azione corretta e un gioco aperto direttamente evita di caricare
-  l'audio del villaggio.
-- **Snowbox** — lo zoom a due dita è silenzioso, anche quando raggiunge
-  il limite. I pulsanti + e − mantengono i loro suoni.
+  risposta senza tappe, la mappa del viaggio prova a caricare i dati in
+  inglese, poi usa il percorso incluso nel sito con i nomi dei luoghi
+  in italiano.
+- **Su iPhone funzionano i giochi controllati inclinando il dispositivo.**
+  Sul sito ufficiale non succedeva: Safari permette l'accesso ai sensori
+  di movimento e orientamento solo se la pagina chiede il permesso, e
+  il sito di Google non lo chiede mai. Qui il permesso viene chiesto:
+  tocchi «Consenti» e giochi inclinando il telefono. Palline di zucchero
+  richiede lo schermo in orizzontale. Sui dispositivi con schermo tattile,
+  L'elfo volante e Lo scatto del pinguino aspettano un tocco prima di
+  partire. Nell'Elfo volante puoi anche trascinare il dito sullo schermo;
+  se il permesso è negato, Lo scatto del pinguino indica come usare i
+  tasti freccia.
+- **Audio** — il primo tocco attiva il suono, il pulsante comunica
+  correttamente la propria funzione alle tecnologie assistive e un gioco
+  aperto direttamente evita di caricare in anticipo l'audio del villaggio.
+- **Giochiamo con la neve** — ingrandire o ridurre la visuale con due dita
+  non produce più suoni, anche quando si raggiungono i limiti. I pulsanti
+  + e − mantengono i loro suoni.
 - **La fabbrica superveloce** — scegli uno o due giocatori prima di iniziare.
-  Sugli schermi touch ogni giocatore muove il suo elfo con un joystick.
-  I piccoli spostamenti vicino al centro non muovono l'elfo; spingendo
-  più verso il bordo, la velocità aumenta gradualmente.
-- **Tradizioni natalizie** — trascina la mappa con un dito, il mouse o il trackpad.
+  Sugli schermi tattili ogni giocatore muove il suo elfo con un comando
+  direzionale virtuale. I piccoli spostamenti vicino al centro non
+  muovono l'elfo; spingendo più verso il bordo, la velocità aumenta
+  gradualmente.
+- **Tradizioni natalizie** — trascina la mappa con un dito, il mouse o
+  il trackpad.
 - **Schermata Home e Dock** — il pulsante Installa risponde anche toccando
   il testo o l'icona. Safari su Mac mostra «Aggiungi al Dock». Le versioni
-  installate navigano nello stesso ambito e ricordano la lingua scelta se
-  la memoria è disponibile. Santa's Canvas e Santa Selfie lasciano spazio
-  per l'indicatore Home. Serve ancora una connessione.
-- **Grafica dei giochi** — l'elfo rimane nell'area di gioco dopo la
-  rotazione; Penguin Dash usa la direzione corretta in orizzontale e non
-  chiede di ruotare lo schermo su desktop; i titoli lunghi della danza del codice
-  in francese e russo hanno spazio nelle finestre piccole.
-- **Privacy e link** — i font sono serviti dal sito. Speed Sketch è stato
-  ritirato perché il servizio rifiutava i disegni. Il menu apre
-  l'[informativa privacy](PRIVACY.md) del progetto; i link obsoleti
-  all'app Android e a Santa Dive sono stati rimossi.
-- **Audio e tocchi funzionano meglio su iPhone.** I suoni partono quando
-  devono, senza restare bloccati, e i tocchi sullo schermo rispondono
-  come ci si aspetta.
-- **I video che spiegano i giochi si guardano dentro il gioco.** Su
-  iPhone partono senza audio e si chiudono con un tocco, senza uscire
-  dalla pagina.
-- **Nel villaggio la pagina scorre solo in verticale.** Anche se inizi a
-  trascinare con il dito sopra la mappa, la pagina non si sposta di lato.
+  installate condividono lo stesso ambito di navigazione e ricordano la
+  lingua scelta se il salvataggio dei dati è consentito. La tela di Babbo
+  Natale e Selfie con Babbo Natale lasciano spazio per l'indicatore Home.
+  Serve ancora una connessione a Internet.
+- **Grafica dei giochi** — nell'Elfo volante l'elfo rimane nell'area di
+  gioco dopo la rotazione dello schermo; Lo scatto del pinguino risponde
+  nella direzione corretta in orizzontale e non chiede di ruotare lo
+  schermo sui computer; i titoli lunghi della Danza del codice in
+  francese e russo hanno spazio nelle finestre piccole.
+- **Privacy e collegamenti** — i caratteri tipografici vengono caricati
+  direttamente dal sito. Presto, disegna! è stato ritirato perché il
+  servizio di riconoscimento dei disegni rifiutava le richieste. Il menu
+  apre l'[informativa sulla privacy](PRIVACY.md) del progetto; i
+  collegamenti obsoleti all'app Android e al gioco del tuffo di Babbo
+  Natale (Santa Dive) sono stati rimossi.
+- **Audio e comandi tattili funzionano meglio su iPhone.** I suoni
+  partono correttamente e i comandi sullo schermo rispondono come previsto.
+- **I video introduttivi si guardano dentro il gioco.** Su iPhone partono
+  senza audio e si chiudono con un tocco, senza uscire dalla pagina.
+- **Scorrimento verticale sui dispositivi mobili.** Nel villaggio puoi
+  scorrere la pagina in verticale anche iniziando il movimento con il
+  dito sopra la mappa del viaggio.
 - **Il menu dei giochi continua a scorrere** quando lo riapri dopo essere
-  tornato al villaggio da Santa Selfie o da un altro gioco.
-- **Cerca Babbo Natale** — toccando i personaggi nella barra o sulla mappa
-  non compare più il riquadro grigio di Safari su iPhone. Dopo **Gioca
-  ancora**, la scelta della mappa resta aperta finché la mappa selezionata
-  è pronta. A schermo intero, i riquadri dei personaggi sono un po' più
-  grandi in verticale e più piccoli in orizzontale.
+  tornato al villaggio da Selfie con Babbo Natale o da un altro gioco.
+- **Alla ricerca di Babbo Natale** — toccando i personaggi nella barra o
+  sulla mappa non compare più il riquadro grigio di Safari su iPhone.
+  Dopo **Gioca ancora**, la scelta della mappa resta aperta finché la
+  mappa selezionata è pronta. A schermo intero, i riquadri dei personaggi
+  sono un po' più grandi in verticale e più piccoli in orizzontale.
 - **Quando chiudi la scheda, l'audio si spegne subito.** Niente musica
   che continua a suonare per qualche secondo dopo che sei uscito.
 - **Punteggio e tempo stanno in alto a destra.** Così il centro dello
   schermo resta libero per giocare.
-- **L'elfo volante è più comodo e più giusto.** La partita parte subito e
-  si vede più campo di gioco. Guida l'elfo con le frecce, trascinando con
-  il dito o inclinando il telefono; tocca lo schermo per lanciare un
-  regalo. L'inclinazione si regola da sola a inizio partita. Se un regalo
-  entra in un camino, conta davvero; caramelle e secondi extra si
-  raccolgono quando l'elfo li tocca per davvero. In alto, la barra dei
-  comandi non copre più gli oggetti da raccogliere.
-- **Nella danza del codice la spaccata ha il tempo giusto.** Prima l'elfo restava
-  a terra troppo a lungo e perdeva il passo successivo. Ora la spaccata
-  dura quanto gli altri passi e l'elfo si rialza in tempo.
+- **L'elfo volante è più preciso e facile da controllare.** La partita
+  parte subito e l'area di gioco è più ampia. Guida l'elfo con i tasti
+  freccia, trascinando il dito o inclinando il telefono dopo aver
+  concesso l'accesso ai sensori di movimento; tocca lo schermo o premi
+  la barra spaziatrice per lanciare un regalo. L'inclinazione si regola
+  da sola a inizio partita. I regali lanciati nei camini vengono
+  conteggiati correttamente; caramelle e bonus di tempo si raccolgono
+  quando l'elfo li tocca. L'audio si interrompe correttamente quando
+  chiudi o cambi scheda. In alto, la barra dei comandi non copre più gli
+  oggetti da raccogliere.
+- **Nella danza del codice la spaccata ha il tempo giusto.** Prima l'elfo
+  restava a terra troppo a lungo e perdeva il passo successivo. Ora la
+  spaccata segue il ritmo degli altri passi, dura due battute e l'elfo
+  si rialza in tempo.
   [Prova la danza del codice](https://belda4.github.io/santa-tracker/codeboogie.html)
-- **In Mercator puoi trascinare la mappa ovunque.** Anche partendo da uno
-  Stato già messo al suo posto, così arrivi ai pezzi che mancano.
-- **Penguin Dash risponde meglio all'inclinazione.** La partita parte
-  subito e il mare animato resta dentro lo schermo. Basta inclinare poco
-  per sterzare, il pinguino cambia direzione in fretta e rallenta quando
-  riporti il telefono nella posizione di partenza. All’inizio il gioco prende
-  come centro la posizione in cui tieni il telefono appena si stabilizza.
-  Se vuoi cambiarla, metti in pausa, tieni il telefono come preferisci e
-  tocca il mirino. In pausa, il doppio tocco non fa più
-  zoom per sbaglio.
-- **In Gumball Tilt l'elfo in alto si vede tutto.** Sbatte le palpebre, si
-  gira e guarda la partita, e su iPhone non viene più tagliato fuori
-  dallo schermo. Nel livello 12, la stecca centrale è più corta per lasciare
-  più spazio alle palline sulla sinistra.
-- **In Jam Band il batterista è a tempo.** Prima il suo giro musicale era
-  sfasato rispetto agli altri strumenti.
-- **I caratteri di scrittura si vedono ovunque.** In alcuni giochi, come
-  Matching e Gumball, mancavano e il testo usciva con caratteri anonimi.
+- **Nel Quiz di geografia puoi trascinare la mappa ovunque.** Anche partendo
+  da uno Stato già messo al suo posto, così arrivi ai pezzi che mancano.
+- **Lo scatto del pinguino risponde meglio all'inclinazione.** La partita
+  parte subito e il mare animato resta all'interno dell'area di gioco.
+  Basta inclinare poco per sterzare, il pinguino cambia direzione in
+  fretta e rallenta quando riporti il telefono nella posizione di
+  partenza. All'inizio il gioco prende come centro la posizione in cui
+  tieni il telefono appena si stabilizza. Se vuoi cambiarla, metti in
+  pausa, tieni il telefono come preferisci e tocca il mirino: un segno
+  di spunta conferma la nuova posizione. In pausa, il doppio tocco
+  non ingrandisce più lo schermo per sbaglio.
+- **In Palline di zucchero l'elfo in alto è completamente visibile.** Sbatte le
+  palpebre, si gira e guarda la partita, e su iPhone non viene più
+  tagliato fuori dallo schermo. Nel livello 12, il bastoncino di zucchero
+  centrale è più corto per lasciare più spazio alle palline sulla sinistra.
+- **Nella band dei folletti il batterista è a tempo.** Prima la sua
+  sequenza ritmica era sfasata rispetto agli altri strumenti.
+- **Ripristinati i caratteri tipografici originali.** Lobster e Roboto
+  vengono caricati correttamente anche nei giochi in cui mancavano,
+  come Gioco di memoria e Palline di zucchero.
 - **Niente Google Analytics, nessun banner per i cookie.** Le visite sono
   contate con GoatCounter, che non usa cookie e non salva dati personali.
   In [PRIVACY.md](PRIVACY.md) è scritto quali servizi esterni vengono
