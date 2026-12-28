@@ -1900,6 +1900,8 @@ class CameraController {
   }
   zoom(direction, noAnimation = false, force = CONFIG.ZOOM.FORCE) {
     if (this.isZooming || this.isRotating) return;
+    // Pinch zoom runs on every touchmove; only the zoom buttons play sounds.
+    const playSound = !noAnimation;
     this.cameraPositionOrigin = this.camera.position.clone();
     this.lookAtVector = new THREE.Vector3();
     this.camera.getWorldDirection(this.lookAtVector);
@@ -1910,19 +1912,19 @@ class CameraController {
         this.lookAtVector.negate();
         this.zoomTarget = force;
         if (this.currentZoom === CONFIG.ZOOM.MIN) {
-          SoundManager$1.play('snowbox_fail');
+          if (playSound) SoundManager$1.play('snowbox_fail');
           return false;
         }
-        SoundManager$1.play('snowbox_zoom_out');
+        if (playSound) SoundManager$1.play('snowbox_zoom_out');
         this.currentZoom = Math.min(this.currentZoom + this.zoomTarget, CONFIG.ZOOM.MIN);
         break;
       case 'in':
         this.zoomTarget = force;
         if (this.currentZoom === CONFIG.ZOOM.MAX) {
-          SoundManager$1.play('snowbox_fail');
+          if (playSound) SoundManager$1.play('snowbox_fail');
           return false;
         }
-        SoundManager$1.play('snowbox_zoom_in');
+        if (playSound) SoundManager$1.play('snowbox_zoom_in');
         this.currentZoom = Math.max(this.currentZoom - this.zoomTarget, CONFIG.ZOOM.MAX);
         break;
     }

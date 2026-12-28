@@ -78,6 +78,8 @@ place photos contributed by Google Maps users.
   keyboard hint if motion access is denied.
 - **Audio** — the first tap enables sound, the audio button announces its
   action correctly, and opening a game directly skips village sound preloads.
+- **Snowbox** — pinching to zoom is silent, including at the zoom limits.
+  The + and − buttons still play their usual sounds.
 - **Home Screen and Dock** — the install button responds to its text and
   icon. Safari on Mac shows Add to Dock instructions. Installed versions
   share the same navigation scope and remember the chosen language when
@@ -231,6 +233,8 @@ progetto e foto dei luoghi caricate dagli utenti di Google Maps.
 - **Audio** — il primo tocco attiva il suono, il pulsante annuncia
   l'azione corretta e un gioco aperto direttamente evita di caricare
   l'audio del villaggio.
+- **Snowbox** — lo zoom a due dita è silenzioso, anche quando raggiunge
+  il limite. I pulsanti + e − mantengono i loro suoni.
 - **Schermata Home e Dock** — il pulsante Installa risponde anche toccando
   il testo o l'icona. Safari su Mac mostra «Aggiungi al Dock». Le versioni
   installate navigano nello stesso ambito e ricordano la lingua scelta se
