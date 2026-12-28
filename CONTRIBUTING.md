@@ -6,7 +6,7 @@ Contributions are welcome, in English or Italian.
 
 ## Reporting a bug
 
-Open an issue and tell us:
+Open an issue and tell me:
 
 - which game or page has the problem (a link helps a lot);
 - what you expected to happen and what happened instead;
