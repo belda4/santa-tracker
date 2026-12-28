@@ -84,10 +84,17 @@ class LatLngBounds {
     this._north = -90;
     this._west = 180;
     this._east = -180;
-    if (sw) {
+    if (sw && ne) {
+      const southwest = toLatLng(sw);
+      const northeast = toLatLng(ne);
+      this._south = southwest.lat();
+      this._west = southwest.lng();
+      this._north = northeast.lat();
+      this._east = northeast.lng();
+      this._empty = false;
+    } else if (sw) {
       this.extend(sw);
-    }
-    if (ne) {
+    } else if (ne) {
       this.extend(ne);
     }
   }
@@ -117,7 +124,7 @@ class LatLngBounds {
     return new LatLng(this._north, this._east, true);
   }
   getCenter() {
-    return new LatLng((this._south + this._north) / 2, (this._west + this._east) / 2);
+    return new LatLng((this._south + this._north) / 2, this._west + this.toSpan().lng() / 2);
   }
   toSpan() {
     if (this._empty) {
@@ -527,7 +534,7 @@ class SantaMap extends EventTargetMixin {
     let lastY = 0;
     let moved = false;
     this._container.addEventListener('pointerdown', e => {
-      if (!this._isDraggable()) return;
+      if (dragging || !e.isPrimary || !this._isDraggable()) return;
       if (e.pointerType !== 'mouse' && !this._allowsTouchDrag()) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       dragging = true;
@@ -535,6 +542,7 @@ class SantaMap extends EventTargetMixin {
       pointerId = e.pointerId;
       lastX = e.clientX;
       lastY = e.clientY;
+      this._container.setPointerCapture(pointerId);
     });
     const onMove = e => {
       if (!dragging || e.pointerId !== pointerId) return;
@@ -558,6 +566,7 @@ class SantaMap extends EventTargetMixin {
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onUp);
+    this._container.addEventListener('lostpointercapture', onUp);
     this._container.addEventListener('wheel', e => {
       if (!this._scrollwheel || this._gestureHandling === 'none') return;
       e.preventDefault();
@@ -726,6 +735,9 @@ class SantaMap extends EventTargetMixin {
     } = this._viewportSize();
     const sw = this._divPixelToLatLng(new Point(0, h));
     const ne = this._divPixelToLatLng(new Point(w, 0));
+    if (w >= TILE_SIZE * this._worldScale()) {
+      return new LatLngBounds(new LatLng(sw.lat(), -180, true), new LatLng(ne.lat(), 180, true));
+    }
     return new LatLngBounds(sw, ne);
   }
   _tileUrl(z, x, y) {
@@ -1059,11 +1071,11 @@ class Polygon extends EventTargetMixin {
     this._fillColor = opts.fillColor || '#000000';
     this._fillOpacity = opts.fillOpacity !== undefined ? opts.fillOpacity : 0.5;
     this._draggable = Boolean(opts.draggable);
+    this._clickable = opts.clickable !== false;
     this._geodesic = Boolean(opts.geodesic);
     this._zIndex = opts.zIndex || 0;
     this._map = null;
     this._el = document.createElementNS(SVG_NS, 'path');
-    this._el.style.pointerEvents = 'auto';
     this._applyStyle();
     this._bindDrag();
     if (opts.paths) {
@@ -1079,6 +1091,7 @@ class Polygon extends EventTargetMixin {
     this._el.setAttribute('stroke-opacity', String(this._strokeOpacity));
     this._el.setAttribute('fill', this._fillColor);
     this._el.setAttribute('fill-opacity', String(this._fillOpacity));
+    this._el.style.pointerEvents = this._clickable || this._draggable ? 'auto' : 'none';
     this._el.style.cursor = this._draggable ? 'grab' : 'default';
   }
   _bindDrag() {
@@ -1087,12 +1100,13 @@ class Polygon extends EventTargetMixin {
     let lastX = 0;
     let lastY = 0;
     this._el.addEventListener('pointerdown', e => {
-      if (!this._draggable || !this._map) return;
+      if (active || !e.isPrimary || e.button !== 0 || !this._draggable || !this._map) return;
       e.stopPropagation();
       active = true;
       pointerId = e.pointerId;
       lastX = e.clientX;
       lastY = e.clientY;
+      this._el.setPointerCapture(pointerId);
       this._el.style.cursor = 'grabbing';
       this._emit('dragstart');
     });
@@ -1120,6 +1134,7 @@ class Polygon extends EventTargetMixin {
     };
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onUp);
+    this._el.addEventListener('lostpointercapture', onUp);
   }
   setPaths(paths) {
     const outer = paths instanceof MVCArray ? paths.getArray() : Array.isArray(paths) ? paths : [];
@@ -1143,6 +1158,7 @@ class Polygon extends EventTargetMixin {
     if (opts.fillColor !== undefined) this._fillColor = opts.fillColor;
     if (opts.fillOpacity !== undefined) this._fillOpacity = opts.fillOpacity;
     if (opts.draggable !== undefined) this._draggable = Boolean(opts.draggable);
+    if (opts.clickable !== undefined) this._clickable = Boolean(opts.clickable);
     if (opts.geodesic !== undefined) this._geodesic = Boolean(opts.geodesic);
     if (opts.zIndex !== undefined) this._zIndex = opts.zIndex;
     this._applyStyle();

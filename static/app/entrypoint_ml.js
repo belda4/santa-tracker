@@ -32,6 +32,8 @@ const labels = {
   unmute: "\u0D36\u0D2C\u0D4D\u200C\u0D26\u0D2E\u0D41\u0D33\u0D4D\u0D33\u0D24\u0D3E\u0D15\u0D4D\u0D15\u0D41\u0D15",
   mute: "\u0D28\u0D3F\u0D36\u0D2C\u0D4D\u200C\u0D26\u0D2E\u0D3E\u0D15\u0D4D\u0D15\u0D41\u0D15"
 };
+sheet$a.insertRule(':host([score-at-end]) header .game-score { order: 1; }');
+sheet$a.insertRule(':host([score-at-end]) header santa-countdown { display: none; }');
 class SantaChromeElement extends LitElement {
   static get properties() {
     return {
@@ -93,7 +95,7 @@ class SantaChromeElement extends LitElement {
     <santa-button .hidden=${isAndroid()} aria-label=${labelForAudio} color=${this.muted ? 'purple' : ''} @click=${this._onAudioClick} path=${this.muted ? paths.unmute : paths.mute}></santa-button>
     <santa-button aria-label=${labelForAction} ?disabled=${!this.action} @click=${this._onActionClick} path=${paths[this.action || this._lastAction] || ''}></santa-button>
     <div class="grow"></div>
-    <div><slot name="game"></slot></div>
+    <div class="game-score"><slot name="game"></slot></div>
     <div class="grow"></div>
     <santa-countdown .until=${countdown}></santa-countdown>
     <div id="active-fixer"></div>
@@ -22231,6 +22233,7 @@ g.subscribe(state => {
   }
   Object.assign(badgeElement, score);
   chromeElement.hasScore = hasScore;
+  chromeElement.toggleAttribute('score-at-end', hasScore);
   if (!state.control) {
     chromeElement.action = null;
     return false;

@@ -40,6 +40,8 @@ this build adds and fixes the following.
 
 **Games fixed**
 
+- **Scoreboard** — games with a timer or score show it in the top-right
+  corner, keeping the center of the play area clear.
 - **Elf Glider** — starts immediately with a wider view on phones and
   desktops. Steer with the arrow keys, by dragging, or by tilting your
   phone after allowing motion access; tap or press Space to drop a gift.
@@ -53,8 +55,8 @@ this build adds and fixes the following.
   so the elf stands up before the next move. In Freestyle, use the music
   menu in the top right to switch between Studio (120 BPM), Stage (130 BPM)
   and Disco (140 BPM) between dances without reloading or losing your blocks.
-- **Mercator** — regions stay draggable by touch after the first level
-  (in the original, placed regions intercepted later drags).
+- **Mercator** — drag the map, including over a placed country, to reach the
+  remaining pieces.
 - **Penguin Dash** — the game starts right away and the animated sea stays
   inside the game on iPhone. The penguin responds to smaller tilts, changes
   direction faster, and slows when you return the phone to center. Tilt
@@ -146,6 +148,8 @@ questa versione aggiunge e corregge quanto segue.
 
 **Giochi corretti**
 
+- **Contatore di gioco** — tempo e punteggio sono in alto a destra, così il
+  centro dell’area di gioco resta libero.
 - **Elfo volante (Elf Glider)** — parte subito, con una visuale più ampia
   su telefono e computer. Usa le frecce, trascina o inclina il telefono
   dopo aver consentito l’accesso al movimento. Tocca o premi la barra
@@ -161,9 +165,8 @@ questa versione aggiunge e corregge quanto segue.
   torna in piedi prima del passo successivo. In Freestyle, il menu in alto
   a destra permette di scegliere tra Studio (120 BPM), Palco (130 BPM)
   e Disco (140 BPM) tra un ballo e l’altro, senza ricaricare né perdere i blocchi.
-- **Mercator** — le regioni restano trascinabili col touch anche dopo il
-  primo livello (nell'originale quelle già piazzate intercettavano i
-  trascinamenti successivi).
+- **Mercator** — trascina la mappa, anche sopra uno Stato già piazzato, per
+  raggiungere i pezzi rimanenti.
 - **Penguin Dash** — il gioco parte subito e il mare animato resta dentro il
   gioco su iPhone. Il pinguino risponde a inclinazioni più piccole, cambia
   direzione più in fretta e rallenta quando riporti il telefono al centro.

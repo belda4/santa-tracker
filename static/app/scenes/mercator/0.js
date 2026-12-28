@@ -131,6 +131,7 @@ var _globalExport;
     d && this.setPosition(d);
     this.isMatching() ? (this.polygon.setOptions({
       draggable: !1,
+      clickable: !1,
       fillOpacity: .75,
       zIndex: 2
     }), this.polygon.setOptions({
@@ -2494,13 +2495,18 @@ var _globalExport;
     }.bind(this), 1E3)));
   };
   c.Game.prototype.initMap_ = function () {
+    // Keep the map's actual drag area within the visible game on short screens.
+    Object.assign(this.mapElem[0].parentElement.style, {
+      height: 'min(720px, 60.5vw, 100%)',
+      paddingBottom: '0'
+    });
     this.map = new google.maps.Map(this.mapElem[0], {
       mapTypeId: google.maps.MapTypeId.ROADMAP,
-      gestureHandling: "none",
+      gestureHandling: "greedy",
       tilt: 1,
       disableDoubleClickZoom: !0,
       disableDefaultUI: !0,
-      draggable: !1,
+      scrollwheel: !1,
       styles: [{
         stylers: [{
           visibility: "off"
