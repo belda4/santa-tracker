@@ -265,9 +265,15 @@ function resolveRouteUrl(url) {
   return url.replace('|LANG|', document.documentElement.lang || 'en');
 }
 async function destinationsFor(url) {
-  const r = await fetch(url);
-  const data = await r.json();
-  return data['destinations'] || [];
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Route request failed: HTTP ${response.status}`);
+  }
+  const { destinations } = await response.json();
+  if (!Array.isArray(destinations) || !destinations.length) {
+    throw new Error('Route response has no destinations');
+  }
+  return destinations;
 }
 function skewDestinations(destinations, year = trackerYear) {
   if (!destinations || !destinations.length) {

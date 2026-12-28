@@ -31,9 +31,9 @@ this build adds the following.
   in the current language, for example "about two and a half hours."
 - **Map fallback** — if the Google Maps quota or key fails, the tracker
   silently switches to a free map instead of breaking.
-- **40 languages, 46 localized versions** — 38 are selectable from the
-  village menu, including regional variants such as English (United
-  Kingdom) and French (Canada).
+- **40 languages, 46 localized versions** — 39 are selectable from the
+  village menu, including Greek and regional variants such as English
+  (United Kingdom) and French (Canada).
   [English](https://belda4.github.io/santa-tracker/en/) ·
   [Italiano](https://belda4.github.io/santa-tracker/).
 - **Code Boogie music choice** — in Freestyle, use the music menu in the
@@ -45,6 +45,9 @@ this build adds the following.
 
 ## What's fixed
 
+- **Tracker route data** — if Firebase returns an HTTP error or a response
+  without destinations, the tracker tries the bundled route with Italian
+  place names.
 - **Tilt controls that actually work** — Safari only delivers motion and
   orientation data after the page asks for permission with
   `DeviceOrientationEvent.requestPermission()`, and the official site never
@@ -142,7 +145,7 @@ Io ci ho aggiunto le cose qui sotto.
 - **Si gioca in 40 lingue.** Le versioni sono 46, perché alcune lingue
   hanno varianti: per esempio inglese britannico e americano, spagnolo
   di Spagna e dell'America Latina. Dal menu del villaggio ne puoi
-  scegliere 38.
+  scegliere 39, incluso il greco.
   [Italiano](https://belda4.github.io/santa-tracker/) ·
   [English](https://belda4.github.io/santa-tracker/en/).
 - **In Code Boogie puoi cambiare musica.** Nella modalità libera, il menu
@@ -156,6 +159,9 @@ Io ci ho aggiunto le cose qui sotto.
 
 ## Cosa ho corretto
 
+- **Dati del viaggio** — se Firebase restituisce un errore HTTP o una
+  risposta senza tappe, il tracker prova a caricare il percorso incluso
+  nel sito, con i nomi dei luoghi in italiano.
 - **Su iPhone i giochi con l'inclinazione ora si muovono.** Sul sito
   ufficiale non succedeva: Safari lascia usare i sensori di movimento
   solo se la pagina chiede il permesso, e il sito di Google non lo chiede

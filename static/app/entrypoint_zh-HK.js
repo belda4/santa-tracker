@@ -1735,6 +1735,7 @@ class SantaCardNavElement extends LitElement {
     <option value="zh-TW">中文 (繁體)</option>
     <option value="da">Dansk</option>
     <option value="de">Deutsch</option>
+    <option value="el">Ελληνικά</option>
     <option value="et">Eesti</option>
     <option value="en">English</option>
     <option value="en-GB">English (United Kingdom)</option>
