@@ -1,3 +1,4 @@
+// Modified by belda4, 2026, from google/santa-tracker-web.
 import { e as build } from './_7108bf0d.js';
 const TILE_SIZE = 256;
 const MAX_LAT = 85.05112878;
@@ -507,7 +508,17 @@ class SantaMap extends EventTargetMixin {
     const zoomOut = makeZoomBtn('\u2212', 'Zoom out', -1);
     this._zoomBox.append(zoomIn, sep, zoomOut);
     this._rightCenterSlot.append(this._zoomBox);
-    root.append(this._tileLayer, this._svgLayer, this._panes.mapPane, this._panes.overlayLayer, this._panes.markerLayer, this._panes.overlayImage, this._panes.floatPane, this._panes.overlayMouseTarget, this._rightCenterSlot);
+    const attribution = document.createElement('div');
+    attribution.className = 'santa-map-attribution';
+    attribution.textContent = this._parchment
+      ? 'Powered by Esri · HERE, Garmin, © OpenStreetMap contributors, GIS User Community'
+      : 'Powered by Esri · HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, © OpenStreetMap contributors, GIS User Community';
+    Object.assign(attribution.style, {
+      position: 'absolute', left: '0', bottom: '0', zIndex: '21',
+      maxWidth: '85%', padding: '2px 4px', background: '#fffd',
+      color: '#222', font: '10px/1.2 Arial, sans-serif', pointerEvents: 'none'
+    });
+    root.append(this._tileLayer, this._svgLayer, this._panes.mapPane, this._panes.overlayLayer, this._panes.markerLayer, this._panes.overlayImage, this._panes.floatPane, this._panes.overlayMouseTarget, this._rightCenterSlot, attribution);
     this.controls = {};
     Object.values(ControlPosition).forEach(pos => {
       const slot = pos === ControlPosition.RIGHT_CENTER ? this._rightCenterSlot : null;
@@ -1262,7 +1273,18 @@ function mapsApiURL(key) {
 }
 const fallbackStorageKey = 'santa-maps-fallback';
 const fallbackCooldownMs = 15 * 60 * 1000;
+function mapsHost() {
+  for (const host of [window.top, window.parent]) {
+    try {
+      if (host.location.origin === window.location.origin) return host;
+    } catch (e) {}
+  }
+  return window;
+}
 function isFallbackActive() {
+  if (new URLSearchParams(mapsHost().location.search).has('esri')) {
+    return true;
+  }
   try {
     const raw = window.sessionStorage.getItem(fallbackStorageKey);
     if (!raw) {
@@ -1279,7 +1301,9 @@ function isFallbackActive() {
 function markFallbackActive() {
   try {
     window.sessionStorage.setItem(fallbackStorageKey, String(Date.now()));
+    return true;
   } catch (e) {}
+  return false;
 }
 let mapsPromise = null;
 function load() {
@@ -1296,12 +1320,19 @@ async function internalLoad() {
   let resolved = false;
   let rejectLoad = null;
   window['gm_authFailure'] = () => {
-    markFallbackActive();
+    const persisted = markFallbackActive();
     if (!resolved && rejectLoad) {
       rejectLoad(new Error('gm_authFailure'));
       return;
     }
-    window.location.reload();
+    const host = mapsHost();
+    if (persisted) {
+      host.location.reload();
+    } else {
+      const url = new URL(host.location.href);
+      url.searchParams.set('esri', '1');
+      host.location.replace(url);
+    }
   };
   const p = new Promise((resolve, reject) => {
     rejectLoad = reject;

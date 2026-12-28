@@ -1,4 +1,15 @@
-;(function(){var config = {
+// Modified by belda4, 2026, from google/santa-tracker-web.
+;(function(){
+const page = location.pathname.split('/').pop();
+if (['speedsketch.html', 'dashboard.html', 'demoscene.html', 'routedev.html'].includes(page)) {
+  location.replace('./');
+  return;
+}
+if (/(?:^\?|&)fallback=1(?:&|$)/.test(location.search)) {
+  location.replace('retro.html');
+  return;
+}
+var config = {
   "staticScope": "/santa-tracker/static/app/",
   "version": "app",
   "baseurl": "/santa-tracker/static/"
@@ -4439,7 +4450,7 @@ function remoteConfigFactory(container, {
 registerRemoteConfigCompat(firebase);
 var defaults = {
   featured: {},
-  nav: ['@cityquiz', '@rocketsleigh', '@dasherdancer', '@snowballrun', '@presenttoss', '@penguinswim', 'santaselfie', 'codeboogie', 'jetpack', 'jamband', 'snowball', 'elfmaker', 'codelab', 'wrapbattle', 'penguindash', 'build', 'matching', 'museum', 'boatload', 'takeoff', 'gumball', 'presentbounce', 'glider', 'speedsketch', 'santascanvas', 'seasonofgiving', 'penguinproof', 'traditions', 'wheressanta', 'santasearch', 'translations', 'runner', 'snowbox', 'mercator', 'windtunnel'],
+  nav: ['@cityquiz', '@rocketsleigh', '@dasherdancer', '@snowballrun', '@presenttoss', '@penguinswim', 'santaselfie', 'codeboogie', 'jetpack', 'jamband', 'snowball', 'elfmaker', 'codelab', 'wrapbattle', 'penguindash', 'build', 'matching', 'museum', 'boatload', 'takeoff', 'gumball', 'presentbounce', 'glider', 'santascanvas', 'seasonofgiving', 'penguinproof', 'traditions', 'wheressanta', 'santasearch', 'translations', 'runner', 'snowbox', 'mercator', 'windtunnel'],
   fallbackIndexScene: 'retro',
   indexScene: 'modvil',
   switchOff: false,
@@ -4449,6 +4460,10 @@ var defaults = {
     'press': 'familyguide',
     'tracker': '',
     'village': '',
+    'speedsketch': '',
+    'dashboard': '',
+    'demoscene': '',
+    'routedev': '',
     'holidayslopes': 'elfski',
     'build': 'buildandbolt',
     'takeoff': 'likealight',
@@ -4471,10 +4486,13 @@ for (const key in defaults) {
     defaults[key] = JSON.stringify(defaults[key]);
   }
 }
-const sessionStorage = window.sessionStorage || {};
 function isAndroidTWA(force = false) {
-  if (sessionStorage['android-twa'] || document.referrer.startsWith('android-app://com.google.android.apps.santatracker') || force) {
-    sessionStorage['android-twa'] = true;
+  let detected = force || document.referrer.startsWith('android-app://com.google.android.apps.santatracker');
+  try {
+    detected = detected || Boolean(sessionStorage.getItem('android-twa'));
+    if (detected) sessionStorage.setItem('android-twa', 'true');
+  } catch (e) {}
+  if (detected) {
     document.body.setAttribute('data-mode', 'android');
     return true;
   }
@@ -4606,8 +4624,8 @@ if ('serviceWorker' in navigator && location.hostname === 'santatracker.google.c
   });
 }
 const ignoreBrowserCheck = /(?:^\?|&)ignore_browser_check=true(?:&|$)/.test(location.search);
-if (!ignoreBrowserCheck && checkFallback()) {
-  window.location.replace('upgrade.html');
+if (page !== 'retro.html' && !ignoreBrowserCheck && checkFallback()) {
+  window.location.replace('/santa-tracker/upgrade.html');
 } else {
   onInteractive(startup);
 }
@@ -4620,6 +4638,15 @@ function sanitizeStaticScope(arg) {
 }
 function startup() {
   const startParams = new URLSearchParams(window.location.search);
+  if (startParams.get('utm_source') === 'web_app_manifest' && isStandalone()) {
+    try {
+      const preferred = localStorage.getItem('santa-standalone-language');
+      if (preferred && preferred !== documentLang && /^[a-z]{2}(?:-[A-Z]{2}|-419)?$/.test(preferred)) {
+        location.replace(languageHome(preferred));
+        return;
+      }
+    } catch (e) {}
+  }
   isAndroidTWA(startParams.has('android'));
   const ready = Promise.all([initialize(), window.sw]);
   ready.then(([remoteConfig, registration]) => {
@@ -4644,4 +4671,21 @@ function startup() {
     });
   });
 }
+function isStandalone() {
+  return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+}
+function languageHome(lang) {
+  const base = '/santa-tracker/';
+  if (lang === 'it') return base;
+  if (lang === 'en') return `${base}en/`;
+  return `${base}intl/${lang}/`;
+}
+config.changeLanguage = lang => {
+  if (isStandalone()) {
+    try {
+      localStorage.setItem('santa-standalone-language', lang);
+    } catch (e) {}
+  }
+  location.assign(languageHome(lang));
+};
 /**/})();

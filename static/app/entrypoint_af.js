@@ -1,3 +1,4 @@
+// Modified by belda4, 2026, from google/santa-tracker-web.
 import './_ccf4b423.js';
 import { L as LitElement, h as html, i as ifDefined, d as directive, N as NodePart, e as isPrimitive } from './_cede45dd.js';
 import { i as id } from './_e8351094.js';
@@ -83,7 +84,7 @@ class SantaChromeElement extends LitElement {
   render() {
     const sidebarId = `${this._id}sidebar`;
     const labelForMenu = this.showHome ? labels.home : labels.menu;
-    const labelForAudio = this.muted ? labels.mute : labels.unmute;
+    const labelForAudio = this.muted ? labels.unmute : labels.mute;
     const labelForAction = labels[this.action] || '';
     const countdown = this.trackerOffset === null && !isProd ? 0 : countdownTo - (this.trackerOffset || 0);
     return html`
@@ -483,6 +484,10 @@ sheet$7.insertRule(`iframe.below-header {
   height: calc(100% - var(--game-header-height, 0px));
   transform-origin: top center;
 }`);
+sheet$7.insertRule(`iframe.above-home-indicator {
+  bottom: env(safe-area-inset-bottom, 0px);
+  height: calc(100% - env(safe-area-inset-bottom, 0px));
+}`);
 const defaultFrameTimeout = 4000;
 class LoaderHandler {
   async unload(frame, href) {}
@@ -760,6 +765,9 @@ const rectifyFrame = (iframe, tilt) => {
   if (iframe.classList.contains('below-header')) {
     targetHeight = Math.max(0, targetHeight - parseFloat(getComputedStyle(iframe).top));
   }
+  if (iframe.classList.contains('above-home-indicator')) {
+    targetHeight = Math.max(0, targetHeight - parseFloat(getComputedStyle(iframe).bottom));
+  }
   iframe.style.width = '';
   iframe.style.height = '';
   void iframe.offsetLeft;
@@ -882,6 +890,7 @@ class SantaGameLoaderElement extends HTMLElement {
   async _prepare(frame, href, context) {
     frame.classList.add('pending');
     frame.classList.toggle('below-header', context.route === 'glider');
+    frame.classList.toggle('above-home-indicator', context.route === 'santascanvas' || context.route === 'santaselfie');
     this._activeFrame = frame;
     const port = await (href ? prepareMessage(frame, 30 * 1000) : null);
     if (frame !== this._activeFrame) {
@@ -1523,10 +1532,14 @@ function indexScene(fallback) {
 }
 const sheet$3 = new (window.CSSStyleSheetConstructor || CSSStyleSheet)();
 sheet$3.replaceSync("#wrap{background:rgba(72,3,184,.95);height:100%}#scroll{box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch;height:100%;touch-action:pan-y}main{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;max-width:1400px;padding:0 0 32px;margin:0 auto}:host([hidden]){display:block !important}:host([hidden]) .reveal{transition:none;transform:scale(0)}:host([hidden]) santa-card{transition:none;opacity:0;transform:translateY(32px)}.placeholder{width:200px;margin:0 10px;order:10000}santa-card{opacity:1;transform:translateY(0);transition:opacity .2s ease-out,transform .2s ease-out;margin:10px;width:200px;height:200px;font-size:20px;--radius: 30px;--icon-size: 60%}santa-card[wide]{width:420px}@media(max-width: 767px){.placeholder{width:130px}santa-card{width:130px;height:130px;font-size:14px;--radius: 20px;--icon-size: 50%}santa-card[wide]{width:280px}}footer,header{font-family:\"Google Sans\",\"Arial\",sans-serif;font-size:24px;color:#fff}@media(max-width: 767px){footer,header{font-size:16px}}header{display:flex;margin-top:80px;align-items:center;justify-content:center}header santa-install{z-index:100000}header santa-install:not([ready]){display:none}footer{background:#3a068d}footer .inner{padding:48px 64px;display:flex;align-items:center;margin:0 auto;max-width:1400px;box-sizing:border-box}@media(max-width: 767px){footer .inner{padding:24px 32px}}footer .grow{flex-grow:1}footer h3{letter-spacing:.165em;text-transform:uppercase;font-size:.6em;line-height:1.28em;color:rgba(255,255,255,.7)}footer h3 span{color:#fff;min-width:14ch}footer svg{float:right;height:120px}@media(max-width: 767px){footer svg{height:80px}}.lang{position:relative;display:inline-block}.lang select{display:block;position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1;-webkit-appearance:none;-moz-appearance:none;appearance:none}.lang select:hover+h3 span,.lang select:focus+h3 span{text-decoration:underline}ul{list-style:none;margin:0;padding:0;font-weight:500}ul li{margin:0;padding:0;margin:.5em 0}ul li a{display:block;color:inherit;text-decoration:none}ul li a:hover,ul li a:focus{outline:none;text-decoration:underline}.santa-menu{cursor:pointer;flex-shrink:0;width:auto;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.santa-menu:focus{outline:none}.santa-menu .santa-tongue{opacity:0}.santa-menu .santa-eyes-open{opacity:1;transition:opacity .12s ease-out}.santa-menu .santa-eyes-happy{opacity:0;transition:opacity .12s ease-out}.santa-menu.is-laughing{cursor:default}.santa-menu.is-laughing .santa-eyes-open{opacity:0}.santa-menu.is-laughing .santa-eyes-happy{opacity:1}");
+sheet$3.insertRule('footer .unofficial{font-size:.75em;margin:1em 0 0}');
 const sheet$2 = new (window.CSSStyleSheetConstructor || CSSStyleSheet)();
 sheet$2.replaceSync("button#install{border:2px solid #3a068d;color:#fff;padding:12px;border-radius:10000px;font:inherit;font-weight:bold;background:transparent;min-width:240px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;cursor:pointer;position:relative}button#install>span{letter-spacing:.165em;text-transform:uppercase;font-size:.6em;line-height:1.28em}button#install:disabled{display:none !important}button#install:focus{outline:0;background:#3a068d77}button#install svg{margin-right:12px}#lower{position:absolute;left:50%;bottom:60%;display:flex;align-items:flex-start;justify-content:center;width:0;height:0;pointer-events:auto;visibility:hidden;opacity:0;transition:opacity .25s ease-in}#lower main{margin-top:-12px;min-width:300px;width:300px;background:#fff;border-radius:20px;box-shadow:0 2px 16px rgba(0,0,0,.25);font-size:14px;line-height:18px;color:#74797e}h2{color:#41474c}p.cta{font-weight:400}p.cta span::before{width:1em;height:1em;display:inline-block;content:\"\";background:transparent center/contain no-repeat;background-image:url(\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAxMSAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3QgeD0iMC40NzM2ODQiIHk9IjYuOTczNjgiIHdpZHRoPSIxMC4wNTI2IiBoZWlnaHQ9IjEwLjA1MjYiIHN0cm9rZT0iIzMzOTlGRiIgc3Ryb2tlLXdpZHRoPSIwLjk0NzM2OCIvPgo8cGF0aCBkPSJNNS44MzQ5NSAwLjY2NTA1NUM1LjY0OTk2IDAuNDgwMDY5IDUuMzUwMDQgMC40ODAwNjkgNS4xNjUwNSAwLjY2NTA1NUwyLjE1MDU1IDMuNjc5NTZDMS45NjU1NiAzLjg2NDU1IDEuOTY1NTYgNC4xNjQ0NyAyLjE1MDU1IDQuMzQ5NDVDMi4zMzU1MyA0LjUzNDQ0IDIuNjM1NDUgNC41MzQ0NCAyLjgyMDQ0IDQuMzQ5NDVMNS41IDEuNjY5ODlMOC4xNzk1NiA0LjM0OTQ1QzguMzY0NTUgNC41MzQ0NCA4LjY2NDQ3IDQuNTM0NDQgOC44NDk0NSA0LjM0OTQ1QzkuMDM0NDQgNC4xNjQ0NyA5LjAzNDQ0IDMuODY0NTUgOC44NDk0NSAzLjY3OTU2TDUuODM0OTUgMC42NjUwNTVaTTUuMDI2MzIgMVYxMC44NDIxSDUuOTczNjhWMUg1LjAyNjMyWiIgZmlsbD0iIzMzOTlGRiIvPgo8L3N2Zz4K\")}button#install:focus #lower{opacity:1;visibility:visible}");
 const instances = new Set();
-const isIos = 'standalone' in navigator && !navigator.standalone;
+const isStandalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const isMacSafari = !isStandalone && navigator.maxTouchPoints < 2 &&
+  /Macintosh.*Version\/(?:1[7-9]|[2-9]\d)\..*Safari\//.test(navigator.userAgent);
+const isIos = !isStandalone && !isMacSafari && 'standalone' in navigator;
 let installEvent = window.installEvent;
 function notifyInstances() {
   instances.forEach(instance => instance._update());
@@ -1564,7 +1577,7 @@ class SantaInstallElement extends LitElement {
     return [sheet$2];
   }
   _update() {
-    this.ready = isIos || installEvent;
+    this.ready = isIos || isMacSafari || Boolean(installEvent);
   }
   connectedCallback() {
     super.connectedCallback();
@@ -1584,7 +1597,7 @@ class SantaInstallElement extends LitElement {
           action: 'install-ios'
         });
       }
-      event.target.focus();
+      event.currentTarget.focus();
       return;
     }
     installEvent.prompt();
@@ -1608,12 +1621,12 @@ class SantaInstallElement extends LitElement {
   }
   render() {
     let panel = '';
-    if (isIos) {
+    if ((isIos || isMacSafari) && !installEvent) {
       panel = html`
 <div id="lower" @click=${this._onBlurInstall}>
 <main>
   <h2>${"Installeer"}</h2>
-  <p class="cta">${unsafeHTML("Tik net <span></span> en dan \"Voeg by tuisskerm\"")}</p>
+  <p class="cta">${isMacSafari ? "Lêer → Voeg by Dock" : unsafeHTML("Tik net <span></span> en dan \"Voeg by tuisskerm\"")}</p>
 </main>
 </div>
       `;
@@ -1724,7 +1737,6 @@ class SantaCardNavElement extends LitElement {
     for (let i = 0; i < 10; ++i) {
       placeholders.push(html`<div class="placeholder"></div>`);
     }
-    const isGerman = (document.documentElement.lang || '').toLowerCase().split('-')[0] === 'de';
     return html`
 <div id="wrap">
 <div id="scroll">
@@ -1778,6 +1790,13 @@ class SantaCardNavElement extends LitElement {
     <option value="ta">தமிழ்</option>
     <option value="ml">മലയാളം</option>
     <option value="th">ภาษาไทย</option>
+    <option value="eu">Euskara</option>
+    <option value="gl">Galego</option>
+    <option value="is">Íslenska</option>
+    <option value="nl">Nederlands</option>
+    <option value="sr">Српски</option>
+    <option value="sk">Slovenčina</option>
+    <option value="hu">Magyar</option>
   </select>
   <h3><label id="language-label" for="language">${"Taal"}</label>: <span></span></h3>
 </div>
@@ -1788,17 +1807,13 @@ class SantaCardNavElement extends LitElement {
     <a href="familyguide.html">${"Gesinsgids"}</a>
   </li>
   <li>
-    <a target="_blank" rel="noopener" href="https://policies.google.com/">${unsafeHTML("Bepalings en privaatheid")}</a>
+    <a target="_blank" rel="noopener" href="https://github.com/belda4/santa-tracker/blob/main/PRIVACY.md">${unsafeHTML("Bepalings en privaatheid")}</a>
   </li>
-  ${isGerman ? html`
-  <li>
-    <a target="_blank" rel="noopener" href="https://www.google.de/contact/impressum.html">Impressum</a>
-  </li>
-  ` : ''}
   <li>
     <a href="notices.html">Third-Party Notices</a>
   </li>
 </ul>
+<p class="unofficial">Nie-amptelike weergawe, nie deur Google gemaak of goedgekeur nie.</p>
 </div>
 
 </div>
@@ -1977,10 +1992,7 @@ class SantaCardNavElement extends LitElement {
     }
   }
   _onLanguageChange(ev) {
-    const lang = ev.target.value;
-    const base = window.location.pathname.replace(/\/(intl\/[^/]+|en)\/.*$/, '/').replace(/\/[^/]*\.html$/, '/');
-    const normalizedBase = base.endsWith('/') ? base : `${base}/`;
-    window.location = lang === 'it' ? normalizedBase : `${normalizedBase}intl/${lang}/`;
+    window.santaConfig.changeLanguage(ev.target.value);
   }
 }
 customElements.define('santa-cardnav', SantaCardNavElement);
@@ -21625,6 +21637,10 @@ startup(global => {
   const landscapeMedia = window.matchMedia('(max-height: 600px) and (orientation: landscape)');
   const update = () => {
     let orientation = null;
+    if (!matchMedia('(pointer: coarse)').matches) {
+      global.setState({orientation});
+      return;
+    }
     if (portraitMedia.matches) {
       orientation = 'portrait';
     } else if (landscapeMedia.matches) {
@@ -21662,7 +21678,7 @@ startup(global => {
   hoverMedia.addListener(d);
   return update;
 });
-let iosTiltPermissionHandled = false;
+let iosTiltPermissionResult = null;
 let iosTiltPermissionInflight = null;
 function getHostScreenAngle() {
   let angle = 0;
@@ -21678,11 +21694,11 @@ function getHostScreenAngle() {
 function needsIosTiltPermission() {
   const needsOrient = typeof window.DeviceOrientationEvent !== 'undefined' && typeof window.DeviceOrientationEvent.requestPermission === 'function';
   const needsMotion = typeof window.DeviceMotionEvent !== 'undefined' && typeof window.DeviceMotionEvent.requestPermission === 'function';
-  return !iosTiltPermissionHandled && (needsOrient || needsMotion);
+  return iosTiltPermissionResult === null && (needsOrient || needsMotion);
 }
 function requestIosTiltPermission() {
   if (!needsIosTiltPermission()) {
-    return Promise.resolve('granted');
+    return Promise.resolve(iosTiltPermissionResult || 'granted');
   }
   if (iosTiltPermissionInflight) {
     return iosTiltPermissionInflight;
@@ -21695,9 +21711,9 @@ function requestIosTiltPermission() {
     reqs.push(window.DeviceMotionEvent.requestPermission());
   }
   iosTiltPermissionInflight = Promise.all(reqs.map(p => Promise.resolve(p))).then(states => {
-    iosTiltPermissionHandled = true;
+    iosTiltPermissionResult = states.includes('granted') ? 'granted' : 'denied';
     iosTiltPermissionInflight = null;
-    return states.includes('granted') ? 'granted' : states[0] || 'denied';
+    return iosTiltPermissionResult;
   }).catch(err => {
     console.warn('DeviceOrientation/Motion requestPermission failed', err);
     iosTiltPermissionInflight = null;
@@ -21723,7 +21739,7 @@ function configureCustomKeys(loaderElement) {
   };
   window.addEventListener('deviceorientation', ev => {
     if (ev.gamma !== null || ev.beta !== null) {
-      iosTiltPermissionHandled = true;
+      iosTiltPermissionResult = 'granted';
     }
     const {
       sceneTilt,
@@ -21746,7 +21762,7 @@ function configureCustomKeys(loaderElement) {
   window.addEventListener('devicemotion', ev => {
     const acc = ev.accelerationIncludingGravity;
     if (acc && (acc.x !== null || acc.y !== null || acc.z !== null)) {
-      iosTiltPermissionHandled = true;
+      iosTiltPermissionResult = 'granted';
     }
     const {
       sceneTilt,
@@ -22067,7 +22083,7 @@ const {
   scope,
   go,
   write: writeData
-} = configureProdRouter(buildLoader(loadMethod, new URLSearchParams(location.search).get('fallback') === '1'));
+} = configureProdRouter(buildLoader(loadMethod));
 document.body.addEventListener('click', globalClickHandler(scope, go));
 const kplayInstance = prepare$1();
 (function () {
@@ -22105,9 +22121,9 @@ const kplayInstance = prepare$1();
     });
   };
   chromeElement.addEventListener('audio', ev => {
+    const localAudioTrigger = ++audioTrigger;
     const wasMuted = ev.detail;
     if (kplayInstance.suspended) {
-      const localAudioTrigger = audioTrigger;
       kplayInstance.resume().then(() => {
         if (localAudioTrigger === audioTrigger) {
           setMutedPreference(false);
@@ -22116,7 +22132,6 @@ const kplayInstance = prepare$1();
     } else {
       setMutedPreference(!wasMuted);
     }
-    ++audioTrigger;
   });
   const tryRecoverAudio = () => {
     const state = g.getState();
@@ -22152,7 +22167,6 @@ const kplayInstance = prepare$1();
   window.addEventListener('pointerdown', tryRecoverAudio, true);
   window.addEventListener('keydown', tryRecoverAudio, true);
   window.addEventListener(playEvent, tryRecoverAudio);
-  kplayInstance.preload(['village_desktop', 'generic']);
 })();
 window.addEventListener(playEvent, ev => kplayInstance.play(...ev.detail));
 let silentGliderExit = false;
@@ -22425,7 +22439,10 @@ async function prepare(control, data) {
     if (op === readySymbol) {
       return await configPromise;
     }
-    if (op === timeoutSymbol || op === null) {
+    if (op === timeoutSymbol) {
+      return Promise.race([configPromise, Promise.resolve(null)]);
+    }
+    if (op === null) {
       return null;
     }
     const {

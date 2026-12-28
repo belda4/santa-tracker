@@ -17,8 +17,9 @@ actually plays the game.
 
 This is an unofficial community build based on Google's open-source
 [google/santa-tracker-web](https://github.com/google/santa-tracker-web):
-all artwork, audio and original code are Google's. On top of the original,
-this build adds the following.
+the original game code, artwork and audio come from that project. This
+build also uses [third-party libraries](notices.html), bundled fonts and
+place photos contributed by Google Maps users.
 
 - **Santa delivers all year** — the live tracker is on by default, not
   only on December 24.
@@ -28,10 +29,11 @@ this build adds the following.
   Everyone sees the same phase of the journey, even if they leave the
   page open across cycles.
 - **Localized arrival estimates** — half-hour estimates are written out
-  in the current language, for example "about two and a half hours."
-- **Map fallback** — if the Google Maps quota or key fails, the tracker
-  silently switches to a free map instead of breaking.
-- **40 languages, 46 localized versions** — 39 are selectable from the
+  in the current language and include the remaining wait before takeoff.
+- **Map fallback** — if Google Maps fails to load, the tracker and
+  Mercator use Esri tiles. A late key rejection reloads the whole page
+  before switching maps.
+- **40 languages, 46 localized versions** — all 46 are selectable from the
   village menu, including Greek and regional variants such as English
   (United Kingdom) and French (Canada).
   [English](https://belda4.github.io/santa-tracker/en/) ·
@@ -39,7 +41,8 @@ this build adds the following.
 - **Code Boogie music choice** — in Freestyle, use the music menu in the
   top right to switch between Studio (120 BPM), Stage (130 BPM) and Disco
   (140 BPM) between dances without reloading or losing your blocks.
-- **Mute remembered** — the mute setting is kept across games and tabs.
+- **Mute remembered in the same tab** — the setting follows you between
+  games. A new tab starts muted.
 - **Santa in the menu laughs** — tap the Santa in the bottom-right corner
   of the village and he plays a ho-ho-ho with an animated face.
 - **GitHub contribution templates** — bug reports, feature requests, and
@@ -58,19 +61,36 @@ this build adds the following.
 - **Language names** — the language menu now shows proper native names,
   including Bahasa Indonesia, Latviešu, Lietuvių, Slovenščina, Українська
   and മലയാളം.
-- **Fallback and bundled libraries** — `?fallback=1` opens the retro
-  village on supported browsers; unsupported browsers get the upgrade
-  page. The Firebase loader guards recursive property copies, and Klang
-  treats query-parameter names literally.
+- **Retro village and browser checks** — `?fallback=1` redirects to
+  `retro.html` for the current language. Without JavaScript, the upgrade
+  page is linked from every language. The site can start with browser
+  storage blocked.
 - **Tracker route data** — if Firebase returns an HTTP error or a response
-  without destinations, the tracker tries the bundled route with Italian
-  place names.
+  without destinations, the tracker tries English before the bundled route
+  with Italian place names.
 - **Tilt controls that actually work** — Safari only delivers motion and
   orientation data after the page asks for permission with
   `DeviceOrientationEvent.requestPermission()`, and the official site never
   calls it, so tilt games never moved on iPhone. This build asks: tap
-  **Allow** and Gumball Tilt, Elf Glider and the other motion games respond
-  to tilting, in portrait.
+  **Allow** to steer by tilting. Gumball Tilt requires landscape. Elf
+  Glider and Penguin Dash wait for a tap before starting on touch
+  devices. Elf Glider also supports dragging, and Penguin Dash shows a
+  keyboard hint if motion access is denied.
+- **Audio** — the first tap enables sound, the audio button announces its
+  action correctly, and opening a game directly skips village sound preloads.
+- **Home Screen and Dock** — the install button responds to its text and
+  icon. Safari on Mac shows Add to Dock instructions. Installed versions
+  share the same navigation scope and remember the chosen language when
+  storage is available. Santa's Canvas and Santa Selfie account for the
+  Home indicator. The site still needs a network connection.
+- **Game layout** — Elf Glider stays within the play area when the screen
+  rotates, Penguin Dash steers correctly in landscape and hides the
+  rotate prompt on desktops, and longer French and Russian Code Boogie
+  titles have room on small screens.
+- **Privacy and links** — fonts are served locally. Speed Sketch was
+  retired because the drawing recognition service rejected requests.
+  The menu links to this project's [privacy policy](PRIVACY.md); obsolete
+  Android and Santa Dive links were removed.
 - **Audio, touch and orientation fixes** across the village, including a
   global Web Audio unlock so sounds start reliably on iOS.
 - **In-game tutorial videos** — they play silently inside the game on
@@ -140,10 +160,10 @@ this build adds the following.
 ## Cosa ho aggiunto
 
 Questa è una versione non ufficiale del Santa Tracker di Google.
-Disegni, musiche e codice di partenza sono di Google, che li ha pubblicati
-come progetto aperto a tutti:
+Il codice, i disegni e l'audio di partenza vengono da
 [google/santa-tracker-web](https://github.com/google/santa-tracker-web).
-Io ci ho aggiunto le cose qui sotto.
+Il sito usa anche [librerie di terzi](notices.html), font inclusi nel
+progetto e foto dei luoghi caricate dagli utenti di Google Maps.
 
 - **Babbo Natale si può seguire tutto l'anno.** Sul sito ufficiale il
   viaggio si vede solo il 24 dicembre. Qui la mappa con Babbo Natale in
@@ -156,22 +176,22 @@ Io ci ho aggiunto le cose qui sotto.
   punto del viaggio.
 - **L'orario di arrivo è scritto a parole.** Invece di un numero freddo,
   leggi per esempio «arriva tra circa due ore e mezza», nella lingua che
-  hai scelto.
-- **Se la mappa di Google si blocca, ne subentra un'altra.** La mappa del
-  viaggio usa Google Maps. Se Google Maps smette di rispondere, il sito
-  passa da solo a una mappa gratuita e continua a funzionare.
+  hai scelto. Il 24 dicembre la stima include l'attesa fino al decollo.
+- **Mappa di riserva.** Se Google Maps non si carica, sia il tracker sia
+  Mercator usano le tessere Esri. Se la chiave viene rifiutata dopo il
+  caricamento, il sito ricarica l'intera pagina prima di cambiare mappa.
 - **Si gioca in 40 lingue.** Le versioni sono 46, perché alcune lingue
   hanno varianti: per esempio inglese britannico e americano, spagnolo
   di Spagna e dell'America Latina. Dal menu del villaggio ne puoi
-  scegliere 39, incluso il greco.
+  scegliere tutte e 46, incluso il greco.
   [Italiano](https://belda4.github.io/santa-tracker/) ·
   [English](https://belda4.github.io/santa-tracker/en/).
 - **In Code Boogie puoi cambiare musica.** Nella modalità libera, il menu
   in alto a destra ti fa scegliere tra tre velocità: Studio, Palco e
   Disco. Cambi tra un ballo e l'altro senza ricaricare la pagina e senza
   perdere i blocchi che hai messo.
-- **Il muto resta muto.** Se spegni l'audio, resta spento anche quando
-  cambi gioco o apri una nuova scheda.
+- **L'audio è ricordato nella stessa scheda.** La scelta vale anche
+  cambiando gioco. Una scheda nuova parte muta.
 - **Babbo Natale nel menu ride.** Tocca il Babbo Natale in basso a destra
   nel villaggio: ride con la faccia animata.
 - **Moduli per contribuire su GitHub.** Segnalazioni di problemi, proposte
@@ -192,19 +212,38 @@ Io ci ho aggiunto le cose qui sotto.
 - **Nomi delle lingue** — il menu della lingua ora mostra i nomi corretti,
   tra cui Bahasa Indonesia, Latviešu, Lietuvių, Slovenščina, Українська
   e മലയാളം.
-- **Fallback e librerie incluse** — `?fallback=1` apre il villaggio
-  rétro nei browser compatibili; gli altri mostrano la pagina di
-  aggiornamento. Il loader Firebase protegge la copia ricorsiva delle
-  proprietà e Klang interpreta alla lettera i nomi dei parametri URL.
+- **Villaggio rétro e controlli del browser** — `?fallback=1` manda a
+  `retro.html` nella lingua corrente. Senza JavaScript, ogni lingua porta
+  alla pagina di aggiornamento. Il sito si apre anche con la memoria del
+  browser bloccata.
 - **Dati del viaggio** — se Firebase restituisce un errore HTTP o una
-  risposta senza tappe, il tracker prova a caricare il percorso incluso
-  nel sito, con i nomi dei luoghi in italiano.
+  risposta senza tappe, il tracker prova in inglese, poi usa il percorso
+  incluso nel sito con i nomi dei luoghi in italiano.
 - **Su iPhone i giochi con l'inclinazione ora si muovono.** Sul sito
   ufficiale non succedeva: Safari lascia usare i sensori di movimento
   solo se la pagina chiede il permesso, e il sito di Google non lo chiede
   mai. Qui il permesso viene chiesto: tocchi «Consenti» e giochi come
-  Gumball Tilt e l'elfo volante rispondono a come inclini il telefono,
-  tenendolo in verticale.
+  Gumball Tilt e l'elfo volante rispondono a come inclini il telefono.
+  Gumball Tilt richiede lo schermo in orizzontale. Sui dispositivi touch,
+  Elf Glider e Penguin Dash aspettano un tocco prima di partire.
+  In Elf Glider puoi anche trascinare; se il permesso è negato, Penguin Dash
+  indica come usare i tasti freccia.
+- **Audio** — il primo tocco attiva il suono, il pulsante annuncia
+  l'azione corretta e un gioco aperto direttamente evita di caricare
+  l'audio del villaggio.
+- **Schermata Home e Dock** — il pulsante Installa risponde anche toccando
+  il testo o l'icona. Safari su Mac mostra «Aggiungi al Dock». Le versioni
+  installate navigano nello stesso ambito e ricordano la lingua scelta se
+  la memoria è disponibile. Santa's Canvas e Santa Selfie lasciano spazio
+  per l'indicatore Home. Serve ancora una connessione.
+- **Grafica dei giochi** — l'elfo rimane nell'area di gioco dopo la
+  rotazione; Penguin Dash usa la direzione corretta in orizzontale e non
+  chiede di ruotare lo schermo su desktop; i titoli lunghi di Code Boogie
+  in francese e russo hanno spazio nelle finestre piccole.
+- **Privacy e link** — i font sono serviti dal sito. Speed Sketch è stato
+  ritirato perché il servizio rifiutava i disegni. Il menu apre
+  l'[informativa privacy](PRIVACY.md) del progetto; i link obsoleti
+  all'app Android e a Santa Dive sono stati rimossi.
 - **Audio e tocchi funzionano meglio su iPhone.** I suoni partono quando
   devono, senza restare bloccati, e i tocchi sullo schermo rispondono
   come ci si aspetta.
@@ -263,9 +302,8 @@ Io ci ho aggiunto le cose qui sotto.
 ## About this project
 
 Unofficial community build, not made or endorsed by Google. Based on the
-open-source [google/santa-tracker-web](https://github.com/google/santa-tracker-web):
-all artwork, audio and original code are Google's; this repository adds the
-iOS fixes and improvements listed above.
+open-source [google/santa-tracker-web](https://github.com/google/santa-tracker-web).
+See [CHANGES.md](CHANGES.md) for modifications and attribution.
 
 ## License
 

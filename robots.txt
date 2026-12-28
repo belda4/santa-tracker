@@ -1,3 +1,4 @@
-Disallow: /upgrade.html
-Disallow: /cast.html
-Disallow: /error.html
+User-agent: *
+Disallow: /santa-tracker/upgrade.html
+Disallow: /santa-tracker/cast.html
+Disallow: /santa-tracker/error.html

@@ -14,8 +14,9 @@ not made or endorsed by Google.
 
 The site uses your browser's local storage only for functional settings, for
 example remembering that a notice was dismissed, which featured game was
-played, the mute setting, and cached tracker route data. This data stays in
-your browser and is not sent to the maintainer. You can delete it at any time
+played, the preferred language for the installed web app, and cached tracker
+route data. The mute setting is kept in session storage for the current tab.
+This data stays in your browser and is not sent to the maintainer. You can delete it at any time
 from your browser's site-data settings.
 
 ## External services
@@ -24,14 +25,19 @@ Some content is loaded from third parties, which receive your IP address and
 basic technical information (such as browser type) as part of serving it:
 
 - **GitHub Pages** hosts the site itself.
-- **Google Fonts** serves the Roboto, Lobster and Google Sans fonts.
-- **Google Maps** may load in the tracker map; if it is unavailable, map
+- **Google Maps** may load in the tracker and Mercator; if it is unavailable, map
   tiles are served by **Esri (ArcGIS)** instead.
+- **Google user content** (`lh5.googleusercontent.com`) serves place photos.
+- **Google Translate** (`translate.googleapis.com`) supplies spoken
+  translations on the Translations page.
+- **Google Cast** (`www.gstatic.com`, `ajax.googleapis.com`) supplies scripts
+  on the Cast page.
 - **Google/Firebase storage** (`firebasestorage.googleapis.com` and
   `santa-api.appspot.com`) serves Santa's route data, feed photos and videos
   from the original project.
 
-These requests are needed to display the site, its fonts, map and content.
+Fonts are served from the site itself. Speed Sketch was removed, so the site
+no longer sends drawings to `handwriting.googleapis.com`.
 The maintainer does not receive analytics about your visit.
 
 ---
@@ -53,8 +59,9 @@ fatta né approvata da Google.
 
 Il sito usa la memoria locale del browser solo per impostazioni funzionali,
 per esempio ricordare che un avviso è stato chiuso, quale gioco in evidenza è
-stato provato, l'impostazione del muto e i dati del percorso di Babbo Natale
-in cache. Questi dati restano nel tuo browser e non vengono inviati a chi
+stato provato, la lingua dell'app installata e i dati del percorso di Babbo
+Natale in cache. L'impostazione del muto è nella memoria di sessione della
+scheda corrente. Questi dati restano nel tuo browser e non vengono inviati a chi
 mantiene il sito. Puoi cancellarli in qualsiasi momento dalle impostazioni
 dei dati del sito del browser.
 
@@ -65,12 +72,18 @@ IP e informazioni tecniche di base (come il tipo di browser) per poterli
 fornire:
 
 - **GitHub Pages** ospita il sito.
-- **Google Fonts** fornisce i font Roboto, Lobster e Google Sans.
-- **Google Maps** può caricarsi nella mappa del tracker; se non è disponibile,
+- **Google Maps** può caricarsi nel tracker e in Mercator; se non è disponibile,
   le tessere della mappa sono fornite da **Esri (ArcGIS)**.
+- **Contenuti di utenti Google** (`lh5.googleusercontent.com`) fornisce le
+  foto dei luoghi.
+- **Google Translate** (`translate.googleapis.com`) fornisce le voci nella
+  pagina Translations.
+- **Google Cast** (`www.gstatic.com`, `ajax.googleapis.com`) fornisce script
+  nella pagina Cast.
 - **Google/Firebase storage** (`firebasestorage.googleapis.com` e
   `santa-api.appspot.com`) fornisce i dati del percorso, le foto del feed e i
   video del progetto originale.
 
-Queste richieste servono a mostrare il sito, i font, la mappa e i contenuti.
+I font sono serviti dal sito stesso. Speed Sketch è stato rimosso, quindi il
+sito non invia più disegni a `handwriting.googleapis.com`.
 Chi mantiene il sito non riceve statistiche sulla tua visita.

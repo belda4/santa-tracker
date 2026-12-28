@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta content="IE=edge" http-equiv="X-UA-Compatible"><meta content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" name="viewport"><title>精灵快递</title><link href="https://fonts.googleapis.com" rel="preconnect"><link href="https://fonts.gstatic.com" rel="preconnect" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Lobster&amp;display=swap" rel="stylesheet"><style>/**
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta content="IE=edge" http-equiv="X-UA-Compatible"><meta content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" name="viewport"><title>精灵快递</title><style>/**
  * Copyright 2020 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -352,7 +352,7 @@ button.ghost {
 .tune-copy-btn:hover {
   background: #1B69C1;
 }
-</style></head><body><div id="stage"><canvas aria-label="Elf Express" id="game" tabindex="-1"></canvas><button id="btnSkipTut" class="tut-skip-btn">跳过教程</button><div class="on screen" id="scrTitle"><div class="panel"><h1>精灵快递</h1><p class="sub">选择精灵</p><div class="elf-picker" id="elfPicker" aria-label="Pick your elf" role="radiogroup"></div><div><button id="btnStart">开始值班</button></div></div></div></div><p class="vis-hidden" aria-live="polite" id="sr" role="status"></p><script>
+</style><link rel="stylesheet" href="/santa-tracker/static/app/fonts/fonts.css"></head><body><div id="stage"><canvas aria-label="Elf Express" id="game" tabindex="-1"></canvas><button id="btnSkipTut" class="tut-skip-btn">跳过教程</button><div class="on screen" id="scrTitle"><div class="panel"><h1>精灵快递</h1><p class="sub">选择精灵</p><div class="elf-picker" id="elfPicker" aria-label="Pick your elf" role="radiogroup"></div><div><button id="btnStart">开始值班</button></div></div></div></div><p class="vis-hidden" aria-live="polite" id="sr" role="status"></p><script>
 (function() {
   var fallback = (location.search || '').match(/\bfallback=1\b/);
   var all = [true].map(function(i18n, i) {

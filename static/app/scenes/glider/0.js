@@ -1,3 +1,5 @@
+// Modified by belda4, 2026, from google/santa-tracker-web.
+import { startMotionGame } from '../../motion-start.js';
 import { s as sceneApi } from '../../_476cd1e2.js';
 import '../../_7108bf0d.js';
 var _globalExport;
@@ -760,26 +762,9 @@ var _globalExport;
     const handle = this.handle.bind(this);
     $(window).on("keydown.glider keyup.glider deviceorientation.glider devicemotion.glider", handle);
     $(window).on("blur.glider", () => this.clearInput_());
-    $(window).on("click.glider", this.ensureIosPermission_.bind(this));
     this.game.elem.css("touch-action", "none").on(
       "pointerdown.glider pointermove.glider pointerup.glider pointercancel.glider lostpointercapture.glider", handle
     );
-  };
-  e.Controls.prototype.ensureIosPermission_ = function () {
-    if (!this.game.isMobile || this.iosPermissionRequested_) return;
-    const sensors = [window.DeviceOrientationEvent, window.DeviceMotionEvent]
-      .filter(sensor => typeof sensor?.requestPermission === "function");
-    if (!sensors.length) return;
-    this.iosPermissionRequested_ = !0;
-    try {
-      const host = window.parent.santaApp;
-      const request = host?.requestTiltPermission
-        ? host.requestTiltPermission()
-        : Promise.all(sensors.map(sensor => sensor.requestPermission()));
-      request.catch(() => this.iosPermissionRequested_ = !1);
-    } catch (err) {
-      this.iosPermissionRequested_ = !1;
-    }
   };
   e.Controls.prototype.handle = function (a) {
     if (this.game.isPlaying) this["on" + a.type[0].toUpperCase() + a.type.slice(1)](a);
@@ -1100,7 +1085,9 @@ var _globalExport;
     c = this.velocity.x.value * b.PLAYER_MAX_SPEED * a;
     d = this.velocity.y.value * b.PLAYER_MAX_SPEED * a;
     this.shake += a;
-    this.setPos(this.x + c + Math.sin(3 * this.shake) * a, this.y + d + Math.sin(4 * this.shake) * a);
+    const x = this.x + c + Math.sin(3 * this.shake) * a;
+    const y = this.y + d + Math.sin(4 * this.shake) * a;
+    this.setPos(Math.max(0, Math.min(x, g)), Math.max(0, Math.min(y, f)));
     this.elem.css("transform", "translate3D(" + this.x + "em, " + this.y + "em, 0) rotate(" + this.velocity.y.value * b.PLAYER_MAX_ROTATION + "deg)");
     this.checkCollisions_();
   };
@@ -1330,6 +1317,7 @@ var _globalExport;
     for (a = 0; 20 > a; a++) e.Cloud.pool(this);
   };
   e.Game.prototype.start = function () {
+    this.gameStartTime = Date.now();
     this.restart();
     this.tutorial.start();
   };
@@ -1507,9 +1495,6 @@ var Game = _globalExport;
 sceneApi.preload.sounds('glider_load_sounds');
 sceneApi.preload.images('img/bg-mountains.svg', 'img/bg-tile-trees.svg', 'img/cloud.svg', 'img/hit-beam.svg', 'img/hit-box.svg', 'img/hit-fireworks-center.svg', 'img/hit-fireworks-spark.svg', 'img/hit-house-01.svg', 'img/hit-house-02.svg', 'img/hit-house-03.svg', 'img/hit-house-04.svg', 'img/hit-house-05.svg', 'img/hit-house-06.svg', 'img/hit-house-07.svg', 'img/hit-house-08.svg', 'img/hit-house-09.svg', 'img/hit-house-10.svg', 'img/hit-house-11.svg', 'img/hit-house-12.svg', 'img/hit-house-13.svg', 'img/hit-house-14.svg', 'img/hit-house-15.svg', 'img/hit-house-16.svg', 'img/hit-house-17.svg', 'img/hit-house-18.svg', 'img/hit-house-19.svg', 'img/hit-house-20.svg', 'img/hit-house-21.svg', 'img/hit-house-22.svg', 'img/hit-house-23.svg', 'img/hit-house-23.svg', 'img/hit-tree-1.svg', 'img/hit-tree-2.svg', 'img/logo.svg', 'img/orb-santa-back.svg', 'img/orb-santa-front.svg', 'img/orb-snow-back.svg', 'img/orb-snow-front.svg', 'img/orb-time-back.svg', 'img/orb-time-front.svg', 'img/pin-elf-glider.svg', 'img/points-100.svg', 'img/points-200.svg', 'img/points-300.svg', 'img/present-01.svg', 'img/present-02.svg', 'img/present-03.svg', 'img/present-04.svg', 'img/present-05.svg', 'img/present-06.svg', 'img/present-07.svg', 'img/present-08.svg', 'img/stars-tile.svg', 'img/treat-candy.svg');
 const game = new Game(document.getElementById('module-glider'));
-sceneApi.addEventListener('pause', ev => game.pause());
-sceneApi.addEventListener('resume', ev => game.resume());
-sceneApi.addEventListener('restart', ev => game.restart());
 sceneApi.config({
   pause: true,
   sound: [],
@@ -1517,6 +1502,9 @@ sceneApi.config({
   tiltStartPaused: false,
   keyboard: true
 });
-sceneApi.ready(async () => {
-  game.start();
+startMotionGame(sceneApi, game, async sensors => {
+  const host = window.parent.santaApp;
+  if (host?.requestTiltPermission) return host.requestTiltPermission();
+  const states = await Promise.all(sensors.map(sensor => sensor.requestPermission()));
+  return states.includes('granted') ? 'granted' : 'denied';
 });

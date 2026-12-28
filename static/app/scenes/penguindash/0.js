@@ -1,3 +1,5 @@
+// Modified by belda4, 2026, from google/santa-tracker-web.
+import { startMotionGame } from '../../motion-start.js';
 import { s as sceneApi } from '../../_476cd1e2.js';
 import '../../_7108bf0d.js';
 var _globalExport;
@@ -3888,8 +3890,8 @@ var _globalExport;
     const screenAngle = event.screenAngle ?? window.screen.orientation?.angle ?? window.orientation ?? 0;
     const angle = (screenAngle % 360 + 360) % 360;
     const rotation = angle * radians;
-    const horizontal = gx * Math.cos(rotation) - gy * Math.sin(rotation);
-    const vertical = gx * Math.sin(rotation) + gy * Math.cos(rotation);
+    const horizontal = gx * Math.cos(rotation) + gy * Math.sin(rotation);
+    const vertical = -gx * Math.sin(rotation) + gy * Math.cos(rotation);
     const x = Math.asin(Math.max(-1, Math.min(1, horizontal))) / radians;
     const y = Math.atan2(vertical, gz) / radians;
     this.latestTilt_ = {x, y, angle};
@@ -4160,30 +4162,15 @@ var _globalExport;
     this.levelUp = new c.shared.LevelUp(this, this.elem.find(".levelup"), this.elem.find(".levelup--number"));
     this.gameoverView = new c.shared.Gameover(this, this.elem.find(".gameover"));
     this.tutorial = new c.shared.Tutorial("device-tilt keys-arrows spacenav-arrows");
-    this.iosPermissionRequested_ = !1;
-    $(window).on("click.penguindash touchend.penguindash", this.ensureIosPermission_.bind(this));
     this.initGame = this.initGame.bind(this);
     this.initGame(!0);
-  };
-  c.Game.prototype.ensureIosPermission_ = function () {
-    if (!this.iosPermissionRequested_) {
-      var a = window.DeviceOrientationEvent;
-      if (a && "function" === typeof a.requestPermission) {
-        this.iosPermissionRequested_ = !0;
-        var b = this;
-        a.requestPermission().then(function (a) {
-          if ("granted" !== a) b.iosPermissionRequested_ = !1;
-        })["catch"](function () {
-          b.iosPermissionRequested_ = !1;
-        });
-      }
-    }
   };
   c.Game.prototype.start = function () {
     function a() {
       b.width && b.height || (window.dispatchEvent(new Event("resize")), window.requestAnimationFrame(a));
     }
     this.tutorial.start();
+    this.gameStartTime = Date.now();
     this.game.penguinPauseOnStart = !1;
     this.game.paused = !1;
     this.scoreboard.reset();
@@ -4271,9 +4258,6 @@ sceneApi.preload.sounds('pnd_load_sounds');
 sceneApi.preload.images('img/element-celebrate.png', 'img/element-coal1.png', 'img/element-coal2.png', 'img/element-coal3.png', 'img/element-finish.png', 'img/element-ice1-fat-shadow.png', 'img/element-ice1-fat.png', 'img/element-ice1-shadow.png', 'img/element-ice1.png', 'img/element-ice2-shadow.png', 'img/element-ice2.png', 'img/element-ice3-shadow.png', 'img/element-ice3.png', 'img/element-ice4-shadow.png', 'img/element-ice4.png', 'img/element-ice5-shadow.png', 'img/element-ice5.png', 'img/element-pole.png', 'img/element-present1.png', 'img/element-present2.png', 'img/element-present3.png', 'img/element-present4.png', 'img/element-present5.png', 'img/element-present6.png', 'img/element-presentStacked.png', 'img/element-snow1-fat.png', 'img/element-snow1-shadow.png', 'img/element-snow1.png', 'img/element-snow2-shadow.png', 'img/element-snow2.png', 'img/element-snow3-shadow.png', 'img/element-snow3.png', 'img/element-snow4-shadow.png', 'img/element-snow4.png', 'img/element-snow5-shadow.png', 'img/element-snow5.png', 'img/element-start.png', 'img/element-tree1.png', 'img/element-tree2.png', 'img/penguin-shadow.png', 'img/sprite-angels.png', 'img/sprite-duck.png', 'img/sprite-dust.png', 'img/sprite-green_elf.png', 'img/sprite-iceberg.png', 'img/sprite-orange_elf.png', 'img/sprite-penguin.png', 'img/sprite-sm_iceberg.png', 'img/sprite-snowman.png', 'img/sprite-walrus.png');
 const game = new Game(document.getElementById('module-penguindash'), './');
 sceneApi.preload.wait(game.startPromise);
-sceneApi.addEventListener('pause', ev => game.pause());
-sceneApi.addEventListener('resume', ev => game.resume());
-sceneApi.addEventListener('restart', ev => game.restart());
 sceneApi.addEventListener('calibrate-tilt', () => game.game.state.getCurrentState()?.calibrateTilt?.());
 sceneApi.config({
   pause: true,
@@ -4284,6 +4268,7 @@ sceneApi.config({
   tiltStartPaused: false,
   tiltCalibration: true
 });
-sceneApi.ready(async () => {
-  game.start();
+startMotionGame(sceneApi, game, sensors => {
+  const sensor = sensors.includes(window.DeviceOrientationEvent) ? window.DeviceOrientationEvent : sensors[0];
+  return sensor.requestPermission();
 });

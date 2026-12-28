@@ -1,4 +1,5 @@
-import { TRACKER_FLIGHT_DURATION, trackerElapsed, trackerTakeoff } from '../../tracker-clock.js';
+// Modified by belda4, 2026, from google/santa-tracker-web.
+import { TRACKER_FLIGHT_DURATION, trackerElapsed, trackerTakeoff, trackerWaitUntilTakeoff } from '../../tracker-clock.js';
 import { s as sceneApi } from '../../_476cd1e2.js';
 import { L as LitElement, h as html, i as ifDefined } from '../../_cede45dd.js';
 import { p as prepareAsset, s as scenesWithColor } from "../../_bc2ed2ba_hi.js";
@@ -310,13 +311,13 @@ async function fetchRoute(url, year = trackerYear) {
   } catch (e) {
     console.warn('failed to fetch route', langUrl, e);
     try {
-      destinations = await destinationsFor(localFallbackUrl);
+      destinations = await destinationsFor(fallbackUrl);
     } catch (e2) {
-      console.warn('failed to fetch local fallback', localFallbackUrl, e2);
+      console.warn('failed to fetch English fallback', fallbackUrl, e2);
       try {
-        destinations = await destinationsFor(fallbackUrl);
+        destinations = await destinationsFor(localFallbackUrl);
       } catch (e3) {
-        console.warn('failed to fetch fallback', fallbackUrl, e3);
+        console.warn('failed to fetch local fallback', localFallbackUrl, e3);
         window.gtag('event', 'tracker', {
           action: 'failure',
           label: 'destinations'
@@ -5250,7 +5251,7 @@ class ModvilTrackerElement extends LitElement {
         </div>
       </div>
       <modvil-tracker-feed .stops=${this._stops}></modvil-tracker-feed>
-      <modvil-tracker-stats .details=${this._details} .arrivalTime=${this._closestArrival - this.now}></modvil-tracker-stats>
+      <modvil-tracker-stats .details=${this._details} .arrivalTime=${this._closestArrival - this.now + (this.trackerOffset === null ? trackerWaitUntilTakeoff(Date.now()) : 0)}></modvil-tracker-stats>
       <modvil-tracker-photos .destination=${destination}></modvil-tracker-photos>
     </div>
   </div>

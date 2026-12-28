@@ -3,10 +3,20 @@ import { test } from 'node:test';
 import {
   TRACKER_FLIGHT_DURATION,
   trackerElapsed,
-  trackerTakeoff
+  trackerTakeoff,
+  trackerWaitUntilTakeoff
 } from '../static/app/tracker-clock.js';
 
 const hour = 60 * 60 * 1000;
+
+test('includes the remaining Christmas Eve wait only before takeoff', () => {
+  const midnight = Date.UTC(2026, 11, 24);
+  assert.equal(trackerWaitUntilTakeoff(midnight - 1), 0);
+  assert.equal(trackerWaitUntilTakeoff(midnight + hour / 2), 9.5 * hour);
+  assert.equal(trackerWaitUntilTakeoff(midnight + 9.5 * hour), hour / 2);
+  assert.equal(trackerWaitUntilTakeoff(midnight + 10 * hour), 0);
+  assert.equal(trackerWaitUntilTakeoff(midnight + 20 * hour), 0);
+});
 
 test('holds Santa at the North Pole until the Christmas Eve takeoff in UTC', () => {
   assert.equal(trackerElapsed(Date.UTC(2026, 11, 24)), 0);
