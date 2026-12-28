@@ -78,15 +78,18 @@ class Joystick {
     const radius = rect.width * 0.30;
     const length = Math.hypot(x, y);
     const scale = Math.min(1, radius / length);
-    const strength = length <= 5 ? 0 : scale / radius;
-    this.x = x * strength;
-    this.y = y * strength;
+    const deadZone = radius * 0.25;
+    const travel = Math.max(0, (Math.min(length, radius) - deadZone) / (radius - deadZone));
+    this.speed = travel ** 2;
+    this.x = travel > 0 ? x / length : 0;
+    this.y = travel > 0 ? y / length : 0;
     this.knob.style.transform = `translate(-50%, -50%) translate(${x * scale}px, ${y * scale}px)`;
   }
 
   reset() {
     this.x = 0;
     this.y = 0;
+    this.speed = 0;
     this.knob.style.transform = 'translate(-50%, -50%)';
     const pointerId = this.pointerId;
     this.pointerId = null;
@@ -128,7 +131,8 @@ export class Controls {
         left: Math.max(0, -joystick.x),
         right: Math.max(0, joystick.x),
         up: Math.max(0, -joystick.y),
-        down: Math.max(0, joystick.y)
+        down: Math.max(0, joystick.y),
+        speed: joystick.speed
       };
     }
     const left = Number(this.isKeyControlActive(player.controls.left));

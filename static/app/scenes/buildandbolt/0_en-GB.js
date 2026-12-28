@@ -3428,7 +3428,8 @@ var _globalExport;
           left: z,
           right: A,
           up: w,
-          down: r
+          down: r,
+          speed: joystickSpeed
         } = k.ControlsManager.getMovementDirections(this);
       let n = b,
         t = c;
@@ -3439,6 +3440,14 @@ var _globalExport;
       w ? (this.velocity.y = Math.max(-h * n, this.velocity.y - m * w * n), w > l && 0 > this.velocity.y && (this.setDirection("back"), u.push("back"))) : 0 > this.velocity.y && (this.velocity.y = Math.min(0, this.velocity.y + m * t), this.isDecelerating = !0, k.ControlsManager.isTouch && !this.recentlyBumped && (this.velocity.y = 0));
       r ? (this.velocity.y = Math.min(h * n, this.velocity.y + m * r * n), r > l && 0 < this.velocity.y && (this.setDirection("front"), u.push("front"))) : 0 < this.velocity.y && (this.velocity.y = Math.max(0, this.velocity.y - m * t), this.isDecelerating = !0, k.ControlsManager.isTouch && !this.recentlyBumped && (this.velocity.y = 0));
       this.setDiagonalDirections(u);
+      if (joystickSpeed !== undefined && !this.recentlyBumped) {
+        const speed = Math.hypot(this.velocity.x, this.velocity.y);
+        const maxSpeed = h * n * joystickSpeed;
+        if (speed > maxSpeed) {
+          this.velocity.x *= maxSpeed / speed;
+          this.velocity.y *= maxSpeed / speed;
+        }
+      }
       this.platform ? (this.platformOffset.x += this.velocity.x * a, this.platformOffset.y += this.velocity.y * a) : (this.position.x = Math.min(q.WIDTH - 1, Math.max(0, this.position.x + this.velocity.x * a)), this.position.y = Math.min(q.HEIGHT - 1, Math.max(0, this.position.y + this.velocity.y * a)));
       this.platform && (this.position.x = this.platform.position.x + this.platformOffset.x, this.position.y = this.platform.position.y + this.platformOffset.y, this.platformOffset.x > this.platform.config.width || -1 > this.platformOffset.x || this.platformOffset.y > this.platform.config.height || -1 > this.platformOffset.y) && (this.platform = null);
       k.Board.followPlayer && k.Board.updateBoardPosition(this.position);
