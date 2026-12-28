@@ -45,7 +45,7 @@ I contributi sono benvenuti, in italiano o in inglese.
 
 ## Segnalare un problema
 
-Apri una issue e dicci:
+Apri una issue e dimmi:
 
 - quale gioco o pagina ha il problema (un link aiuta moltissimo);
 - cosa ti aspettavi e cosa è successo invece;
