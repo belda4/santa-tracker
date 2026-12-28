@@ -1756,27 +1756,27 @@ class SantaCardNavElement extends LitElement {
     <option value="fr-CA">Français (Canada)</option>
     <option value="hi">हिन्दी</option>
     <option value="hr">Hrvatski</option>
-    <option value="id">Indonesia</option>
+    <option value="id">Bahasa Indonesia</option>
     <option value="it">Italiano</option>
     <option value="ko">한국어</option>
     <option value="ja">日本語</option>
-    <option value="lv">Latvijas</option>
-    <option value="lt">Lietuvos</option>
+    <option value="lv">Latviešu</option>
+    <option value="lt">Lietuvių</option>
     <option value="no">Norsk</option>
     <option value="pl">Polski</option>
     <option value="pt-BR">Português (Brasil)</option>
     <option value="pt-PT">Português (Portugal)</option>
     <option value="ru">Русский</option>
     <option value="ro">Română</option>
-    <option value="sl">Slovenija</option>
+    <option value="sl">Slovenščina</option>
     <option value="sv">Svenska</option>
     <option value="tl">Tagalog</option>
     <option value="vi">Tiếng Việt</option>
     <option value="fi">Suomi</option>
     <option value="bg">Български</option>
-    <option value="uk">Український</option>
+    <option value="uk">Українська</option>
     <option value="ta">தமிழ்</option>
-    <option value="ml">മലയാളം </option>
+    <option value="ml">മലയാളം</option>
     <option value="th">ภาษาไทย</option>
   </select>
   <h3><label id="language-label" for="language">${"J\u0119zyk"}</label>: <span></span></h3>

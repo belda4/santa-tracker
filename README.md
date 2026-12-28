@@ -55,6 +55,9 @@ this build adds the following.
   selector have accessible names. Escape closes the menu and returns
   focus to its button. Fixed the Build & Bolt thumbnail, game image
   preloads, and the Penguin Dash recalibration icon.
+- **Language names** — the language menu now shows proper native names,
+  including Bahasa Indonesia, Latviešu, Lietuvių, Slovenščina, Українська
+  and മലയാളം.
 - **Fallback and bundled libraries** — `?fallback=1` opens the retro
   village on supported browsers; unsupported browsers get the upgrade
   page. The Firebase loader guards recursive property copies, and Klang
@@ -186,6 +189,9 @@ Io ci ho aggiunto le cose qui sotto.
   e riporta il focus sul pulsante. Corretti la miniatura della Fabbrica
   superveloce, i precaricamenti delle immagini e l'icona di ricalibrazione
   di Penguin Dash.
+- **Nomi delle lingue** — il menu della lingua ora mostra i nomi corretti,
+  tra cui Bahasa Indonesia, Latviešu, Lietuvių, Slovenščina, Українська
+  e മലയാളം.
 - **Fallback e librerie incluse** — `?fallback=1` apre il villaggio
   rétro nei browser compatibili; gli altri mostrano la pagina di
   aggiornamento. Il loader Firebase protegge la copia ricorsiva delle
