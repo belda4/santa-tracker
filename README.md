@@ -137,9 +137,10 @@ place photos contributed by Google Maps users.
 - **Jam Band** — drummer loop offset fixed.
 - **Fonts restored** — Lobster and Roboto load where the original build
   was missing them (for example in Matching and Gumball).
-- **No analytics, no cookie banner.** Google Analytics was removed from
-  every page; see [PRIVACY.md](PRIVACY.md) for what external services
-  (such as Google Maps in the tracker) are still contacted.
+- **No Google Analytics, no cookie banner.** Visits are counted with
+  GoatCounter, which sets no cookies and stores no personal data; see
+  [PRIVACY.md](PRIVACY.md) for what external services (such as Google Maps
+  in the tracker) are still contacted.
 
 | Gumball Tilt | Elf Glider |
 |---|---|
@@ -296,10 +297,10 @@ progetto e foto dei luoghi caricate dagli utenti di Google Maps.
   sfasato rispetto agli altri strumenti.
 - **I caratteri di scrittura si vedono ovunque.** In alcuni giochi, come
   Matching e Gumball, mancavano e il testo usciva con caratteri anonimi.
-- **Nessun tracciamento dei visitatori.** Ho tolto Google Analytics da
-  tutte le pagine, quindi non serve nessun banner per i cookie. In
-  [PRIVACY.md](PRIVACY.md) è scritto quali servizi esterni vengono ancora
-  contattati, per esempio Google Maps per la mappa del viaggio.
+- **Niente Google Analytics, nessun banner per i cookie.** Le visite sono
+  contate con GoatCounter, che non usa cookie e non salva dati personali.
+  In [PRIVACY.md](PRIVACY.md) è scritto quali servizi esterni vengono
+  ancora contattati, per esempio Google Maps per la mappa del viaggio.
 
 ---
 

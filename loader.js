@@ -1,4 +1,13 @@
 // Modified by belda4, 2026, from google/santa-tracker-web.
+// Visit counting with GoatCounter: no cookies, no personal data stored.
+// See PRIVACY.md. Honours the browser's Do Not Track setting.
+if (navigator.doNotTrack !== '1') {
+  const gc = document.createElement('script');
+  gc.async = true;
+  gc.src = '//gc.zgo.at/count.js';
+  gc.dataset.goatcounter = 'https://belda4.goatcounter.com/count';
+  document.head.append(gc);
+}
 ;(function(){
 const page = location.pathname.split('/').pop();
 if (['speedsketch.html', 'dashboard.html', 'demoscene.html', 'routedev.html'].includes(page)) {

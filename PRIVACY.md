@@ -6,7 +6,12 @@ not made or endorsed by Google.
 
 ## What this site does not do
 
-- No Google Analytics or other analytics/trackers.
+- No Google Analytics and no advertising or profiling trackers. Visits are
+  counted with [GoatCounter](https://www.goatcounter.com/), which sets no
+  cookies and stores no personal data: it records the page visited, the
+  referring site, browser and country in aggregate, and keeps your IP address
+  only in memory for up to 8 hours to tell visits apart. It honours your
+  browser's Do Not Track setting.
 - No advertising or profiling cookies.
 - No accounts, no sign-up, and no personal data is collected by the maintainer.
 
@@ -38,7 +43,8 @@ basic technical information (such as browser type) as part of serving it:
 
 Fonts are served from the site itself. Speed Sketch was removed, so the site
 no longer sends drawings to `handwriting.googleapis.com`.
-The maintainer does not receive analytics about your visit.
+The maintainer receives only aggregate visit counts from GoatCounter, never
+anything that identifies you.
 
 ---
 
@@ -50,7 +56,13 @@ fatta né approvata da Google.
 
 ## Cosa questo sito non fa
 
-- Niente Google Analytics né altri sistemi di tracciamento.
+- Niente Google Analytics e niente tracciamento pubblicitario o di
+  profilazione. Le visite sono contate con
+  [GoatCounter](https://www.goatcounter.com/), che non usa cookie e non
+  salva dati personali: registra la pagina visitata, il sito di provenienza,
+  browser e Paese in forma aggregata, e tiene il tuo indirizzo IP solo in
+  memoria per massimo 8 ore per distinguere le visite. Rispetta
+  l'impostazione «Non tracciare» del browser.
 - Niente cookie pubblicitari o di profilazione.
 - Niente account, niente registrazione e nessun dato personale raccolto da chi
   mantiene il sito.
@@ -86,4 +98,5 @@ fornire:
 
 I font sono serviti dal sito stesso. Speed Sketch è stato rimosso, quindi il
 sito non invia più disegni a `handwriting.googleapis.com`.
-Chi mantiene il sito non riceve statistiche sulla tua visita.
+Chi mantiene il sito riceve da GoatCounter solo conteggi aggregati delle
+visite, mai qualcosa che ti identifichi.
