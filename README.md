@@ -111,87 +111,93 @@ this build adds the following.
 
 ## Cosa ho aggiunto
 
-È una build non ufficiale basata sul progetto open source di Google
-[google/santa-tracker-web](https://github.com/google/santa-tracker-web):
-disegni, audio e codice originale sono di Google. Sopra l'originale,
-questa versione aggiunge quanto segue.
+Questa è una versione non ufficiale del Santa Tracker di Google.
+Disegni, musiche e codice di partenza sono di Google, che li ha pubblicati
+come progetto aperto a tutti:
+[google/santa-tracker-web](https://github.com/google/santa-tracker-web).
+Io ci ho aggiunto le cose qui sotto.
 
-- **Babbo Natale consegna tutto l'anno** — il tracker dal vivo è attivo
-  di default, non solo il 24 dicembre.
-- **Un unico viaggio continuo** — la posizione di Babbo Natale viene
-  dall'orologio vero, su un ciclo di 25 ore. Ogni 24 dicembre il tracker
-  si riallinea a mezzanotte UTC e Babbo Natale aspetta al Polo Nord
-  fino alla partenza alle 10:00 UTC. Tutti vedono la stessa fase del
-  viaggio, anche lasciando aperta la pagina tra un ciclo e l'altro.
-- **Stime di arrivo nella lingua scelta** — le mezze ore sono scritte
-  per esteso, per esempio «tra circa due ore e mezza».
-- **Mappa di riserva** — se la quota o la chiave di Google Maps smette di
-  funzionare, il tracker passa in silenzio a una mappa gratuita invece
-  di rompersi.
-- **40 lingue, 46 versioni localizzate** — 38 sono selezionabili dal menu
-  del villaggio, incluse varianti regionali come l'inglese del Regno Unito
-  e il francese del Canada.
+- **Babbo Natale si può seguire tutto l'anno.** Sul sito ufficiale il
+  viaggio si vede solo il 24 dicembre. Qui la mappa con Babbo Natale in
+  viaggio è sempre attiva.
+- **Il viaggio non si ferma mai.** Babbo Natale si muove in base all'ora
+  vera, con un giro completo che dura 25 ore. Il 24 dicembre tutto riparte
+  da capo: a mezzanotte, ora di Greenwich, Babbo Natale è fermo al Polo
+  Nord e parte alle 10 del mattino, sempre ora di Greenwich. Chiunque
+  apra la pagina, in qualsiasi momento, vede Babbo Natale nello stesso
+  punto del viaggio.
+- **L'orario di arrivo è scritto a parole.** Invece di un numero freddo,
+  leggi per esempio «arriva tra circa due ore e mezza», nella lingua che
+  hai scelto.
+- **Se la mappa di Google si blocca, ne subentra un'altra.** La mappa del
+  viaggio usa Google Maps. Se Google Maps smette di rispondere, il sito
+  passa da solo a una mappa gratuita e continua a funzionare.
+- **Si gioca in 40 lingue.** Le versioni sono 46, perché alcune lingue
+  hanno varianti: per esempio inglese britannico e americano, spagnolo
+  di Spagna e dell'America Latina. Dal menu del villaggio ne puoi
+  scegliere 38.
   [Italiano](https://belda4.github.io/santa-tracker/) ·
   [English](https://belda4.github.io/santa-tracker/en/).
-- **Scelta della musica in Code Boogie** — in Freestyle, il menu in alto
-  a destra permette di scegliere tra Studio (120 BPM), Palco (130 BPM)
-  e Disco (140 BPM) tra un ballo e l'altro, senza ricaricare né perdere
-  i blocchi.
-- **Muto ricordato** — l'impostazione di muto resta tra giochi e schede.
-- **Babbo Natale nel menu ride** — tocca il Babbo Natale in basso a
-  destra nel villaggio e fa ho-ho-ho con la faccia animata.
+- **In Code Boogie puoi cambiare musica.** Nella modalità libera, il menu
+  in alto a destra ti fa scegliere tra tre velocità: Studio, Palco e
+  Disco. Cambi tra un ballo e l'altro senza ricaricare la pagina e senza
+  perdere i blocchi che hai messo.
+- **Il muto resta muto.** Se spegni l'audio, resta spento anche quando
+  cambi gioco o apri una nuova scheda.
+- **Babbo Natale nel menu ride.** Tocca il Babbo Natale in basso a destra
+  nel villaggio: ride con la faccia animata.
 
 ## Cosa ho corretto
 
-- **Inclinazione che funziona davvero** — Safari consegna i dati di
-  movimento e orientamento solo dopo che la pagina chiede il permesso con
-  `DeviceOrientationEvent.requestPermission()`, e il sito ufficiale non
-  lo chiede mai, quindi su iPhone i giochi con l'inclinazione non si
-  muovevano. Qui il permesso viene chiesto: tocca **Consenti** e Gumball
-  Tilt, l'elfo volante e gli altri giochi di movimento rispondono
-  all'inclinazione, in verticale.
-- **Correzioni ad audio, touch e orientamento** in tutto il villaggio,
-  compreso lo sblocco globale dell'audio Web così i suoni partono in modo
-  affidabile su iOS.
-- **Video tutorial dentro il gioco** — su Safari per iPhone si avviano
-  senza audio e si chiudono con un tocco.
-- **Scorrimento verticale su mobile** — nel villaggio, un gesto con un dito
-  fa scorrere la pagina solo in verticale, anche partendo dalla mappa.
-- **Audio alla chiusura della scheda** — il sito azzera subito l'audio
-  quando Safari chiude o lascia la pagina, senza aspettare una dissolvenza.
-- **Contatore di gioco** — tempo e punteggio sono in alto a destra, così il
-  centro dell'area di gioco resta libero.
-- **Elfo volante (Elf Glider)** — parte subito, con una visuale più ampia
-  su telefono e computer. Usa le frecce, trascina o inclina il telefono
-  dopo aver consentito l'accesso al movimento. Tocca o premi la barra
-  spaziatrice per lanciare un regalo. L'inclinazione si calibra a inizio
-  partita; i regali nei camini vengono registrati in modo affidabile
-  (controllo sulla bocca visibile del camino), caramelle e tempo raccolti
-  pari all'elfo che vedi, e audio che si spegne pulito quando chiudi o
-  cambi scheda. L'area di gioco parte sotto la barra dei comandi, così gli
-  oggetti da raccogliere in alto restano visibili.
-- **[La danza del codice (Code Boogie)](https://belda4.github.io/santa-tracker/codeboogie.html)**
-  — la spaccata dura due battute alla velocità degli altri passi, così
-  l'elfo torna in piedi prima del passo successivo.
-- **Mercator** — trascina la mappa, anche sopra uno Stato già piazzato, per
-  raggiungere i pezzi rimanenti.
-- **Penguin Dash** — il gioco parte subito e il mare animato resta dentro il
-  gioco su iPhone. Il pinguino risponde a inclinazioni più piccole, cambia
-  direzione più in fretta e rallenta quando riporti il telefono al centro.
-  I comandi a inclinazione si centrano automaticamente all'avvio o alla
-  ripresa. Per impostare il centro in pausa, tieni il telefono nella
-  posizione desiderata e tocca il mirino: la spunta conferma la
-  calibrazione. I comandi di pausa evitano lo zoom accidentale da doppio
-  tocco su iPhone.
-- **Gumball Tilt** — il piccolo elfo sul tubo in alto sbatte le palpebre,
-  si gira e guarda la tua partita, e la scena è abbastanza alta da non
-  tagliarlo su iPhone.
-- **Jam Band** — corretto lo sfasamento del loop del batterista.
-- **Font ripristinati** — Lobster e Roboto si caricano dove la build
-  originale li perdeva (per esempio in Matching e in Gumball).
-- **Niente analytics, niente banner cookie.** Google Analytics è stato
-  rimosso da tutte le pagine; in [PRIVACY.md](PRIVACY.md) c'è quali
-  servizi esterni (come Google Maps nel tracker) vengono ancora contattati.
+- **Su iPhone i giochi con l'inclinazione ora si muovono.** Sul sito
+  ufficiale non succedeva: Safari lascia usare i sensori di movimento
+  solo se la pagina chiede il permesso, e il sito di Google non lo chiede
+  mai. Qui il permesso viene chiesto: tocchi «Consenti» e giochi come
+  Gumball Tilt e l'elfo volante rispondono a come inclini il telefono,
+  tenendolo in verticale.
+- **Audio e tocchi funzionano meglio su iPhone.** I suoni partono quando
+  devono, senza restare bloccati, e i tocchi sullo schermo rispondono
+  come ci si aspetta.
+- **I video che spiegano i giochi si guardano dentro il gioco.** Su
+  iPhone partono senza audio e si chiudono con un tocco, senza uscire
+  dalla pagina.
+- **Nel villaggio la pagina scorre solo in verticale.** Anche se inizi a
+  trascinare con il dito sopra la mappa, la pagina non si sposta di lato.
+- **Quando chiudi la scheda, l'audio si spegne subito.** Niente musica
+  che continua a suonare per qualche secondo dopo che sei uscito.
+- **Punteggio e tempo stanno in alto a destra.** Così il centro dello
+  schermo resta libero per giocare.
+- **L'elfo volante è più comodo e più giusto.** La partita parte subito e
+  si vede più campo di gioco. Guida l'elfo con le frecce, trascinando con
+  il dito o inclinando il telefono; tocca lo schermo per lanciare un
+  regalo. L'inclinazione si regola da sola a inizio partita. Se un regalo
+  entra in un camino, conta davvero; caramelle e secondi extra si
+  raccolgono quando l'elfo li tocca per davvero. In alto, la barra dei
+  comandi non copre più gli oggetti da raccogliere.
+- **In Code Boogie la spaccata ha il tempo giusto.** Prima l'elfo restava
+  a terra troppo a lungo e perdeva il passo successivo. Ora la spaccata
+  dura quanto gli altri passi e l'elfo si rialza in tempo.
+  [Prova Code Boogie](https://belda4.github.io/santa-tracker/codeboogie.html)
+- **In Mercator puoi trascinare la mappa ovunque.** Anche partendo da uno
+  Stato già messo al suo posto, così arrivi ai pezzi che mancano.
+- **Penguin Dash risponde meglio all'inclinazione.** La partita parte
+  subito e il mare animato resta dentro lo schermo. Basta inclinare poco
+  per sterzare, il pinguino cambia direzione in fretta e rallenta quando
+  rimetti il telefono dritto. La posizione dritta si imposta da sola a
+  inizio partita; se vuoi cambiarla, metti in pausa, tieni il telefono
+  come preferisci e tocca il mirino. In pausa, il doppio tocco non fa più
+  zoom per sbaglio.
+- **In Gumball Tilt l'elfo in alto si vede tutto.** Sbatte le palpebre, si
+  gira e guarda la partita, e su iPhone non viene più tagliato fuori
+  dallo schermo.
+- **In Jam Band il batterista è a tempo.** Prima il suo giro musicale era
+  sfasato rispetto agli altri strumenti.
+- **I caratteri di scrittura si vedono ovunque.** In alcuni giochi, come
+  Matching e Gumball, mancavano e il testo usciva con caratteri anonimi.
+- **Nessun tracciamento dei visitatori.** Ho tolto Google Analytics da
+  tutte le pagine, quindi non serve nessun banner per i cookie. In
+  [PRIVACY.md](PRIVACY.md) è scritto quali servizi esterni vengono ancora
+  contattati, per esempio Google Maps per la mappa del viaggio.
 
 ---
 
