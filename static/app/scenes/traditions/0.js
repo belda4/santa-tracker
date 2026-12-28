@@ -9,6 +9,7 @@ var _globalExport;
       this.el_ = a;
       this.allTraditions_ = a.querySelector("#traditions-all");
       this.image_ = this.el_.querySelector("#tradition-img");
+      this.image_.style.pointerEvents = "none";
       this.currentId_ = "";
       this.markers_ = {};
       this.setup();
@@ -17,11 +18,10 @@ var _globalExport;
         zoom: 1,
         disableDefaultUI: !0,
         scrollwheel: !1,
-        draggable: !1,
+        gestureHandling: "greedy",
         disableDoubleClickZoom: !0,
         backgroundColor: c.Traditions.WATER_COLOR_,
-        styles: b,
-        draggableCursor: "default"
+        styles: b
       });
       this.markerBounds_ = new google.maps.LatLngBounds();
       this.addCountryMarkers_();

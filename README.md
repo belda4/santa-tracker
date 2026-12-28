@@ -80,6 +80,9 @@ place photos contributed by Google Maps users.
   action correctly, and opening a game directly skips village sound preloads.
 - **Snowbox** — pinching to zoom is silent, including at the zoom limits.
   The + and − buttons still play their usual sounds.
+- **Build & Bolt** — choose one or two players before starting. On touch
+  screens, each player steers with their own joystick.
+- **Holiday Traditions** — drag the map with a finger, mouse or trackpad.
 - **Home Screen and Dock** — the install button responds to its text and
   icon. Safari on Mac shows Add to Dock instructions. Installed versions
   share the same navigation scope and remember the chosen language when
@@ -236,6 +239,9 @@ progetto e foto dei luoghi caricate dagli utenti di Google Maps.
   l'audio del villaggio.
 - **Snowbox** — lo zoom a due dita è silenzioso, anche quando raggiunge
   il limite. I pulsanti + e − mantengono i loro suoni.
+- **La fabbrica superveloce** — scegli uno o due giocatori prima di iniziare.
+  Sugli schermi touch ogni giocatore muove il suo elfo con un joystick.
+- **Tradizioni natalizie** — trascina la mappa con un dito, il mouse o il trackpad.
 - **Schermata Home e Dock** — il pulsante Installa risponde anche toccando
   il testo o l'icona. Safari su Mac mostra «Aggiungi al Dock». Le versioni
   installate navigano nello stesso ambito e ricordano la lingua scelta se

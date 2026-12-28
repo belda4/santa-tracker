@@ -1,6 +1,7 @@
 import { s as sceneApi } from '../../_476cd1e2.js';
 import { p as prepareAnimation } from '../../_36ce2a0a.js';
 import '../../_7108bf0d.js';
+import { Controls } from './controls.js';
 var _globalExport;
 (function () {
   var d = {
@@ -2297,7 +2298,9 @@ var _globalExport;
         return !a || "finished" === a.playState;
       },
       get touchEnabled() {
-        return "standalone" in navigator || window.matchMedia("(pointer: coarse)").matches ? !0 : window.matchMedia("(pointer: fine)").matches ? !1 : "ontouchstart" in window || window.DocumentTouch && document instanceof window.DocumentTouch;
+        if (window.matchMedia("(pointer: coarse)").matches) return true;
+        if (window.matchMedia("(pointer: fine)").matches) return false;
+        return navigator.maxTouchPoints > 0 || "ontouchstart" in window;
       },
       SmartValue: a
     };
@@ -2312,8 +2315,9 @@ var _globalExport;
       this.cells = [...Array(d.GRID_DIMENSIONS.WIDTH)].map(() => [...Array(d.GRID_DIMENSIONS.HEIGHT)].map(() => []));
       this.scale = 1;
     }
-    init(a) {
+    init(a, followPlayer) {
       this.context = a;
+      this.followPlayer = followPlayer;
       this.context.style.height = `${this.height}px`;
       this.context.style.width = `${this.width}px`;
       d.DEBUG && this.initDebugView();
@@ -2327,7 +2331,8 @@ var _globalExport;
       this.scale = Math.min(Math.min(this.context.offsetHeight * window.innerWidth / this.width, window.innerHeight - 2 * this.paddingTop) * this.ratio, window.innerWidth - window.innerWidth * this.paddingLeft / 100) / this.context.offsetWidth;
       this.context.style.left = "50%";
       this.context.style.top = "50%";
-      k.shared.utils.touchEnabled ? (this.scale += d.ZOOM_TOUCH_DEVICE, this.context.style.transform = `scale(${this.scale.toFixed(2)}) translate(-50%, -50%) translateY(${this.paddingTop}px)`) : this.context.style.transform = `scale(${this.scale.toFixed(2)}) translate(-50%, -50%)`;
+      if (this.followPlayer) this.scale += d.ZOOM_TOUCH_DEVICE;
+      this.context.style.transform = `scale(${this.scale.toFixed(2)}) translate(-50%, -50%)`;
     }
     updateBoardPosition(a) {
       const b = -(a.x - this.context.offsetWidth / 2 / d.GRID_DIMENSIONS.UNIT_SIZE) * d.GRID_DIMENSIONS.UNIT_SIZE;
@@ -2391,20 +2396,6 @@ var _globalExport;
   var y = {
     gridToPixelValue: function (a) {
       return a * d.GRID_DIMENSIONS.UNIT_SIZE;
-    },
-    pixelToGridPosition: function (a, b) {
-      var c = a.getBoundingClientRect();
-      a = (b.x - c.left) / c.width * d.GRID_DIMENSIONS.WIDTH;
-      b = (b.y - c.top) / c.height * d.GRID_DIMENSIONS.HEIGHT;
-      ({
-        GRID_DIMENSIONS: c
-      } = d);
-      a = Math.max(0, Math.min(c.WIDTH, a));
-      b = Math.max(0, Math.min(c.HEIGHT, b));
-      return {
-        x: a,
-        y: b
-      };
     },
     renderAtGridLocation: function (a, b, c, e = !1) {
       a.style.transform = e ? `translate3d(${y.gridToPixelValue(b)}px, ${y.gridToPixelValue(c)}px, 0) scaleX(-1)` : `translate3d(${y.gridToPixelValue(b)}px, ${y.gridToPixelValue(c)}px, 0)`;
@@ -2477,102 +2468,7 @@ var _globalExport;
       a.textContent = "";
     }
   };
-  class B {
-    init(a, b) {
-      this.tutorial_ = a.tutorial;
-      k.shared.utils.touchEnabled ? (this.domCursorTouch = document.querySelector("[data-cursor-touch]"), this.domCursorTouch.classList.add("touch-device"), this.isTouch = !0, this.currentTouchId = null, b.addEventListener("touchstart", this.onTouchStart.bind(this)), b.addEventListener("touchend", this.onTouchEnd.bind(this))) : (this.trackedKeys = {}, window.addEventListener("keydown", this.onKeyDown.bind(this)), window.addEventListener("keyup", this.onKeyUp.bind(this)), window.addEventListener("blur", this.onBlur.bind(this)));
-    }
-    onKeyDown(a) {
-      this.trackedKeys[a.code] = !0;
-    }
-    onKeyUp(a) {
-      this.trackedKeys[a.code] = !1;
-    }
-    onBlur() {
-      this.trackedKeys = {};
-    }
-    isKeyControlActive(a) {
-      for (const b of a) if (this.trackedKeys[b]) return !0;
-      return !1;
-    }
-    onTouchStart(a) {
-      this.currentTouchId = a.changedTouches[0].identifier;
-    }
-    onTouchEnd(a) {
-      if (a = this.getCurrentTouch(a)) this.currentTouchId = a.identifier, this.currentTouchPosition = y.pixelToGridPosition(k.Board.context, {
-        x: a.clientX,
-        y: a.clientY
-      }), this.platform && (this.currentTouchPositionPlatform = {
-        x: this.currentTouchPosition.x - this.platform.position.x,
-        y: this.currentTouchPosition.y - this.platform.position.y
-      }), this.domCursorTouch.classList.remove("transition"), this.hideCursorTouch(), setTimeout(() => {
-        this.domCursorTouch.classList.add("transition");
-        this.showCursorTouch();
-      }, 0), clearTimeout(this.cursorFadeOutTimeout), this.cursorFadeOutTimeout = setTimeout(() => {
-        this.hideCursorTouch();
-      }, 500), this.touchStarted || (this.tutorial_.off("buildandbolt_mobile.mp4"), this.touchStarted = !0);
-    }
-    showCursorTouch() {
-      this.currentTouchPosition && (this.domCursorTouch.style.transform = `translate(-50%, -50%) translate(${this.currentTouchPosition.x * d.GRID_DIMENSIONS.UNIT_SIZE}px, ${this.currentTouchPosition.y * d.GRID_DIMENSIONS.UNIT_SIZE}px) scale(1)`, this.domCursorTouch.style.opacity = 1);
-    }
-    hideCursorTouch() {
-      this.currentTouchPosition && (this.domCursorTouch.style.transform = `translate(-50%, -50%) translate(${this.currentTouchPosition.x * d.GRID_DIMENSIONS.UNIT_SIZE}px, ${this.currentTouchPosition.y * d.GRID_DIMENSIONS.UNIT_SIZE}px) scale(0.6)`, this.domCursorTouch.style.opacity = 0);
-    }
-    getCurrentTouch(a) {
-      if (null !== this.currentTouchId) for (let b = 0, c; c = a.changedTouches[b]; b++) if (c.identifier === this.currentTouchId) return c;
-    }
-    getMovementDirections(a, b, c, e) {
-      if (this.isTouch) {
-        c && c != this.platform ? (this.platform = c, this.currentTouchPosition && (this.currentTouchPositionPlatform = {
-          x: this.currentTouchPosition.x - this.platform.position.x,
-          y: this.currentTouchPosition.y - this.platform.position.y
-        })) : c || (this.platform = null);
-        if (this.currentTouchPosition) {
-          var g = {
-            x: this.currentTouchPosition.x,
-            y: this.currentTouchPosition.y
-          };
-          c && e ? (g = {
-            x: this.currentTouchPositionPlatform.x,
-            y: this.currentTouchPositionPlatform.y
-          }, b = e) : (g.x = Math.min(Math.max(0, g.x - .5), d.GRID_DIMENSIONS.WIDTH - 1), g.y = Math.min(Math.max(0, g.y - .5), d.GRID_DIMENSIONS.HEIGHT - 1));
-          c = y.getDistance(g, b);
-          if (.2 < c) return e = Math.pow(Math.min(1, c / 3), 2), a = y.getAngle(g, b), c = Math.abs(Math.cos(a)) * e, e *= Math.abs(Math.sin(a)), {
-            left: g.x < b.x ? c : 0,
-            right: g.x > b.x ? c : 0,
-            up: g.y < b.y ? e : 0,
-            down: g.y > b.y ? e : 0
-          };
-          this.clearPosition();
-        }
-        return {
-          left: 0,
-          right: 0,
-          up: 0,
-          down: 0
-        };
-      }
-      b = {
-        left: this.isKeyControlActive(a.left),
-        right: this.isKeyControlActive(a.right),
-        up: this.isKeyControlActive(a.up),
-        down: this.isKeyControlActive(a.down)
-      };
-      c = 0;
-      for (g in b) b[g] && c++;
-      g = 1 / c;
-      return {
-        left: b.left ? g : 0,
-        right: b.right ? g : 0,
-        up: b.up ? g : 0,
-        down: b.down ? g : 0
-      };
-    }
-    clearPosition() {
-      this.currentTouchPositionPlatform = this.currentTouchPosition = this.currentTouchId = null;
-    }
-  }
-  k.ControlsManager = new B();
+  k.ControlsManager = new Controls();
   k.shared.LevelUp = C;
   function C(a, b, c) {
     this.bgElem = $(b);
@@ -2872,17 +2768,24 @@ var _globalExport;
       this.playerSelectionOptions = this.game.context.querySelectorAll("[data-player-option]");
       this.controlsScreen = this.game.context.querySelector("[data-player-controls]");
       this.controlsButton = this.game.context.querySelector("[data-player-controls-skip]");
-      k.shared.utils.touchEnabled ? (this.playerOption = d.PLAYER_OPTIONS.SINGLE, this.startGame()) : (this.playerSelectionScreen.classList.remove("is-hidden"), this.playerSelectionOptions.forEach(a => {
+      this.playerSelectionScreen.classList.remove("is-hidden");
+      this.playerSelectionOptions.forEach(a => {
         a.addEventListener("click", this.onPlayerOptionClick.bind(this, a));
         a.addEventListener("mouseenter", this.onPlayerOptionOver.bind(this, a));
-      }), this.controlsButton.addEventListener("click", this.onSkipControlsClick.bind(this)), this.controlsButton.addEventListener("mouseenter", this.onSkipControlsOver.bind(this)));
+      });
+      this.controlsButton.addEventListener("click", this.onSkipControlsClick.bind(this));
+      this.controlsButton.addEventListener("mouseenter", this.onSkipControlsOver.bind(this));
     }
     onPlayerOptionClick(a) {
       this.playerSelectionScreen.classList.add("is-hidden");
       this.playerOption = a.getAttribute("data-player-option");
-      this.controlsScreen.classList.remove("is-hidden");
-      this.controlsScreen.setAttribute("data-player-controls", this.playerOption);
       window.santaApp.fire("sound-trigger", "generic_button_click");
+      if (k.shared.utils.touchEnabled) {
+        this.startGame();
+      } else {
+        this.controlsScreen.classList.remove("is-hidden");
+        this.controlsScreen.setAttribute("data-player-controls", this.playerOption);
+      }
     }
     onPlayerOptionOver() {
       window.santaApp.fire("sound-trigger", "generic_button_over");
@@ -3487,7 +3390,6 @@ var _globalExport;
         x: 0,
         y: 0
       };
-      k.ControlsManager.clearPosition();
       this.playingIceSound && (this.playingIceSound = !1, window.santaApp.fire("sound-trigger", "buildandbolt_ice_stop", this.id));
       this.clearToyParts();
       this.platform = null;
@@ -3527,7 +3429,7 @@ var _globalExport;
           right: A,
           up: w,
           down: r
-        } = k.ControlsManager.getMovementDirections(this.controls, this.position, this.platform, this.platformOffset);
+        } = k.ControlsManager.getMovementDirections(this);
       let n = b,
         t = c;
       this.onIce && (n = e, t = g, this.onIce = !1);
@@ -3539,7 +3441,7 @@ var _globalExport;
       this.setDiagonalDirections(u);
       this.platform ? (this.platformOffset.x += this.velocity.x * a, this.platformOffset.y += this.velocity.y * a) : (this.position.x = Math.min(q.WIDTH - 1, Math.max(0, this.position.x + this.velocity.x * a)), this.position.y = Math.min(q.HEIGHT - 1, Math.max(0, this.position.y + this.velocity.y * a)));
       this.platform && (this.position.x = this.platform.position.x + this.platformOffset.x, this.position.y = this.platform.position.y + this.platformOffset.y, this.platformOffset.x > this.platform.config.width || -1 > this.platformOffset.x || this.platformOffset.y > this.platform.config.height || -1 > this.platformOffset.y) && (this.platform = null);
-      k.ControlsManager.isTouch && k.Board.updateBoardPosition(this.position);
+      k.Board.followPlayer && k.Board.updateBoardPosition(this.position);
     }
     movePlayer() {
       this.blockPlayer && (this.position.x = this.blockingPosition.x, this.position.y = this.blockingPosition.y, this.velocity.x = 0, this.velocity.y = 0);
@@ -3562,7 +3464,7 @@ var _globalExport;
       }));
       b = a[d.PLAYER_ACTIONS.PIT_FALL];
       if (!this.platform && b && b.length) window.santaApp.fire("sound-trigger", "buildandbolt_pit"), window.santaApp.fire("sound-trigger", "buildandbolt_player_walk_stop", this.id), window.santaApp.fire("sound-trigger", "buildandbolt_ice_stop", this.id), this.pitFall();else {
-        if ((b = a[d.PLAYER_ACTIONS.BLOCK]) && b.length) for (var c of b) c.blockingPosition && (this.blockPlayer = !0, k.ControlsManager.clearPosition(), c.blockingPosition.x !== this.position.x && (this.blockingPosition.x = c.blockingPosition.x), c.blockingPosition.y !== this.position.y && (this.blockingPosition.y = c.blockingPosition.y));
+        if ((b = a[d.PLAYER_ACTIONS.BLOCK]) && b.length) for (var c of b) c.blockingPosition && (this.blockPlayer = !0, c.blockingPosition.x !== this.position.x && (this.blockingPosition.x = c.blockingPosition.x), c.blockingPosition.y !== this.position.y && (this.blockingPosition.y = c.blockingPosition.y));
         if ((c = a[d.PLAYER_ACTIONS.ADD_TOY_PART]) && c.length) for (var e of c) this.addToyPart(e.config.part);
         (e = a[d.PLAYER_ACTIONS.ACCEPT_TOY]) && e.length && (this.setPlayerState(d.PLAYER_STATES.DROP_OFF), this.clearToyParts(), window.santaApp.fire("sound-trigger", "buildandbolt_toymaking"), k.ScoreManager.updateScore(this.id), e[0].closeBox(), clearTimeout(this.recentlyCompletedToyTimeout), this.recentlyCompletedToy = !0, this.recentlyCompletedToyTimeout = setTimeout(() => {
           this.recentlyCompletedToy = !1;
@@ -3871,28 +3773,6 @@ var _globalExport;
       });
     }, 1);
   };
-  function Q(a) {
-    "string" === typeof a && (a = a.split(/\s+/g));
-    return a.filter(Boolean);
-  }
-  k.shared.Tutorial = class {
-    constructor(a) {
-      this._tutorials = Q(a);
-      this._dismissed = new Set();
-    }
-    start() {
-      window.santaApp.fire("tutorial-queue", this._tutorials);
-    }
-    off(a, ...b) {
-      a = Q(a).concat(b).filter(a => {
-        if (this._dismissed.has(a)) return !1;
-        this._dismissed.add(a);
-        return !0;
-      });
-      a.length && window.santaApp.fire("tutorial-dismiss", a);
-    }
-    dispose() {}
-  };
   k.Game = class {
     constructor(a, b, c, e) {
       d.DEBUG && document.body.classList.add("debug");
@@ -3927,12 +3807,11 @@ var _globalExport;
       this.players = [];
       this.entities = [];
       a == d.PLAYER_OPTIONS.SINGLE ? (this.players.push(new k.Player(d.PLAYER_CONTROLS.SINGLE, "a")), this.multiplayer = !1) : (this.players.push(new k.Player(d.PLAYER_CONTROLS.WASD, "a")), this.players.push(new k.Player(d.PLAYER_CONTROLS.ARROWS, "b")), this.multiplayer = !0);
-      this.tutorial = new k.shared.Tutorial("buildandbolt_mobile.mp4");
-      k.ControlsManager.init(this, document.querySelector("[data-board-bkg]"));
+      k.ControlsManager.init(this.context, this.players, k.shared.utils.touchEnabled);
       k.ScoreManager.init(this);
       k.LevelManager.init(this, document.getElementsByClassName("levelup")[0], document.querySelector(".levelup--number"));
       k.ToysBoard.init(document.querySelector("[data-toys-board]"), a);
-      k.Board.init(document.querySelector("[data-board]"));
+      k.Board.init(document.querySelector("[data-board]"), k.ControlsManager.isTouch && !this.multiplayer);
       k.ScoreScreen.init(this, document.querySelector("[data-score-screen]"), a);
       k.Walkthrough.init(this, document.querySelector("[data-walkthrough]"));
       k.Countdown.init(this, document.querySelector("[data-countdown]"));
@@ -3949,14 +3828,14 @@ var _globalExport;
       k.ToysBoard.updateLevel();
       k.Walkthrough.updateLevel();
       this.initLevel();
-      0 === k.LevelManager.current && (this.gui.controlsScreen.classList.add("is-hidden"), this.gui.guiElem.classList.add("game-started"), this.gameStarted = !0, window.santaApp.fire("sound-trigger", "buildandbolt_level_transition"), k.shared.utils.touchEnabled && this.tutorial.start());
+      0 === k.LevelManager.current && (this.gui.controlsScreen.classList.add("is-hidden"), this.gui.guiElem.classList.add("game-started"), this.gameStarted = !0, window.santaApp.fire("sound-trigger", "buildandbolt_level_transition"));
       this.pause();
     }
     startMusic() {
       window.santaApp.fire("sound-trigger", "buildandbolt_game_start", 0);
     }
     startCountdown() {
-      k.shared.utils.touchEnabled && k.Board.updateBoardPosition(this.players[0].position);
+      k.Board.followPlayer && k.Board.updateBoardPosition(this.players[0].position);
       k.ScoreScreen.hide();
       setTimeout(() => {
         k.Walkthrough.show();
@@ -4066,14 +3945,17 @@ var _globalExport;
       this.gameStarted && this.canResume && this.unfreezeGame();
     }
     restart() {
+      if (!this.gameStarted) return;
       this.freezeGame();
       this.reset();
     }
     freezeGame() {
       this.isPlaying = !1;
+      k.ControlsManager.setPlaying(false);
     }
     unfreezeGame() {
       this.isPlaying || (this.lastFrame = null, this.isPlaying = !0);
+      k.ControlsManager.setPlaying(true);
     }
   };
   _globalExport = k.Game;
