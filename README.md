@@ -186,7 +186,7 @@ progetto e foto dei luoghi caricate dagli utenti di Google Maps.
   scegliere tutte e 46, incluso il greco.
   [Italiano](https://belda4.github.io/santa-tracker/) ·
   [English](https://belda4.github.io/santa-tracker/en/).
-- **In Code Boogie puoi cambiare musica.** Nella modalità libera, il menu
+- **Nella danza del codice puoi cambiare musica.** Nella modalità libera, il menu
   in alto a destra ti fa scegliere tra tre velocità: Studio, Palco e
   Disco. Cambi tra un ballo e l'altro senza ricaricare la pagina e senza
   perdere i blocchi che hai messo.
@@ -238,7 +238,7 @@ progetto e foto dei luoghi caricate dagli utenti di Google Maps.
   per l'indicatore Home. Serve ancora una connessione.
 - **Grafica dei giochi** — l'elfo rimane nell'area di gioco dopo la
   rotazione; Penguin Dash usa la direzione corretta in orizzontale e non
-  chiede di ruotare lo schermo su desktop; i titoli lunghi di Code Boogie
+  chiede di ruotare lo schermo su desktop; i titoli lunghi della danza del codice
   in francese e russo hanno spazio nelle finestre piccole.
 - **Privacy e link** — i font sono serviti dal sito. Speed Sketch è stato
   ritirato perché il servizio rifiutava i disegni. Il menu apre
@@ -270,10 +270,10 @@ progetto e foto dei luoghi caricate dagli utenti di Google Maps.
   entra in un camino, conta davvero; caramelle e secondi extra si
   raccolgono quando l'elfo li tocca per davvero. In alto, la barra dei
   comandi non copre più gli oggetti da raccogliere.
-- **In Code Boogie la spaccata ha il tempo giusto.** Prima l'elfo restava
+- **Nella danza del codice la spaccata ha il tempo giusto.** Prima l'elfo restava
   a terra troppo a lungo e perdeva il passo successivo. Ora la spaccata
   dura quanto gli altri passi e l'elfo si rialza in tempo.
-  [Prova Code Boogie](https://belda4.github.io/santa-tracker/codeboogie.html)
+  [Prova la danza del codice](https://belda4.github.io/santa-tracker/codeboogie.html)
 - **In Mercator puoi trascinare la mappa ovunque.** Anche partendo da uno
   Stato già messo al suo posto, così arrivi ai pezzi che mancano.
 - **Penguin Dash risponde meglio all'inclinazione.** La partita parte
