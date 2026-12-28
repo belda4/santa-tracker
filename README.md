@@ -57,6 +57,8 @@ this build adds the following.
   iPhone Safari and can be dismissed with a tap.
 - **Vertical scrolling on mobile** — in the village, a one-finger swipe
   scrolls the page vertically even when it starts on the tracker map.
+- **Game menu** — the list still scrolls when you reopen it after returning
+  to the village from Santa Selfie or another game.
 - **Audio on tab close** — the site silences game audio immediately when
   Safari closes or leaves the page, rather than waiting for a fade to finish.
 - **Scoreboard** — games with a timer or score show it in the top-right
@@ -163,6 +165,8 @@ Io ci ho aggiunto le cose qui sotto.
   dalla pagina.
 - **Nel villaggio la pagina scorre solo in verticale.** Anche se inizi a
   trascinare con il dito sopra la mappa, la pagina non si sposta di lato.
+- **Il menu dei giochi continua a scorrere** quando lo riapri dopo essere
+  tornato al villaggio da Santa Selfie o da un altro gioco.
 - **Quando chiudi la scheda, l'audio si spegne subito.** Niente musica
   che continua a suonare per qualche secondo dopo che sei uscito.
 - **Punteggio e tempo stanno in alto a destra.** Così il centro dello

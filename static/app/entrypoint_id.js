@@ -98,7 +98,7 @@ class SantaChromeElement extends LitElement {
     <div class="game-score"><slot name="game"></slot></div>
     <div class="grow"></div>
     <santa-countdown .until=${countdown}></santa-countdown>
-    <div id="active-fixer"></div>
+    <div id="active-fixer" ?hidden=${this.navOpen}></div>
   </header>
 </div>
     `;
