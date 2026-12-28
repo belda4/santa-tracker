@@ -76,11 +76,11 @@ this build adds the following.
   remaining pieces.
 - **Penguin Dash** — the game starts right away and the animated sea stays
   inside the game on iPhone. The penguin responds to smaller tilts, changes
-  direction faster, and slows when you return the phone to center. Tilt
-  controls center automatically at start or resume. To set the center while
-  paused, hold the phone where you want it and tap the crosshair; a checkmark
-  confirms the new center. Pause controls suppress accidental double-tap zoom
-  on iPhone.
+  direction faster, and slows when you return the phone to center. On startup,
+  the game uses the way you hold the phone as the center as soon as it settles.
+  To set the center while paused, hold the phone where you want it and tap the
+  crosshair; a checkmark confirms the new center. Pause controls suppress
+  accidental double-tap zoom on iPhone.
 - **Gumball Tilt** — the little elf on the top pipe blinks, turns and
   watches your game, and the scene is tall enough that he is not clipped
   on iPhone.
@@ -183,9 +183,10 @@ Io ci ho aggiunto le cose qui sotto.
 - **Penguin Dash risponde meglio all'inclinazione.** La partita parte
   subito e il mare animato resta dentro lo schermo. Basta inclinare poco
   per sterzare, il pinguino cambia direzione in fretta e rallenta quando
-  rimetti il telefono dritto. La posizione dritta si imposta da sola a
-  inizio partita; se vuoi cambiarla, metti in pausa, tieni il telefono
-  come preferisci e tocca il mirino. In pausa, il doppio tocco non fa più
+  riporti il telefono nella posizione di partenza. All’inizio il gioco prende
+  come centro la posizione in cui tieni il telefono appena si stabilizza.
+  Se vuoi cambiarla, metti in pausa, tieni il telefono come preferisci e
+  tocca il mirino. In pausa, il doppio tocco non fa più
   zoom per sbaglio.
 - **In Gumball Tilt l'elfo in alto si vede tutto.** Sbatte le palpebre, si
   gira e guarda la partita, e su iPhone non viene più tagliato fuori

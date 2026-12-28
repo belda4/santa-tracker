@@ -9,6 +9,9 @@ var _globalExport;
         TIME_LOSE: 20,
         MOVEMENT_FORCE: 10,
         TILT_DEAD_ZONE: 1.5,
+        TILT_CENTER_TOLERANCE: 2,
+        TILT_CENTER_STABLE_MS: 240,
+        TILT_CENTER_MAX_MS: 700,
         TILT_FULL_STEERING: 18,
         TILT_SPEED: 420,
         TILT_FAST_ICE_SPEED: 600,
@@ -3581,6 +3584,7 @@ var _globalExport;
     this.game.debug.reset();
     this.keys = this.game.input.keyboard.createCursorKeys();
     this.tiltSteering_ = false;
+    this.hasTiltCenter_ = false;
     this.resetTilt_();
     this.game.onPause.add(this.resetTilt_, this);
     this.game.st_parent.orientationHandler_ = this.handleOrientation_.bind(this);
@@ -3605,6 +3609,9 @@ var _globalExport;
   };
   c.Start.prototype.update = function () {
     this.game.st_parent.resolveStart();
+    if (this.tiltCentering_ && !this.dead && performance.now() >= this.tiltCentering_.readyAt) {
+      this.setTiltCenter_();
+    }
     this.isMobileOrIE || (this.wave.sendBack(), this.world.sendToBack(this.vidsprite));
     this.game.stage.backgroundColor = "#3ec4f0";
     for (var a = 0; a < this.debugElements.length; a++);
@@ -3640,9 +3647,10 @@ var _globalExport;
     window.santaApp.fire("sound-trigger", "pnd_slide_stop");
   };
   c.Start.prototype.unpause = function () {
-    if (this.game.paused && !this.tiltBaseline_) {
-      // Use the pose already sampled in Pause so the first steering motion isn't swallowed.
-      this.tiltBaseline_ = this.latestTilt_ ?? null;
+    if (this.game.paused && !this.tiltBaseline_ && this.latestTilt_) {
+      // If sensor access was first granted in Pause, let the initial pose settle.
+      if (this.hasTiltCenter_) this.setTiltCenter_();
+      else this.sampleTiltCenter_(this.latestTilt_, performance.now());
     }
     this.game.paused = !1;
     window.santaApp.fire("sound-trigger", "pnd_slide_start");
@@ -3820,6 +3828,7 @@ var _globalExport;
   };
   c.Start.prototype.resetTilt_ = function () {
     this.tiltBaseline_ = null;
+    this.tiltCentering_ = null;
     this.tiltX_ = this.tiltY_ = 0;
     this.lastNativeOrientMs_ = -Infinity;
     this.tiltCalibrationRequested_ = false;
@@ -3832,10 +3841,34 @@ var _globalExport;
       this.tiltCalibrationRequested_ = true;
     }
   };
-  c.Start.prototype.finishTiltCalibration_ = function () {
+  c.Start.prototype.setTiltCenter_ = function () {
     this.tiltBaseline_ = this.latestTilt_;
+    this.tiltCentering_ = null;
+    this.hasTiltCenter_ = true;
+  };
+  c.Start.prototype.finishTiltCalibration_ = function () {
+    this.setTiltCenter_();
     this.tiltCalibrationRequested_ = false;
     sceneApi.tiltCalibrated();
+  };
+  c.Start.prototype.sampleTiltCenter_ = function (pose, now) {
+    this.tiltBaseline_ = null;
+    this.tiltX_ = this.tiltY_ = 0;
+    let centering = this.tiltCentering_;
+    if (!centering || centering.anchor.angle !== pose.angle) {
+      centering = this.tiltCentering_ = {
+        anchor: pose,
+        readyAt: now + c.Constants.TILT_CENTER_STABLE_MS,
+        deadline: now + c.Constants.TILT_CENTER_MAX_MS
+      };
+    }
+    const {anchor, deadline} = centering;
+    const deltaY = (pose.y - anchor.y + 540) % 360 - 180;
+    if (Math.hypot(pose.x - anchor.x, deltaY) > c.Constants.TILT_CENTER_TOLERANCE) {
+      centering.anchor = pose;
+      // Keep waiting while the player adjusts their grip, up to a fixed deadline.
+      centering.readyAt = Math.min(deadline, now + c.Constants.TILT_CENTER_STABLE_MS);
+    }
   };
   c.Start.prototype.handleOrientation_ = function (event) {
     event = event.originalEvent || event;
@@ -3863,7 +3896,8 @@ var _globalExport;
     if (this.tiltCalibrationRequested_) this.finishTiltCalibration_();
     if (this.game.paused || this.dead) return;
     if (!this.tiltBaseline_ || this.tiltBaseline_.angle !== angle) {
-      this.tiltBaseline_ = this.latestTilt_;
+      this.sampleTiltCenter_(this.latestTilt_, now);
+      return;
     }
     const baseline = this.tiltBaseline_;
     const deadZone = delta => Math.sign(delta) * Math.max(0, Math.abs(delta) - c.Constants.TILT_DEAD_ZONE);
