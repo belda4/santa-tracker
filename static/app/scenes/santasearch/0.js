@@ -466,10 +466,14 @@ var _globalExport;
   };
   c.Game = function (a, b) {
     this.elem = $(a);
-    this.viewportElem = this.elem.find(".viewport--map");
+    this.viewportElems = this.elem.find(".viewport");
+    this.viewportElem = this.viewportElems.filter(".viewport--map");
     this.mapElem = this.elem.find(".map");
     this.guiElem = this.elem.find(".gui");
     this.drawerElem = this.elem.find(".drawer");
+    this.mobileHintElem = this.drawerElem.find(".drawer__mobile-hint");
+    this.hostFullscreen = false;
+    this.appDisplayMode = window.matchMedia("(display-mode: fullscreen), (display-mode: standalone)");
     this.gameoverModal = new c.shared.Gameover(this, this.elem.find(".gameover"));
     this.chooseMap = new c.ChooseMap(this.elem.find(".choose-map"));
     this.mapDimensions = {
@@ -499,6 +503,10 @@ var _globalExport;
   };
   c.Game.prototype.setupEventHandlers_ = function () {
     $(window).on("resize.santasearch orientationchange.santasearch", this.onResize_.bind(this));
+  };
+  c.Game.prototype.setFullscreen = function (fullscreen) {
+    this.hostFullscreen = fullscreen;
+    this.onResize_();
   };
   c.Game.prototype.getRandomHintDistanceOffset_ = function () {
     let a = c.Constants.HINT_RANDOM_DISTANCE;
@@ -621,11 +629,18 @@ var _globalExport;
     if (this.gameStartTime !== null) this.unfreezeGame();
   };
   c.Game.prototype.onResize_ = function () {
-    var a = this.viewportElem.width();
-    let b = this.viewportElem.height() > this.mapDimensions.height;
-    (a > this.mapDimensions.width || b) && this.scale_(this.controls.scale);
-    a = Math.min(1, this.elem.width() / 1200);
-    this.elem.css("font-size", a + "px");
+    const baseFontSize = Math.min(1, this.elem.width() / 1200);
+    const fullscreen = this.hostFullscreen || this.appDisplayMode.matches || navigator.standalone === true;
+    const portrait = window.matchMedia("(orientation: portrait)").matches;
+    const drawerScale = portrait ? 1.08 : 0.88;
+    this.elem.css("font-size", baseFontSize + "px");
+    this.drawerElem.css("font-size", fullscreen ? `${drawerScale}em` : "");
+    this.mobileHintElem.css("left", fullscreen ? "min(1085em, calc(100% - 95em))" : "");
+    this.viewportElems.css("bottom", fullscreen ? `${this.drawerElem.height()}px` : "");
+    if (this.viewportElem.width() !== this.viewportDimensions.width ||
+        this.viewportElem.height() !== this.viewportDimensions.height) {
+      this.scale_(this.controls.scale);
+    }
   };
   c.Game.prototype.gameover = function () {
     this.gameoverModal.show();
@@ -651,6 +666,7 @@ const game = new Game(document.getElementById('module-santasearch'), './');
 sceneApi.addEventListener('pause', ev => game.pause());
 sceneApi.addEventListener('resume', ev => game.resume());
 sceneApi.addEventListener('restart', ev => game.restart());
+sceneApi.addEventListener('fullscreen', ev => game.setFullscreen(ev.detail));
 sceneApi.config({
   sound: ['santasearch_start']
 });

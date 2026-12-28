@@ -62,6 +62,8 @@ this build adds the following.
 - **Search for Santa** — tapping characters in the tray or on the map no
   longer flashes a gray rectangle in iPhone Safari. After choosing **Play
   again**, the map picker stays open until the selected map is ready.
+  In fullscreen, the character tiles are a little larger in portrait
+  and smaller in landscape.
 - **Audio on tab close** — the site silences game audio immediately when
   Safari closes or leaves the page, rather than waiting for a fade to finish.
 - **Scoreboard** — games with a timer or score show it in the top-right
@@ -173,7 +175,8 @@ Io ci ho aggiunto le cose qui sotto.
 - **Cerca Babbo Natale** — toccando i personaggi nella barra o sulla mappa
   non compare più il riquadro grigio di Safari su iPhone. Dopo **Gioca
   ancora**, la scelta della mappa resta aperta finché la mappa selezionata
-  è pronta.
+  è pronta. A schermo intero, i riquadri dei personaggi sono un po' più
+  grandi in verticale e più piccoli in orizzontale.
 - **Quando chiudi la scheda, l'audio si spegne subito.** Niente musica
   che continua a suonare per qualche secondo dopo che sei uscito.
 - **Punteggio e tempo stanno in alto a destra.** Così il centro dello
