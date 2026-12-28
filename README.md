@@ -60,7 +60,8 @@ this build adds the following.
 - **Game menu** — the list still scrolls when you reopen it after returning
   to the village from Santa Selfie or another game.
 - **Search for Santa** — tapping characters in the tray or on the map no
-  longer flashes a gray rectangle in iPhone Safari.
+  longer flashes a gray rectangle in iPhone Safari. After choosing **Play
+  again**, the map picker stays open until the selected map is ready.
 - **Audio on tab close** — the site silences game audio immediately when
   Safari closes or leaves the page, rather than waiting for a fade to finish.
 - **Scoreboard** — games with a timer or score show it in the top-right
@@ -170,7 +171,9 @@ Io ci ho aggiunto le cose qui sotto.
 - **Il menu dei giochi continua a scorrere** quando lo riapri dopo essere
   tornato al villaggio da Santa Selfie o da un altro gioco.
 - **Cerca Babbo Natale** — toccando i personaggi nella barra o sulla mappa
-  non compare più il riquadro grigio di Safari su iPhone.
+  non compare più il riquadro grigio di Safari su iPhone. Dopo **Gioca
+  ancora**, la scelta della mappa resta aperta finché la mappa selezionata
+  è pronta.
 - **Quando chiudi la scheda, l'audio si spegne subito.** Niente musica
   che continua a suonare per qualche secondo dopo che sei uscito.
 - **Punteggio e tempo stanno in alto a destra.** Così il centro dello

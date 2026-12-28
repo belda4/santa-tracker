@@ -104,12 +104,19 @@ var _globalExport;
     this.elem.on("click", ".choose-map__option", this.setMap_.bind(this));
     this.overlay = new c.shared.Overlay(this.elem[0]);
   };
-  c.ChooseMap.prototype.setMap_ = function (a) {
-    a = $(a.currentTarget).data("map");
-    this.callback_(a);
-    window.setTimeout(() => {
-      this.overlay.hide();
-    }, 100);
+  c.ChooseMap.prototype.setMap_ = async function (event) {
+    const startMap = this.callback_;
+    if (!startMap) return;
+    this.callback_ = null;
+    const mapName = $(event.currentTarget).data("map");
+    try {
+      await startMap(mapName);
+    } catch (error) {
+      this.callback_ = startMap;
+      console.error("Could not load Santa Search map:", mapName, error);
+      return;
+    }
+    this.overlay.hide();
   };
   c.ChooseMap.prototype.show = function (a) {
     this.callback_ = a;
@@ -172,7 +179,9 @@ var _globalExport;
     this.scale = 1;
     this.pan.x = 0;
     this.pan.y = 0;
-    this.selecting = this.pinching = !1;
+    this.interactionType = "";
+    this.hasLastLocation = this.selecting = this.pinching = !1;
+    this.needsPanUpdate = this.needsScaleUpdate = !1;
     this.syncScroll();
     this.scaleTarget = void 0;
   };
@@ -379,13 +388,12 @@ var _globalExport;
       this.characters[a] = d;
     });
   };
-  c.Map.prototype.setMap = function (a, b) {
+  c.Map.prototype.setMap = async function (a, b) {
     this.allFound = !1;
     this.hintTarget = void 0;
-    this.loadMap_(a, b);
+    await this.loadMap_(a, b);
     this.drawerElem.off("click.santasearch", ".hint", this.setHintTarget_);
     this.drawerElem.on("click.santasearch", ".hint", this.setHintTarget_);
-    this.mapName = a;
   };
   c.Map.prototype.resetCharacters_ = function (a) {
     c.Constants.CHARACTERS.forEach(b => {
@@ -395,18 +403,18 @@ var _globalExport;
     this.focusedCharacter = this.characters.santa;
     this.focusedCharacter.focus();
   };
-  c.Map.prototype.loadMap_ = function (a, b) {
-    if (this.mapName === a) this.resetCharacters_(b);else return $.ajax({
-      url: `${this.componentDir}img/maps/${a}.svg`,
-      dataType: "xml",
-      crossDomain: !0
-    }).then(d => {
+  c.Map.prototype.loadMap_ = async function (mapName, dimensions) {
+    if (this.mapName !== mapName) {
+      const mapDocument = await $.ajax({
+        url: `${this.componentDir}img/maps/${mapName}.svg`,
+        dataType: "xml",
+        crossDomain: !0
+      });
       this.mapElem.find(".map__svg").remove();
-      d = d.children ? d.children[0] : d.querySelector("*");
-      this.mapElem.prepend(d);
-      this.mapName = a;
-      this.resetCharacters_(b);
-    });
+      this.mapElem.prepend(mapDocument.documentElement);
+      this.mapName = mapName;
+    }
+    this.resetCharacters_(dimensions);
   };
   c.Map.prototype.setHintTarget_ = function () {
     this.controls.enabled && (this.hintTarget = this.focusedCharacter);
@@ -475,6 +483,7 @@ var _globalExport;
       top: 0
     };
     this.gameStartTime = null;
+    this.mapMotionTimer = null;
     this.sceneElem = this.elem.find(".scene");
     this.controls = new c.Controls(this.elem, this.sceneElem, this.viewportDimensions);
     this.gameAspectRatio = 1600 / 900;
@@ -520,7 +529,7 @@ var _globalExport;
       k = this.clampYPanForHeight_(e, g);
     this.mapElem.css("transition-duration", `${f}s`);
     this.mapElem.css("transform", `translate3d(${h}px, ${k}px, 0) scale(${a}, ${a})`);
-    setTimeout(() => {
+    this.mapMotionTimer = setTimeout(() => {
       this.mapElem.css("transition-duration", "0s");
       this.controls.enabled = !0;
       this.controls.scale = b;
@@ -561,24 +570,27 @@ var _globalExport;
   };
   c.Game.prototype.restart = function () {
     this.freezeGame();
+    window.clearTimeout(this.mapMotionTimer);
+    this.mapElem.css("transition-duration", "0s");
+    this.gameStartTime = null;
+    this.paused = !1;
     this.map.allFound = !1;
     this.map.hintTarget = void 0;
     this.controls.enabled = !1;
     this.onResize_();
     this.chooseMap.show(this.startMap_);
   };
-  c.Game.prototype.startMap_ = function (a) {
+  c.Game.prototype.startMap_ = async function (a) {
     this.controls.reset();
     this.scale_(1);
     this.mapElem.css("transform", "translate3d(0px, 0px, 0)");
-    this.map.setMap(a, this.mapDimensions);
+    await this.map.setMap(a, this.mapDimensions);
     this.controls.start();
-    this.paused = !1;
     window.santaApp.fire("analytics-track-game-start", {
       gameid: "santasearch"
     });
     this.gameStartTime = +new Date();
-    this.unfreezeGame();
+    if (!this.paused) this.unfreezeGame();
   };
   c.Game.prototype.update = function () {
     this.isPlaying && (this.map.allFound ? (this.gameover(), this.isPlaying = !1) : (this.map.hintTarget && (this.hintLocation_(this.map.hintTarget), this.map.hintTarget = void 0), this.controls.scaleTarget && (this.preScale_(this.controls.scaleTarget), this.controls.scaleTarget = void 0), this.controls.needsScaleUpdate && this.controls.enabled && (this.scale_(this.controls.scale), this.controls.needsScaleUpdate = !1), this.controls.needsPanUpdate && this.controls.enabled && (this.updatePan_(), this.mapElem.css("transform", `translate3d(${this.controls.pan.x}px, ${this.controls.pan.y}px, 0)`), this.controls.needsPanUpdate = !1)));
@@ -606,7 +618,7 @@ var _globalExport;
   };
   c.Game.prototype.resume = function () {
     this.paused = !1;
-    this.unfreezeGame();
+    if (this.gameStartTime !== null) this.unfreezeGame();
   };
   c.Game.prototype.onResize_ = function () {
     var a = this.viewportElem.width();
