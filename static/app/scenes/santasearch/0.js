@@ -281,6 +281,7 @@ var _globalExport;
     this.mapElem = b;
     this.colliderElem = this.mapElem.find(`.character-collider--${this.name}`);
     this.drawerItemElem = d.find(`.drawer__item--${this.name}`);
+    this.colliderElem.add(this.drawerItemElem).css("-webkit-tap-highlight-color", "transparent");
     this.layerElem = null;
     this.colliderElem.on("click touchstart", this.onFound_.bind(this));
     this.drawerItemElem.on("click", this.onSelected_.bind(this));
