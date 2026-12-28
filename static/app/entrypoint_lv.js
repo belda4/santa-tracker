@@ -68,14 +68,17 @@ class SantaChromeElement extends LitElement {
     this.action = null;
     this.trackerOffset = 0;
     this._onWindowBlur = this._onWindowBlur.bind(this);
+    this._onWindowKeyDown = this._onWindowKeyDown.bind(this);
   }
   connectedCallback() {
     super.connectedCallback();
     window.addEventListener('blur', this._onWindowBlur);
+    window.addEventListener('keydown', this._onWindowKeyDown);
   }
   disconnectedCallback() {
     super.disconnectedCallback();
     window.removeEventListener('blur', this._onWindowBlur);
+    window.removeEventListener('keydown', this._onWindowKeyDown);
   }
   render() {
     const sidebarId = `${this._id}sidebar`;
@@ -85,7 +88,7 @@ class SantaChromeElement extends LitElement {
     const countdown = this.trackerOffset === null && !isProd ? 0 : countdownTo - (this.trackerOffset || 0);
     return html`
 <input type="checkbox" id=${sidebarId} @change=${this._onCheckboxChange} .checked=${this.navOpen} />
-<div class="sidebar">
+<div class="sidebar" ?inert=${!this.navOpen}>
   <div class="sidebar-focuser"></div>
   <slot name="sidebar"></slot>
 </div>
@@ -132,6 +135,14 @@ class SantaChromeElement extends LitElement {
         this.navOpen = false;
       }
     }
+  }
+  _onWindowKeyDown(event) {
+    if (event.key !== 'Escape' || event.defaultPrevented || !this.navOpen) {
+      return;
+    }
+    event.preventDefault();
+    this.navOpen = false;
+    this.renderRoot.querySelector('.menu-button').focus({ preventScroll: true });
   }
   _onAudioClick() {
     window.gtag('event', 'nav', {
@@ -872,7 +883,7 @@ class SantaGameLoaderElement extends HTMLElement {
     frame.classList.add('pending');
     frame.classList.toggle('below-header', context.route === 'glider');
     this._activeFrame = frame;
-    const port = await prepareMessage(frame, 30 * 1000);
+    const port = await (href ? prepareMessage(frame, 30 * 1000) : null);
     if (frame !== this._activeFrame) {
       window.gtag('event', 'nav', {
         action: 'preempted-load'
@@ -1246,7 +1257,7 @@ class SantaOverlayElement extends LitElement {
           @click=${this._dispatchTiltCalibration} ?hidden=${!this.canCalibrateTilt} id="calibrateTiltButton">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <path fill-rule="evenodd" d=${this.tiltCalibrated ? 'M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z' :
-              'M11 2h2v2.06A8 8 0 0 1 19.94 11H22v2h-2.06A8 8 0 0 1 13 19.94V22h-2v-2.06A8 8 0 0 1 4.06 13H2v-2h2.06A8 8 0 0 1 11 4.06zM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6z'}/>
+              'M11 2h2v2.06A8 8 0 0 1 19.94 11H22v2h-2.06A8 8 0 0 1 13 19.94V22h-2v-2.06A8 8 0 0 1 4.06 13H2v-2h2.06A8 8 0 0 1 11 4.06zM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6z'} />
           </svg>
         </santa-button>
         <santa-button aria-label=${"Sp\u0113l\u0113t v\u0113lreiz"} color="purple" @click="${this._dispatchRestart}" id="playagainButton">
@@ -1727,7 +1738,7 @@ class SantaCardNavElement extends LitElement {
 <div class="grow">
 
 <div class="lang">
-  <select id="language" .value=${document.documentElement.lang} @change=${this._onLanguageChange}>
+  <select id="language" aria-labelledby="language-label" .value=${document.documentElement.lang} @change=${this._onLanguageChange}>
     <option value="af">Afrikaans</option>
     <option value="ca">Català</option>
     <option value="zh-CN">中文 (简体)</option>
@@ -1768,7 +1779,7 @@ class SantaCardNavElement extends LitElement {
     <option value="ml">മലയാളം </option>
     <option value="th">ภาษาไทย</option>
   </select>
-  <h3>${"Valoda"}: <span></span></h3>
+  <h3><label id="language-label" for="language">${"Valoda"}</label>: <span></span></h3>
 </div>
 
 <div class="links">
@@ -21478,8 +21489,11 @@ function join(url, ...paths) {
 const isDev = Boolean(window.santaConfig && window.santaConfig.isDev);
 const lang = isDev ? '' : document.documentElement.lang;
 const trailingIndex = `index${lang ? `_${lang}` : ''}.html`;
+const unavailableScenes = new Set([
+  'blimp', 'citylights', 'icecave', 'languagematch', 'poseboogie', 'smatch', 'snowflake'
+]);
 function urlFor(sceneName, fallback, route, hash) {
-  if (!sceneName) {
+  if (!sceneName || unavailableScenes.has(sceneName)) {
     return null;
   }
   if (hash && hash[0] !== '#') {
@@ -22053,7 +22067,7 @@ const {
   scope,
   go,
   write: writeData
-} = configureProdRouter(buildLoader(loadMethod));
+} = configureProdRouter(buildLoader(loadMethod, new URLSearchParams(location.search).get('fallback') === '1'));
 document.body.addEventListener('click', globalClickHandler(scope, go));
 const kplayInstance = prepare$1();
 (function () {

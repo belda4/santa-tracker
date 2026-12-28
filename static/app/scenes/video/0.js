@@ -2,7 +2,8 @@ import { s as sceneApi } from '../../_476cd1e2.js';
 import '../../_7108bf0d.js';
 const player = document.getElementById('player');
 const quality = '1080p';
-const videoId = sceneApi.param('route') || 'comroom';
+const route = sceneApi.param('route');
+const videoId = route && route !== 'video' ? route : 'comroom';
 player.src = `https://firebasestorage.googleapis.com/v0/b/santa-api.appspot.com/o/videos%2F${encodeURIComponent(videoId)}_${quality}.mp4?alt=media`;
 sceneApi.preload.wait(new Promise(resolve => {
   player.addEventListener('canplay', () => resolve());

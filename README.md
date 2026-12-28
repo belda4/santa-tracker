@@ -45,6 +45,17 @@ this build adds the following.
 
 ## What's fixed
 
+- **Missing pages and video** — seven legacy routes whose scenes are
+  no longer available now show a localized message with a link back to
+  Santa's Village. The generic video page plays the default clip.
+- **Menu accessibility and graphics** — activity links and the language
+  selector have accessible names. Escape closes the menu and returns
+  focus to its button. Fixed the Build & Bolt thumbnail, game image
+  preloads, and the Penguin Dash recalibration icon.
+- **Fallback and bundled libraries** — `?fallback=1` opens the retro
+  village on supported browsers; unsupported browsers get the upgrade
+  page. The Firebase loader guards recursive property copies, and Klang
+  treats query-parameter names literally.
 - **Tracker route data** — if Firebase returns an HTTP error or a response
   without destinations, the tracker tries the bundled route with Italian
   place names.
@@ -159,6 +170,19 @@ Io ci ho aggiunto le cose qui sotto.
 
 ## Cosa ho corretto
 
+- **Pagine mancanti e video** — sette indirizzi di scene non più
+  disponibili mostrano un avviso nella lingua selezionata con un link
+  al Villaggio di Babbo Natale. La pagina video generica riproduce
+  il filmato predefinito.
+- **Accessibilità del menu e grafica** — i link alle attività e il
+  selettore della lingua hanno un nome accessibile. Esc chiude il menu
+  e riporta il focus sul pulsante. Corretti la miniatura della Fabbrica
+  superveloce, i precaricamenti delle immagini e l'icona di ricalibrazione
+  di Penguin Dash.
+- **Fallback e librerie incluse** — `?fallback=1` apre il villaggio
+  rétro nei browser compatibili; gli altri mostrano la pagina di
+  aggiornamento. Il loader Firebase protegge la copia ricorsiva delle
+  proprietà e Klang interpreta alla lettera i nomi dei parametri URL.
 - **Dati del viaggio** — se Firebase restituisce un errore HTTP o una
   risposta senza tappe, il tracker prova a caricare il percorso incluso
   nel sito, con i nomi dei luoghi in italiano.

@@ -282,11 +282,13 @@ class SantaCardElement extends LitElement {
       return player;
     }
     const img = document.createElement('img');
-    if (!scene) {
+    img.alt = '';
+    const imageScene = scene === 'build' ? 'buildandbolt' : scene;
+    if (!imageScene) {
       img.src = "/santa-tracker/static/app/img/og.png";
     } else {
-      img.src = "/santa-tracker/static/app/img/scenes/" + `${scene}_2x.png`;
-      img.srcset = `${img.src} 2x, ${"/santa-tracker/static/app/img/scenes/"}` + `${scene}_1x.png`;
+      img.src = "/santa-tracker/static/app/img/scenes/" + `${imageScene}_2x.png`;
+      img.srcset = `${img.src} 2x, ${"/santa-tracker/static/app/img/scenes/"}` + `${imageScene}_1x.png`;
     }
     img.addEventListener('error', () => {
       img.src = "/santa-tracker/static/app/img/unknown.png";
@@ -368,7 +370,7 @@ class SantaCardElement extends LitElement {
       text = html`<h1>${scenes[scene]}</h1>`;
     }
     return html`
-<a href=${ifDefined(isLocked ? undefined : hrefForScene(scene))} class=${isLocked ? 'locked' : ''}>
+<a href=${ifDefined(isLocked ? undefined : hrefForScene(scene))} aria-label=${ifDefined(isLocked ? undefined : scenes[scene] || scene || undefined)} class=${isLocked ? 'locked' : ''}>
   <main class=${isLocked ? `ice-${(this.locked || 0) % 3}` : ''} style=${mainStyle}>
     <div class="asset ${background ? 'background' : ''} ${this._assetLoaded ? 'loaded' : ''}">
       ${this._assetNode}

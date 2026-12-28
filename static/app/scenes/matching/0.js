@@ -593,7 +593,7 @@ var _globalExport;
 }).call(self);
 var Game = _globalExport;
 sceneApi.preload.sounds('m_load_sounds');
-sceneApi.preload.images('img/logo.svg', 'img/house.svg', 'img/cloud.min.svg', 'img/mountains.svg', 'img/sprite-doors.svg', 'img/trees-left.png', 'img/trees-right.png', 'img/rotate.svg');
+sceneApi.preload.images('img/logo.svg', 'img/house.svg', 'img/cloud.min.svg', 'img/mountains.svg', 'img/sprite-doors.svg', 'img/trees-left.png', 'img/trees-right.png');
 const game = new Game(document.getElementById('module-matching'));
 sceneApi.addEventListener('pause', ev => game.pause());
 sceneApi.addEventListener('resume', ev => game.resume());

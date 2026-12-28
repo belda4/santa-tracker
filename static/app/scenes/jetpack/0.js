@@ -880,7 +880,7 @@ var _globalExport;
 }).call(self);
 var Game = _globalExport;
 sceneApi.preload.sounds('jp_load_sounds');
-sceneApi.preload.images('img/cloud.png', 'img/fire.png', 'img/items.png', 'img/logo.svg', 'img/player.png', 'img/touchpad.png', 'img/player-hit.svg', 'img/player-overlay.svg', 'img/clock.png', 'img/danger.png', 'img/levelclouds.svg');
+sceneApi.preload.images('img/clouds.png', 'img/fire.png', 'img/items.png', 'img/logo.svg', 'img/player.png', 'img/touchpad.png', 'img/player-hit.svg', 'img/player-overlay.svg', 'img/clock.png', 'img/danger.png', 'img/levelclouds.svg');
 const game = new Game(document.getElementById('module-jetpack'));
 sceneApi.addEventListener('pause', ev => game.pause());
 sceneApi.addEventListener('resume', ev => game.resume());

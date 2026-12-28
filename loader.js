@@ -48,25 +48,6 @@ function script(src, type = null) {
     document.head.append(script);
   });
 }
-function supportScripts(scripts, callback) {
-  const next = () => {
-    const src = scripts.shift();
-    if (src === undefined) {
-      callback();
-      return;
-    }
-    const script = document.createElement('script');
-    script.src = src;
-    script.setAttribute('crossorigin', 'anonymous');
-    script.onload = next;
-    script.onerror = () => {
-      console.warn('cannot load', src);
-      next();
-    };
-    document.head.appendChild(script);
-  };
-  next();
-}
 
 /**
  * @license
@@ -295,15 +276,16 @@ function deepExtend(target, source) {
       return source;
   }
   for (const prop in source) {
-    if (!source.hasOwnProperty(prop) || !isValidKey(prop)) {
+    if (!isValidKey(prop) || !Object.prototype.hasOwnProperty.call(source, prop)) {
       continue;
     }
-    target[prop] = deepExtend(target[prop], source[prop]);
+    const current = Object.prototype.hasOwnProperty.call(target, prop) ? target[prop] : undefined;
+    target[prop] = deepExtend(current, source[prop]);
   }
   return target;
 }
 function isValidKey(key) {
-  return key !== '__proto__';
+  return key !== '__proto__' && key !== 'constructor' && key !== 'prototype';
 }
 
 /**
@@ -4588,9 +4570,8 @@ function onInteractive(fn) {
 window.santaConfig = config;
 const documentLang = document.documentElement.lang || null;
 const isProd = documentLang !== null && !config.isDev;
-const fallback = checkFallback() || (location.search || '').match(/\bfallback=.*?\b/);
 const ignoreErrors = (location.search || '').match(/\bignore=.*?\b/);
-console.info('Santa Tracker', config.version, documentLang, fallback ? '(fallback)' : '');
+console.info('Santa Tracker', config.version, documentLang);
 let loaded = false;
 window.onerror = (msg, file, line, col, error) => {
   console.error('error (loaded=' + loaded + ')', msg, file, line, col, error);
@@ -4624,12 +4605,9 @@ if ('serviceWorker' in navigator && location.hostname === 'santatracker.google.c
     window.location.reload();
   });
 }
-if (fallback && isProd) {
-  supportScripts([config.staticScope + 'support.js', config.staticScope + 'node_modules/@webcomponents/webcomponentsjs/webcomponents-loader.js'], () => {
-    WebComponents.waitFor(() => {
-      onInteractive(startup);
-    });
-  });
+const ignoreBrowserCheck = /(?:^\?|&)ignore_browser_check=true(?:&|$)/.test(location.search);
+if (!ignoreBrowserCheck && checkFallback()) {
+  window.location.replace('upgrade.html');
 } else {
   onInteractive(startup);
 }
@@ -4660,8 +4638,8 @@ function startup() {
       }
     }
     document.body.setAttribute('static', config.staticScope);
-    const entrypoint = config.staticScope + (fallback ? 'fallback' : 'entrypoint') + (isProd ? '_' + documentLang : '') + '.js';
-    return script(entrypoint, fallback && isProd ? '' : 'module').then(() => {
+    const entrypoint = config.staticScope + 'entrypoint' + (isProd ? '_' + documentLang : '') + '.js';
+    return script(entrypoint, 'module').then(() => {
       loaded = true;
     });
   });
