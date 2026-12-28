@@ -42,6 +42,9 @@ this build adds the following.
 - **Mute remembered** — the mute setting is kept across games and tabs.
 - **Santa in the menu laughs** — tap the Santa in the bottom-right corner
   of the village and he plays a ho-ho-ho with an animated face.
+- **GitHub contribution templates** — bug reports, feature requests, and
+  pull requests have prompts to help contributors share useful details.
+  Contributions in Italian are welcome too.
 
 ## What's fixed
 
@@ -168,6 +171,9 @@ Io ci ho aggiunto le cose qui sotto.
   cambi gioco o apri una nuova scheda.
 - **Babbo Natale nel menu ride.** Tocca il Babbo Natale in basso a destra
   nel villaggio: ride con la faccia animata.
+- **Moduli per contribuire su GitHub.** Segnalazioni di problemi, proposte
+  e pull request hanno domande che aiutano a fornire dettagli utili.
+  Si può scrivere anche in italiano.
 
 ## Cosa ho corretto
 
