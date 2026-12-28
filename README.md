@@ -104,7 +104,8 @@ this build adds the following.
   accidental double-tap zoom on iPhone.
 - **Gumball Tilt** — the little elf on the top pipe blinks, turns and
   watches your game, and the scene is tall enough that he is not clipped
-  on iPhone.
+  on iPhone. In level 12, the middle candy cane is shorter to give the
+  gumballs more room to pass on the left.
 - **Jam Band** — drummer loop offset fixed.
 - **Fonts restored** — Lobster and Roboto load where the original build
   was missing them (for example in Matching and Gumball).
@@ -234,7 +235,8 @@ Io ci ho aggiunto le cose qui sotto.
   zoom per sbaglio.
 - **In Gumball Tilt l'elfo in alto si vede tutto.** Sbatte le palpebre, si
   gira e guarda la partita, e su iPhone non viene più tagliato fuori
-  dallo schermo.
+  dallo schermo. Nel livello 12, la stecca centrale è più corta per lasciare
+  più spazio alle palline sulla sinistra.
 - **In Jam Band il batterista è a tempo.** Prima il suo giro musicale era
   sfasato rispetto agli altri strumenti.
 - **I caratteri di scrittura si vedono ovunque.** In alcuni giochi, come
