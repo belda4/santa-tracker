@@ -13,14 +13,15 @@ receives fixes. There are no older supported versions.
 
 Please do not open a public issue for security problems.
 
-Report them privately instead: open the **Security and quality** tab of this
-repository and choose **Report a vulnerability**. Include the page or file
-involved, what happens, and the steps to reproduce it.
+Report them privately using GitHub's
+[Report a vulnerability](https://github.com/belda4/santa-tracker/security/advisories/new)
+form. Include the affected page or file, the impact, and the steps to
+reproduce the problem.
 
 If the problem is in Google's original code rather than in the changes made
-here, please also report it to Google through the
-[google/santa-tracker-web](https://github.com/google/santa-tracker-web)
-repository.
+here, please report it privately through
+[Google Bug Hunters](https://bughunters.google.com/report). Do not open a
+public issue in the original repository.
 
 The Google API keys in the code are visible by design. The Firebase and
 original Maps keys come from Google's Santa Tracker, as did the handwriting
@@ -52,13 +53,15 @@ riceve correzioni. Non ci sono versioni precedenti supportate.
 
 Non aprire una segnalazione pubblica per problemi di sicurezza.
 
-Segnalali in privato: apri la scheda **Security and quality** di questa
-repository e scegli **Report a vulnerability**. Indica la pagina o il file
-coinvolto, cosa succede e i passi per riprodurre il problema.
+Segnalali in privato tramite il modulo GitHub
+[Report a vulnerability](https://github.com/belda4/santa-tracker/security/advisories/new).
+Indica la pagina o il file coinvolto, l'impatto del problema e i passi
+per riprodurlo.
 
 Se il problema è nel codice originale di Google e non nelle modifiche fatte
-qui, segnalalo anche a Google tramite la repository
-[google/santa-tracker-web](https://github.com/google/santa-tracker-web).
+qui, segnalalo in privato tramite
+[Google Bug Hunters](https://bughunters.google.com/report). Non aprire
+segnalazioni pubbliche nella repository originale.
 
 Le chiavi API Google nel codice sono visibili per natura. Quelle di Firebase
 e la chiave Maps originale vengono dal Santa Tracker di Google, come quella

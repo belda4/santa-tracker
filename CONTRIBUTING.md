@@ -22,8 +22,20 @@ Screenshots and short videos are very welcome.
   to fix what is broken, not to redesign the games.
 - One change per pull request, with a clear title that describes what
   changed and why.
-- Before opening the pull request, run the checks in `tools/` if your
-  change touches the tracker or the localized pages.
+- Preserve all 46 localized versions, including Italian at the root,
+  English in `en/` and its historical alias `intl/en/`, and the other
+  versions under `intl/`. Do not replace the published site with a
+  single-language build. See [maintainer notes](docs/maintainer-notes.md).
+- For changes to the site code or localized pages, run both checks from
+  the repository root before opening a pull request:
+
+  ```sh
+  python3 tools/verify-santa-tracker.py
+  node --test tools/tracker-clock.test.mjs
+  ```
+
+  If your change affects iPhone controls, audio or installation, test on
+  Safari on a real iPhone when possible and describe what you tested.
 
 ## Security
 
@@ -61,8 +73,20 @@ Schermate e video brevi sono molto graditi.
   l'obiettivo è sistemare ciò che è rotto, non ridisegnare i giochi.
 - Una modifica per pull request, con un titolo chiaro che descrive cosa
   è cambiato e perché.
-- Prima di aprire la pull request, esegui i controlli in `tools/` se la
-  modifica tocca il tracker o le pagine localizzate.
+- Conserva tutte le 46 versioni localizzate, compreso l'italiano nella
+  radice, l'inglese in `en/` e il suo percorso storico `intl/en/`, e le
+  altre versioni in `intl/`. Non sostituire il sito pubblicato con una
+  versione in una sola lingua. Consulta le [note del manutentore](docs/maintainer-notes.md).
+- Se modifichi il codice del sito o le pagine localizzate, esegui entrambi
+  i controlli dalla radice della repository prima di aprire una pull request:
+
+  ```sh
+  python3 tools/verify-santa-tracker.py
+  node --test tools/tracker-clock.test.mjs
+  ```
+
+  Se modifichi i comandi su iPhone, l'audio o l'installazione, prova su
+  Safari su un iPhone reale quando possibile e indica cosa hai verificato.
 
 ## Sicurezza
 
