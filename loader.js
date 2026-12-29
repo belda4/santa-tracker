@@ -1,13 +1,4 @@
 // Modified by belda4, 2026, from google/santa-tracker-web.
-// Visit counting with GoatCounter: no cookies, no personal data stored.
-// See PRIVACY.md. Honours the browser's Do Not Track setting.
-if (navigator.doNotTrack !== '1') {
-  const gc = document.createElement('script');
-  gc.async = true;
-  gc.src = '//gc.zgo.at/count.js';
-  gc.dataset.goatcounter = 'https://belda4.goatcounter.com/count';
-  document.head.append(gc);
-}
 ;(function(){
 const page = location.pathname.split('/').pop();
 if (['speedsketch.html', 'dashboard.html', 'demoscene.html', 'routedev.html'].includes(page)) {
@@ -17,6 +8,107 @@ if (['speedsketch.html', 'dashboard.html', 'demoscene.html', 'routedev.html'].in
 if (/(?:^\?|&)fallback=1(?:&|$)/.test(location.search)) {
   location.replace('retro.html');
   return;
+}
+// Only the neutral home URL negotiates the browser language. Explicit
+// localized paths (including links to Italian games) keep their language.
+const supportedLanguages = 'af bg ca da de el en en-GB es es-419 et eu fi fr fr-CA gl hi hr hu id is it ja ko lt lv ml nl no pl pt-BR pt-PT ro ru sk sl sr sv ta th tl uk vi zh-CN zh-HK zh-TW'.split(' ');
+const languagePreferenceKey = 'santa-tracker-language';
+const siteBase = '/santa-tracker/';
+
+function exactLanguage(value) {
+  if (typeof value !== 'string') return null;
+  const lower = value.toLowerCase();
+  return supportedLanguages.find(lang => lang.toLowerCase() === lower) || null;
+}
+
+function matchBrowserLanguage(value) {
+  if (typeof value !== 'string') return null;
+  // Strip locale extensions (e.g. en-GB-u-hc-h23) before matching.
+  const parts = value.toLowerCase().replace(/_/g, '-').split('-');
+  const extension = parts.findIndex((part, index) => index > 0 && part.length === 1);
+  if (extension !== -1) parts.splice(extension);
+  const exact = exactLanguage(parts.join('-'));
+  if (exact) return exact;
+  const [language] = parts;
+  if (language === 'zh') {
+    if (parts.includes('hk') || parts.includes('mo')) return 'zh-HK';
+    if (parts.includes('tw') || parts.includes('hant')) return 'zh-TW';
+    return 'zh-CN';
+  }
+  if (language === 'pt') return parts.includes('br') ? 'pt-BR' : 'pt-PT';
+  if (language === 'es' && parts.some(part =>
+    '419 ar bo br bz cl co cr cu do ec gt hn mx ni pa pe pr py sv us uy ve'.split(' ').includes(part))) {
+    return 'es-419';
+  }
+  if (language === 'nb' || language === 'nn') return 'no';
+  if (language === 'fil') return 'tl';
+  return exactLanguage(language);
+}
+
+function browserLanguage() {
+  const preferred = navigator.languages && navigator.languages.length
+    ? navigator.languages : [navigator.language];
+  for (const language of preferred) {
+    const matched = matchBrowserLanguage(language);
+    if (matched) return matched;
+  }
+  return 'en';
+}
+
+function storedLanguage(key) {
+  // Session storage is a fallback if local storage is unavailable or full.
+  for (const store of ['sessionStorage', 'localStorage']) {
+    try {
+      const language = exactLanguage(window[store].getItem(key));
+      if (language) return language;
+    } catch (e) {}
+  }
+  return null;
+}
+
+function rememberLanguage(lang, key = languagePreferenceKey) {
+  try {
+    localStorage.setItem(key, lang);
+    try { sessionStorage.removeItem(key); } catch (e) {}
+    return true;
+  } catch (e) {}
+  try {
+    sessionStorage.setItem(key, lang);
+    return true;
+  } catch (e) {}
+  return false;
+}
+
+function redirectToPreferredLanguage() {
+  if (!('URLSearchParams' in window)) return false;
+  const params = new URLSearchParams(location.search);
+  const neutralHome = location.pathname === siteBase || location.pathname === siteBase + 'index.html';
+  // ?lang=it is an explicit Italian home link, since Italian otherwise
+  // shares the same URL as the neutral landing page.
+  if (neutralHome && params.get('lang') === 'it') return false;
+  let preferred = null;
+  if (params.get('utm_source') === 'web_app_manifest' && isStandalone()) {
+    preferred = storedLanguage('santa-standalone-language') || storedLanguage(languagePreferenceKey);
+  }
+  if (!preferred && neutralHome) {
+    preferred = storedLanguage(languagePreferenceKey) || browserLanguage();
+  }
+  const current = document.documentElement.lang;
+  if (!preferred || preferred === current) return false;
+  location.replace(languageHome(preferred) + location.search + location.hash);
+  return true;
+}
+
+if (redirectToPreferredLanguage()) return;
+
+// Visit counting with GoatCounter: no cookies.
+// See PRIVACY.md. Honours the browser's Do Not Track setting.
+if (navigator.doNotTrack !== '1') {
+  const gc = document.createElement('script');
+  gc.async = true;
+  gc.src = '//gc.zgo.at/count.js';
+  gc.dataset.goatcounter = 'https://belda4.goatcounter.com/count';
+  document.head.append(gc);
 }
 var config = {
   "staticScope": "/santa-tracker/static/app/",
@@ -4647,15 +4739,6 @@ function sanitizeStaticScope(arg) {
 }
 function startup() {
   const startParams = new URLSearchParams(window.location.search);
-  if (startParams.get('utm_source') === 'web_app_manifest' && isStandalone()) {
-    try {
-      const preferred = localStorage.getItem('santa-standalone-language');
-      if (preferred && preferred !== documentLang && /^[a-z]{2}(?:-[A-Z]{2}|-419)?$/.test(preferred)) {
-        location.replace(languageHome(preferred));
-        return;
-      }
-    } catch (e) {}
-  }
   isAndroidTWA(startParams.has('android'));
   const ready = Promise.all([initialize(), window.sw]);
   ready.then(([remoteConfig, registration]) => {
@@ -4684,17 +4767,17 @@ function isStandalone() {
   return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 }
 function languageHome(lang) {
-  const base = '/santa-tracker/';
-  if (lang === 'it') return base;
-  if (lang === 'en') return `${base}en/`;
-  return `${base}intl/${lang}/`;
+  if (lang === 'it') return siteBase;
+  if (lang === 'en') return `${siteBase}en/`;
+  return `${siteBase}intl/${lang}/`;
 }
 config.changeLanguage = lang => {
+  lang = exactLanguage(lang);
+  if (!lang) return;
+  const remembered = rememberLanguage(lang);
   if (isStandalone()) {
-    try {
-      localStorage.setItem('santa-standalone-language', lang);
-    } catch (e) {}
+    rememberLanguage(lang, 'santa-standalone-language');
   }
-  location.assign(languageHome(lang));
+  location.assign(languageHome(lang) + (!remembered && lang === 'it' ? '?lang=it' : ''));
 };
 /**/})();

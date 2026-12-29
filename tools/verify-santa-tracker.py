@@ -103,6 +103,11 @@ locales = {"it", *(d.name for d in dirs[1:])}
 if locales != {entrypoint.stem.removeprefix("entrypoint_") for entrypoint in entrypoints}:
     problems.append("Le directory delle lingue non corrispondono agli entrypoint")
 
+loader = (ROOT / "loader.js").read_text(encoding="utf-8")
+supported = re.search(r"const supportedLanguages = '([^']+)'\.split\(' '\)", loader)
+if not supported or set(supported[1].split()) != locales or len(supported[1].split()) != len(locales):
+    problems.append("Le lingue riconosciute dal browser non corrispondono alle directory")
+
 pages_by_locale = {}
 analytics = re.compile(r"googletagmanager|google-analytics\.com|G-S9MKN6FWD0", re.I)
 remote_fonts = re.compile(r"fonts\.(?:googleapis|gstatic)\.com", re.I)

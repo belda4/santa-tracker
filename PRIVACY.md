@@ -19,8 +19,11 @@ not made or endorsed by Google.
 
 The site uses your browser's local storage only for functional settings, for
 example remembering that a notice was dismissed, which featured game was
-played, the preferred language for the installed web app, and cached tracker
-route data. The mute setting is kept in session storage for the current tab.
+played, the language selected from the menu (also for the installed web app),
+and cached tracker route data. The home page matches the browser language
+locally, without a separate external service. If local storage cannot be
+written, the language choice can be kept in session storage for the current
+tab, like the mute setting.
 This data stays in your browser and is not sent to the maintainer. You can delete it at any time
 from your browser's site-data settings.
 
@@ -71,10 +74,12 @@ fatta né approvata da Google.
 
 Il sito usa la memoria locale del browser solo per impostazioni funzionali,
 per esempio ricordare che un avviso è stato chiuso, quale gioco in evidenza è
-stato provato, la lingua dell'app installata e i dati del percorso di Babbo
-Natale in cache. L'impostazione del muto è nella memoria di sessione della
-scheda corrente. Questi dati restano nel tuo browser e non vengono inviati a chi
-mantiene il sito. Puoi cancellarli in qualsiasi momento dalle impostazioni
+stato provato, la lingua scelta dal menu (anche per l'app installata) e i
+dati del percorso di Babbo Natale in cache. La pagina iniziale riconosce la
+lingua del browser sul dispositivo, senza ricorrere a servizi esterni. Se
+non è possibile scrivere nella memoria locale, la lingua scelta può essere
+ricordata nella memoria di sessione della scheda, come l'impostazione del muto.
+Questi dati restano nel tuo browser e non vengono inviati a chi mantiene il sito. Puoi cancellarli in qualsiasi momento dalle impostazioni
 dei dati del sito del browser.
 
 ## Servizi esterni

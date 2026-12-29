@@ -1,6 +1,6 @@
 # Santa Tracker — fixed for iPhone
 
-**[▶ Play now](https://belda4.github.io/santa-tracker/en/)**
+**[▶ Play now](https://belda4.github.io/santa-tracker/)**
 
 No account, no download: open the link and play in the browser.
 
@@ -34,9 +34,11 @@ place photos contributed by Google Maps users.
   Mercator use Esri tiles.
 - **40 languages, 46 localized versions** — all 46 are selectable from the
   village menu, including Greek and regional variants such as English
-  (United Kingdom) and French (Canada).
+  (United Kingdom) and French (Canada). The home page automatically chooses
+  a supported browser language (English if none match) and remembers the
+  language selected from the menu.
   [English](https://belda4.github.io/santa-tracker/en/) ·
-  [Italiano](https://belda4.github.io/santa-tracker/).
+  [Italiano](https://belda4.github.io/santa-tracker/?lang=it).
 - **Code Boogie music choice** — in Freestyle, use the music menu in the
   top right to switch between Studio (120 BPM), Stage (130 BPM) and Disco
   (140 BPM) between dances without reloading or losing your blocks.
@@ -136,8 +138,10 @@ di Google Maps.
 - **Si gioca in 40 lingue.** Le versioni sono 46, perché alcune lingue
   hanno varianti: per esempio inglese britannico e americano, spagnolo
   di Spagna e dell'America Latina. Dal menu del villaggio ne puoi
-  scegliere tutte e 46, incluso il greco.
-  [Italiano](https://belda4.github.io/santa-tracker/) ·
+  scegliere tutte e 46, incluso il greco. La pagina iniziale riconosce
+  automaticamente la lingua del browser (inglese se nessuna è disponibile)
+  e ricorda la lingua scelta dal menu.
+  [Italiano](https://belda4.github.io/santa-tracker/?lang=it) ·
   [English](https://belda4.github.io/santa-tracker/en/).
 - **Nella danza del codice puoi cambiare musica.** Nella modalità libera,
   il menu in alto a destra ti fa scegliere tra tre ritmi: Studio (120

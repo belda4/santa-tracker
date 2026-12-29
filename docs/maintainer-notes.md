@@ -7,6 +7,12 @@ l'inglese in `en/` (con il percorso storico `intl/en/`) e le altre versioni
 in `intl/`. Conservare anche gli entrypoint, le pagine delle scene e i
 moduli localizzati sotto `static/app/`.
 
+La pagina iniziale neutra (`/santa-tracker/`) usa la lingua del browser
+oppure quella già scelta dal menu. I percorsi localizzati non cambiano
+lingua; per un collegamento esplicitamente italiano usare
+`/santa-tracker/?lang=it`. Mantenere `supportedLanguages` in `loader.js`
+allineato agli entrypoint; il verificatore controlla questa corrispondenza.
+
 Una build con `release.js --default-only` non contiene tutte le lingue.
 Non sostituire l'albero pubblicato con il suo risultato.
 
