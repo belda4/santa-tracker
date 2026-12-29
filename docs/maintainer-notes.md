@@ -16,7 +16,11 @@ Regole per i prossimi aggiornamenti:
 2. Se serve una build completa, compilare tutte le lingue e confrontare
    pagine, risorse e moduli con `main`.
 3. Prima del push, eseguire `python3 tools/verify-santa-tracker.py` e
-   `node --test tools/tracker-clock.test.mjs`.
+   `node --test tools/*.test.mjs`.
+4. GitHub Actions esegue gli stessi controlli e i test automatici in Chromium
+   a ogni push e pull request. I test nel browser usano un server locale e
+   bloccano le chiamate esterne, incluse le statistiche di visita.
+   Non sostituiscono le prove dei sensori e dell'audio su iPhone fisico.
 
 ## GitHub Pages e app installata
 

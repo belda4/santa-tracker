@@ -31,8 +31,14 @@ Screenshots and short videos are very welcome.
 
   ```sh
   python3 tools/verify-santa-tracker.py
-  node --test tools/tracker-clock.test.mjs
+  node --test tools/*.test.mjs
   ```
+
+  GitHub Actions also checks the site and runs Chromium smoke tests on
+  pushes and pull requests. To run the browser checks locally, install
+  Playwright with `python3 -m pip install playwright==1.62.0` and
+  `python3 -m playwright install chromium`, then run
+  `python3 tools/runtime-browser-test.py`.
 
   If your change affects iPhone controls, audio or installation, test on
   Safari on a real iPhone when possible and describe what you tested.
@@ -82,8 +88,14 @@ Schermate e video brevi sono molto graditi.
 
   ```sh
   python3 tools/verify-santa-tracker.py
-  node --test tools/tracker-clock.test.mjs
+  node --test tools/*.test.mjs
   ```
+
+  GitHub Actions esegue anche le verifiche del sito e i test in Chromium
+  a ogni push e pull request. Per eseguire i test del browser in locale,
+  installa Playwright con `python3 -m pip install playwright==1.62.0` e
+  `python3 -m playwright install chromium`, poi esegui
+  `python3 tools/runtime-browser-test.py`.
 
   Se modifichi i comandi su iPhone, l'audio o l'installazione, prova su
   Safari su un iPhone reale quando possibile e indica cosa hai verificato.
