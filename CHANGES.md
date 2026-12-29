@@ -23,6 +23,9 @@ are supplied by Google Maps contributors.
   requests were removed, and the footer identifies the unofficial project.
 - Static checks cover localized pages, dependencies, script syntax and the
   no-Analytics requirement; clock tests cover the Christmas Eve wait.
+- Storage writes fall back to memory when the browser blocks them,
+  malformed query strings no longer stop routing, and Snowbox explains
+  when WebGL is unavailable instead of staying black.
 
 ## Open licensing checks
 

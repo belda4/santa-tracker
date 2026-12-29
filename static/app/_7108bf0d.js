@@ -138,13 +138,24 @@ function resolvable() {
     resolve
   };
 }
+function safeDecodeURIComponent(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch (e) {
+    // A malformed shared link (for example ?x=%) must not stop the
+    // router before the village or game has a chance to open.
+    return value;
+  }
+}
 function read(search) {
   const out = {};
   (search || '').substr(1).split('&').forEach(part => {
-    const p = part.split('=');
-    const key = decodeURIComponent(p[0] || '');
-    if (key && !(key in out)) {
-      out[key] = decodeURIComponent(p[1] || '');
+    const equals = part.indexOf('=');
+    const rawKey = equals === -1 ? part : part.slice(0, equals);
+    const rawValue = equals === -1 ? '' : part.slice(equals + 1);
+    const key = safeDecodeURIComponent(rawKey || '');
+    if (key && !Object.prototype.hasOwnProperty.call(out, key)) {
+      out[key] = safeDecodeURIComponent(rawValue || '');
     }
   });
   return out;

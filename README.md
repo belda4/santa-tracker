@@ -64,7 +64,8 @@ place photos contributed by Google Maps users.
 - **Retro village and browser checks** — `?fallback=1` redirects to
   `retro.html` for the current language. Without JavaScript, the upgrade
   page is linked from every language. The site can start with browser
-  storage blocked.
+  storage blocked, including when storage can be read but writes fail. A
+  malformed shared link no longer stops the village or a game from opening.
 - **Tracker route data** — if Firebase returns an HTTP error or a response
   without destinations, the tracker tries English before the bundled route
   with Italian place names.
@@ -79,7 +80,8 @@ place photos contributed by Google Maps users.
 - **Audio** — the first tap enables sound, the audio button announces its
   action correctly, and opening a game directly skips village sound preloads.
 - **Snowbox** — pinching to zoom is silent, including at the zoom limits.
-  The + and − buttons still play their usual sounds.
+  The + and − buttons still play their usual sounds. If WebGL is not
+  available, the game explains the problem instead of staying black.
 - **Build & Bolt** — choose one or two players before starting. On touch
   screens, each player steers with their own joystick. Small movements
   near the center are ignored; pushing farther out gradually increases speed.
@@ -228,7 +230,9 @@ di Google Maps.
   a `retro.html` nella lingua corrente. Senza JavaScript, in ogni lingua
   è disponibile un collegamento alla pagina di aggiornamento del browser.
   Il sito si apre anche quando il salvataggio dei dati nel browser è
-  bloccato.
+  bloccato, anche se i dati si possono leggere ma non scrivere. Un link
+  condiviso scritto male non impedisce più al villaggio o a un gioco di
+  aprirsi.
 - **Dati del viaggio** — se Firebase restituisce un errore HTTP o una
   risposta senza tappe, la mappa del viaggio prova a caricare i dati in
   inglese, poi usa il percorso incluso nel sito con i nomi dei luoghi
@@ -248,7 +252,8 @@ di Google Maps.
   aperto direttamente evita di caricare in anticipo l'audio del villaggio.
 - **Giochiamo con la neve** — ingrandire o ridurre la visuale con due dita
   non produce più suoni, anche quando si raggiungono i limiti. I pulsanti
-  + e − mantengono i loro suoni.
+  + e − mantengono i loro suoni. Se WebGL non è disponibile, il gioco
+  spiega il problema invece di restare nero.
 - **La fabbrica superveloce** — scegli uno o due giocatori prima di iniziare.
   Sugli schermi tattili ogni giocatore muove il suo elfo con un comando
   direzionale virtuale. I piccoli spostamenti vicino al centro non

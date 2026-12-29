@@ -2056,11 +2056,13 @@ class Scene {
       toolbar: document.body.querySelector('[toolbar]'),
       UI: document.body.querySelector('.ui')
     };
+    if (!this.buildRender()) {
+      return;
+    }
     this.preloadShapes();
     this.setUnits();
     this.initCannon();
     this.buildScene();
-    this.buildRender();
     this.buildCamera();
     this.buildSceneSubjects();
     this.raycaster = new THREE.Raycaster();
@@ -2134,11 +2136,28 @@ class Scene {
       width,
       height
     } = this.screenDimensions;
-    this.renderer = new THREE.WebGLRenderer({
-      canvas: this.canvas,
-      antialias: true,
-      alpha: true
-    });
+    try {
+      const probe = document.createElement('canvas');
+      const context = probe.getContext('webgl2') ||
+        probe.getContext('webgl') ||
+        probe.getContext('experimental-webgl');
+      if (!context) {
+        throw new Error('WebGL unavailable');
+      }
+      const loseContext = context.getExtension('WEBGL_lose_context');
+      if (loseContext) {
+        loseContext.loseContext();
+      }
+      this.renderer = new THREE.WebGLRenderer({
+        canvas: this.canvas,
+        antialias: true,
+        alpha: true
+      });
+    } catch (e) {
+      this.renderer = null;
+      this.showWebGLFallback();
+      return false;
+    }
     this.renderer.setClearColor(0x000000, 1);
     const DPR = Math.min(window.devicePixelRatio || 1, 2);
     this.renderer.setPixelRatio(DPR);
@@ -2146,6 +2165,37 @@ class Scene {
     this.renderer.gammaInput = true;
     this.renderer.gammaOutput = true;
     this.renderer.gammaFactor = 2.2;
+    return true;
+  }
+  showWebGLFallback() {
+    const lang = (document.documentElement.lang || '').toLowerCase();
+    const message = lang.startsWith('it') ?
+      'Questo gioco ha bisogno di WebGL, che il browser non sta rendendo disponibile. Prova ad aggiornare il browser o ad attivare l’accelerazione grafica.' :
+      'This game needs WebGL, which your browser is not making available. Try updating your browser or enabling graphics acceleration.';
+    const fallback = document.createElement('div');
+    fallback.setAttribute('role', 'alert');
+    fallback.textContent = message;
+    fallback.style.cssText = [
+      'position:absolute',
+      'inset:0',
+      'z-index:20',
+      'display:flex',
+      'align-items:center',
+      'justify-content:center',
+      'padding:32px',
+      'box-sizing:border-box',
+      'background:linear-gradient(#bfefff,#ffffff)',
+      'color:#17365d',
+      'font:600 20px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
+      'text-align:center'
+    ].join(';');
+    this.ui.module.appendChild(fallback);
+    for (const selector of ['[toolbar]', '[camera-controls]', '[object-edit-tool]', '[data-download]']) {
+      const element = this.ui.module.querySelector(selector);
+      if (element) {
+        element.style.display = 'none';
+      }
+    }
   }
   buildCamera() {
     CameraController$1.init(this.screenDimensions, this.renderer.domElement);
@@ -2184,6 +2234,7 @@ class Scene {
     }
   }
   update(now) {
+    if (!this.renderer) return;
     const {
       camera,
       controls
@@ -2213,6 +2264,7 @@ class Scene {
     this.renderer.render(this.scene, camera);
   }
   onWindowResize() {
+    if (!this.renderer) return;
     this.setUnits();
     CameraController$1.camera.aspect = this.width / this.height;
     CameraController$1.camera.updateProjectionMatrix();
@@ -2395,7 +2447,7 @@ class Scene {
     SoundManager$1.play('snowbox_rotate');
   }
   addShape(shape, material = 'snow') {
-    if (this.mode === 'move') return;
+    if (!this.renderer || this.mode === 'move') return;
     let subject;
     switch (shape) {
       case 'cube':
@@ -3067,6 +3119,7 @@ class Download {
     SoundManager$1.play('snowbox_generate_gif_end');
   }
   renderFrames() {
+    if (!Scene$1.renderer) return;
     SoundManager$1.play('snowbox_generate_gif_start');
     Scene$1.setMode();
     const originWidth = this.ui.canvas.width;

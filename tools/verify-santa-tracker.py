@@ -75,6 +75,28 @@ for p in entrypoints:
 if not (ROOT / "static/app/tracker-clock.js").is_file():
     problems.append("static/app/tracker-clock.js mancante")
 
+runtime_fixes = {
+    "static/app/_43929e88.js": (
+        "writes are blocked",
+        "const memory = new Map()",
+        "new Proxy({}, {",
+    ),
+    "static/app/_7108bf0d.js": (
+        "function safeDecodeURIComponent(value)",
+        "part.indexOf('=')",
+    ),
+    "static/app/scenes/snowbox/0.js": (
+        "showWebGLFallback()",
+        "if (!this.buildRender())",
+        "if (!this.renderer) return;",
+    ),
+}
+for relative_path, markers in runtime_fixes.items():
+    path = ROOT / relative_path
+    text = path.read_text(encoding="utf-8", errors="ignore") if path.is_file() else ""
+    if not all(marker in text for marker in markers):
+        problems.append(f"{relative_path}: correzione runtime mancante")
+
 dirs = [ROOT, ROOT / "en"] + sorted(
     p for p in (ROOT / "intl").iterdir() if p.is_dir()) if (ROOT / "intl").is_dir() else [ROOT, ROOT / "en"]
 locales = {"it", *(d.name for d in dirs[1:])}
